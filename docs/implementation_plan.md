@@ -9,7 +9,7 @@ not an already completed independent library.
 
 ## 1. Expected result
 
-The first `0.1.0` release must provide an independent Python package that:
+The first `0.1.1` release must provide an independent Python package that:
 
 1. Accepts an algebraic system, unknowns, parameters, and conditions as SymPy objects.
 2. Performs exact scalar and block affine elimination.
@@ -30,7 +30,7 @@ M0: fix the contract
   ↓
 M1: independent algebraic core
   ↓
-M2: actual Lean proof + artifacts + release 0.1.0
+M2: actual Lean proof + artifacts + release 0.1.1
   ↓
 M3: coordinates, search, Dnipro adapter
   ↓
@@ -114,7 +114,7 @@ without claiming a formal Lean proof.
 | ER-09 | Scalar, sequential, and block elimination theorems | ER-05, ER-08; blocks after ER-06 | Actual Lean confirms both directions and reconstruction; meaningful mutations are rejected |
 | ER-10 | Runner, statuses, and `none/generate/require` modes | ER-07, ER-09 | No hidden fallback; exit code, axioms, and source correspondence are checked |
 | ER-11 | JSON AST, run reports, and reproduction bundle | ER-05, ER-10 | Exact artifact replay; input or proof changes are detected; repeat compilation is reproducible |
-| ER-12 | Regressions, available API documentation, and `0.1.0` preparation | ER-01–ER-11 | Full first-release acceptance criteria pass |
+| ER-12 | Regressions, available API documentation, and `0.1.1` preparation | ER-01–ER-11 | Full first-release acceptance criteria pass |
 
 ### Minimal formal path
 
@@ -148,7 +148,7 @@ The safe decoder supports only the documented AST, without arbitrary code
 execution. Check format versions, size limits, and symbol identity. Separate
 the stable content hash from timestamps and local run-report paths.
 
-### ER-12 acceptance: `0.1.0` readiness
+### ER-12 acceptance: `0.1.1` readiness
 
 - Independent wheel and sdist; installation checked in a clean environment.
 - Passing algebraic matrix of positive and degenerate cases.

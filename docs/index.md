@@ -3,10 +3,14 @@
 **EquiReduce** is an independent Python library for exact reduction of SymPy
 equation systems and formal equivalence verification in Lean 4.
 
-Development version `0.1.0.dev0` provides algebraic reduction, coordinate charts,
+Version `0.1.1` provides algebraic reduction, coordinate charts,
 bounded search, and semi-explicit and implicit DAEs with trajectory proofs.
 Current validation results and unfinished work are listed in the
 [progress report](progress.md). Start with the [practical guide](quickstart.md).
+
+The 2026-12-03 local acceptance run passed 88 formal tests on Lean 4.36.0
+and 273 other Python tests. The [Lean guide](lean.md) covers custom theorem
+names, imports, and explicitly allowed Lean/Mathlib environments.
 
 Recommended reading order: purpose → mathematical contract → algorithms →
 API → Lean → testing → implementation plan. For derivatives, also read

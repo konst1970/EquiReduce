@@ -43,6 +43,24 @@ Every claimed export class needs an actual example, including `Piecewise`
 boundaries, roots, and logarithms if they are declared supported.
 Formatting generated source is not a sufficient test.
 
+The reverse-reconstruction and tactic-closure exporter regressions can also
+use an existing Lean/Mathlib project:
+
+```bash
+EQUIREDUCE_LEAN_PROJECT=/path/to/prepared/project EQUIREDUCE_REQUIRE_LEAN=1 \
+  python -m pytest tests/test_lean_reconstruction.py tests/test_lean_tactics.py \
+    tests/test_lean.py::test_real_runner_checks_the_requested_theorem -q
+```
+
+Reconstruction and named-runner tests use the public verification backend;
+their fixture explicitly allows the selected project's pinned Lean/Mathlib
+pair. Tactic tests invoke Lean directly. Both paths treat warnings as errors
+and audit the final theorem's axioms. The environment override applies to
+these test fixtures; application code selects allowed pairs in `LeanConfig`.
+The suite checks standard imports and the `("Mathlib",)` override, including
+composed certificates with isolated theorem names. The Lean CI job prepares
+the complete `Mathlib` import cache for these checks.
+
 Negative checks change one meaningful element of a valid example:
 
 - A sign or coefficient in a reduced equation.
@@ -94,21 +112,24 @@ negative examples.
 
 ## CI
 
-Planned independent jobs:
+The workflow in `.github/workflows/ci.yml` has two jobs:
 
-1. Ruff and type annotation checks.
-2. Ordinary Python tests on every claimed Python version.
-3. Lean integration tests on the pinned toolchain.
-4. Sphinx HTML build with warnings treated as errors.
-5. Wheel/sdist builds and wheel installation in a clean environment.
+1. Python 3.11/3.13 matrix: Ruff, formatting, mypy, tests excluding `lean`,
+   Sphinx with warnings treated as errors, wheel/sdist builds, and Twine checks.
+2. Lean on Python 3.13: the pinned Lean 4.36.0 / Mathlib environment, full
+   `Mathlib` cache, and every test marked `lean` with `EQUIREDUCE_REQUIRE_LEAN=1`.
 
-Markers `unit`, `integration`, `lean`, and `slow` are registered in
+Clean installation of wheel and sdist is also checked locally using the
+[packaging instructions](development.md). Current counts and tested local
+versions are recorded in [progress](progress.md).
+
+Markers `integration`, `lean`, and `slow` are registered in
 `pyproject.toml`. Formal backend CI must not silently skip Lean tests.
 In a local environment without Lean, skipping is allowed and visible.
 
-Python versions in the matrix are determined by actual runs, starting with
-the minimum 3.11; new versions must not be called tested solely because of
-`requires-python`.
+The configured matrix and completed runs are separate records. Report a Python
+version as tested only after an actual run, starting with the minimum 3.11;
+`requires-python` alone does not establish validation.
 
 ## First-release readiness criterion
 

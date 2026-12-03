@@ -1,7 +1,7 @@
 # Python API: implementation and future extensions
 
 Algebraic `System`, `reduce_system`, certificate verification, Lean modes,
-and artifact operations are implemented in `0.1.0.dev0`.
+and artifact operations are implemented in `0.1.1`.
 Exact signatures appear in the [generated reference](reference.md).
 Coordinates and search are described [separately](coordinates.md), and the
 experimental DAE API in the [DAE contract](dae.md).
@@ -59,8 +59,9 @@ def reduce_system(
   an invalid step.
 - `options`: immutable `ReductionOptions` with budgets and a selection criterion.
 - `proof`: `"none"`, `"generate"`, or `"require"`.
-- `lean`: `LeanConfig` with the pinned Lake project's working directory,
-  a command tuple, and a timeout.
+- `lean`: `LeanConfig` with the Lake project's working directory, a command
+  tuple, a timeout, explicitly allowed Lean/Mathlib environment pairs, and an
+  optional `imports` tuple for all generated proofs.
 
 `coordinate_search=True` searches a finite family of charts.
 `max_candidates` bounds evaluated charts; `coefficient_bound` bounds integer
@@ -94,6 +95,22 @@ result = reduce_system(
 `project_dir` is explicit rather than inferred from the current process.
 The command is not passed to a shell. Parameters must have checkable bounds,
 such as positive integer budgets and a positive timeout.
+
+`LeanConfig` fields:
+
+| Field | Default | Meaning |
+|---|---|---|
+| `project_dir` | Required | Prepared Lake project's working directory |
+| `command` | `("lake", "env", "lean")` | Executable and arguments |
+| `timeout_seconds` | `120` | Positive, finite process timeout |
+| `allowed_environments` | Bundled Lean 4.36.0 / Mathlib pair | Allowed `(version, full_revision)` tuples |
+| `imports` | `None` | Optional replacement import tuple for generated proofs |
+
+An explicit `imports` argument on `generate_lean` or `verify_with_lean` overrides
+`LeanConfig.imports`; otherwise the configuration or exporter defaults apply.
+`theorem_name` is an argument to these separate operations. Automatic
+`reduce_system(..., proof=...)` uses the default `reduction_equivalence` name.
+See [Lean configuration](lean.md) for validation and complete examples.
 
 ## Result
 
@@ -152,14 +169,25 @@ Public functions:
 
 ```python
 def verify_certificate(system, certificate): ...
-def generate_lean(system, certificate, *, config): ...
-def verify_with_lean(system, certificate, *, config): ...
+def generate_lean(
+    system, certificate, *, config=None,
+    theorem_name="reduction_equivalence", imports=None
+): ...
+def verify_with_lean(
+    system, certificate, *, config,
+    theorem_name="reduction_equivalence", imports=None
+): ...
+# From equireduce.lean:
+def compile_source(source, *, config, theorem_name="reduction_equivalence"): ...
 def export_artifact(result, path): ...
 def load_artifact(path): ...
 ```
 
 File export is an explicit user operation. Artifact loading checks the schema
 and integrity; it does not run Lean or automatically repeat the formal proof.
+`compile_source` audits an already supplied Lean source string; it does not
+associate that string with a SymPy system. `verify_with_lean` checks the supplied
+certificate and generates its exact source before invoking the compiler.
 
 ## Exceptions
 

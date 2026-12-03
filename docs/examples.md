@@ -1,6 +1,6 @@
 # Examples and expected results
 
-Algebraic snippets using `from equireduce ...` work in `0.1.0.dev0`.
+Algebraic snippets using `from equireduce ...` work in `0.1.1`.
 Snippets importing only SymPy can also run directly to check mathematical
 identities. They do not replace Lean proofs.
 

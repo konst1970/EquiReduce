@@ -37,7 +37,7 @@ with derivative order and independent-variable checks.
 Example rational-number node:
 
 ```json
-{"type": "Rational", "numerator": "1", "denominator": "3"}
+{"t": "rational", "p": "1", "q": "3"}
 ```
 
 Numerators and denominators are encoded as arbitrary-precision decimal strings.
@@ -72,6 +72,17 @@ The machine-readable schema is implemented in
 `src/equireduce/resources/artifact-v1.schema.json` and tested with a JSON Schema
 2020-12 validator. Shape validation is supplemented by certificate, domain,
 reconstruction, and coverage metadata checks during loading.
+
+For a named theorem or custom imports, loading recovers the requested name from
+the final `#print axioms` command and the module list from the stored source.
+It regenerates the complete proof from the checked certificate and requires
+an exact source match and a matching `source_sha256`. Editing the proof body
+is rejected even after recomputing both source and container hashes. This
+replay step does not execute Lean or imported modules.
+
+For fresh verification, call `verify_with_lean` with the loaded `source` and
+`certificate`, a prepared `LeanConfig`, and the same `theorem_name` and `imports`
+if the new run should reproduce that exact export configuration.
 
 ## Canonicalization and hashes
 
@@ -108,6 +119,12 @@ README.md
 Downloaded `.lake` dependencies, temporary files, and the local Python
 environment are excluded. Instructions must distinguish initial dependency
 download from repeat verification in an already prepared environment.
+
+The three bundled Lake configuration files describe the library's default
+Lean 4.36.0 / Mathlib environment. `verification.json` records the actual
+compiler and Mathlib revision used in a past run. To reproduce a run from
+another allowed environment, prepare that project's dependencies and select
+its exact pair in `LeanConfig.allowed_environments`.
 
 For DAEs, the bundle additionally retains the time domain, regularity,
 derivative reconstruction, and initial data handling. An algebraic run report

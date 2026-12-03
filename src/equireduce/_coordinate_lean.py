@@ -134,12 +134,12 @@ def generate_coordinate_lean(certificate):
         lines += (
             [
                 f"    · have {name} : {render(equation, inverse)} = 0 := by",
-                "        field_simp [" + ", ".join(field_guards) + "] <;> ring",
+                "        field_simp [" + ", ".join(field_guards) + "] <;> ring1",
             ]
             if index == 0
             else [
                 f"      have {name} : {render(equation, inverse)} = 0 := by",
-                "        field_simp [" + ", ".join(field_guards) + "] <;> ring",
+                "        field_simp [" + ", ".join(field_guards) + "] <;> ring1",
             ]
         )
     if not coordinate_proofs:

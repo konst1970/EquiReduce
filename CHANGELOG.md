@@ -1,6 +1,37 @@
 # Changelog
 
-## 0.1.0.dev0 — in development
+## 0.1.1 — unreleased
+
+Changes in the working tree, validated on 2026-12-03:
+
+- Fix reverse reconstruction proofs with common polynomial factors by trying
+  `ring1` before general simplification and denominator clearing.
+- Use `ring1` for proof-closing steps across algebraic, coordinate, DAE,
+  implicit, and time-coordinate exporters, including shared derivative proofs.
+- Fix time-coordinate domain transport with multiple conditions by retaining
+  an explicitly typed domain proof before `convert`.
+- Add `theorem_name` to Lean generation and verification, with qualified names,
+  isolated helper declarations, and auditing of the exact requested theorem.
+- Add explicit `LeanConfig.allowed_environments` pairs; compare project pins
+  with the actual compiler and audit every dependency's revision and content.
+  The default remains Lean 4.36.0 with the pinned Mathlib revision.
+- Add import overrides to `generate_lean`, `verify_with_lean`, and `LeanConfig`,
+  including composed proofs and both `generate` and `require` modes.
+- Replay named/custom-import artifact sources without executing imported code,
+  while comparing the entire regenerated proof and source hash.
+- Audit all matching axiom records so an earlier allowed record cannot hide a
+  later forbidden dependency. Keep observed environment metadata on failures.
+- Compile temporary proof files outside the selected Lean project.
+- Align the runtime and documentation version with distribution metadata `0.1.1`.
+
+Acceptance: 88 formal tests passed on Lean 4.36.0; 273 other Python tests passed
+and eight optional Dnipro adapter tests skipped. Wheel and sdist passed clean
+installation checks; Ruff, formatting, mypy, Sphinx, and Twine checks passed.
+The full formal run preceded the version-only update to `0.1.1`; subsequent
+checks passed all 273 Python tests and four named-runner cases on Lean 4.36.0.
+See [the validation record](docs/progress.md) for commands and compatibility limits.
+
+## 0.1.0.dev0 — historical development baseline
 
 - Standalone GitHub repository with MIT licensing and SPDX package metadata.
 

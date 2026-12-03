@@ -492,7 +492,24 @@ def load_artifact(
             from equireduce.lean import generate_lean
 
             if formal.source != generate_lean(result.source, result.certificate):
-                raise ArtifactError("stored proof does not match certificate")
+                # Recover export choices from source without executing it, then
+                # compare the entire regenerated proof against the certificate.
+                lines = formal.source.splitlines()
+                if not lines or not lines[-1].startswith("#print axioms "):
+                    raise ArtifactError("stored proof does not match certificate")
+                theorem_name = lines[-1].removeprefix("#print axioms ")
+                imports = tuple(
+                    line.removeprefix("import ")
+                    for line in lines
+                    if line.startswith("import ")
+                )
+                if formal.source != generate_lean(
+                    result.source,
+                    result.certificate,
+                    theorem_name=theorem_name,
+                    imports=imports,
+                ):
+                    raise ArtifactError("stored proof does not match certificate")
             if (
                 hashlib.sha256(formal.source.encode()).hexdigest()
                 != formal.source_sha256

@@ -6,7 +6,7 @@ and certificate verification in Lean 4 + Mathlib.
 
 Source repository: [konst1970/EquiReduce](https://github.com/konst1970/EquiReduce).
 
-> Status as of 2026-11-20: release version `0.1.0` is available.
+> Working-tree status as of 2026-12-03, package version `0.1.1`.
 > The implementation includes the algebraic core, certificates, Lean backend,
 > portable artifacts, affine coordinates, and bounded search. Lean verifies
 > the 14 → 4, 4 → 3, and 14 → 3 examples. An experimental semi-explicit DAE
@@ -17,6 +17,13 @@ Source repository: [konst1970/EquiReduce](https://github.com/konst1970/EquiReduc
 > explicit Lean assumptions, and exact initial value and derivative samples.
 > Smooth charge laws, `exp`, explicit branches, and a concrete NPN/PNP charge
 > profile are supported; implicit JSON artifacts have independent replay.
+
+The Lean backend supports custom theorem names, import lists, and explicitly
+allowed Lean/Mathlib version pairs. Local acceptance checks passed **88 Lean
+tests on Lean 4.36.0** and **273 other Python tests**; eight optional Dnipro
+adapter tests require a parent checkout. See the [validation record](docs/progress.md)
+and [Lean configuration guide](docs/lean.md). Install this checkout to use
+the documented fixes.
 
 The library returns reduced equations, reconstruction formulas for eliminated
 variables, validity conditions, a transformation certificate, and its verification
@@ -43,7 +50,7 @@ For development, read the [detailed ER-01–ER-19 implementation plan](docs/impl
 - [Algebraic reduction algorithms](docs/algebraic_reduction.md).
 - [DAEs: initial implementation limits and proof requirements](docs/dae.md).
 - [Python library architecture](docs/architecture.md).
-- [Target API](docs/api.md) and [examples](docs/examples.md).
+- [API guide](docs/api.md) and [examples](docs/examples.md).
 - [Lean verification](docs/lean.md).
 - [Certificate and audit artifact format](docs/artifacts.md).
 - [Testing and quality criteria](docs/testing.md).
@@ -67,8 +74,8 @@ python3 -m venv .venv
 Open `docs/_build/html/index.html`. You can also read the Markdown files
 directly on GitHub or in an editor without building them.
 
-The availability of the distribution name `equireduce` must be checked before
-publication.
+For clean wheel/sdist installation checks and release preparation, see
+[development and packaging](docs/development.md).
 
 ## License
 

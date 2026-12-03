@@ -125,12 +125,12 @@ def rational_derivative_proofs(
                 + extra
                 + "(try field_simp ["
                 + ", ".join(guard_names)
-                + "]) <;> ring",
+                + "]) <;> ring1",
                 "    · apply Filter.Eventually.of_forall",
                 f"      intro {sample}",
                 f"      (try simp only [{simplifications}]) <;> "
                 + ("(try simp) <;> " if extended else "")
-                + "ring",
+                + "ring1",
             ]
         )
         memo[expression] = name

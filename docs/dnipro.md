@@ -127,7 +127,7 @@ have been checked. This does not claim all BJT options: graded junctions with
 noninteger powers, general quasi-saturation, and switching events are outside
 the declared formal profile.
 
-DN-DAE-10–12 acceptance: 254 library tests, 557 Dnipro regressions for analysis,
+Historical DN-DAE-10–12 acceptance (2026-11-20): 254 library tests, 557 Dnipro regressions for analysis,
 MNA, parser, export, CLI, and circuit, plus a separate final run of 10 API/CLI
 tests after the LaTeX fix. Checks include a standalone wheel without Dnipro,
 replay of old artifacts and a concrete BJT, and fresh RC/BJT compilations
@@ -136,8 +136,10 @@ through installed `verify-dae`.
 ## DC and stationary projection
 
 The adapter lives in Dnipro at `dnipro/analysis/equireduce_adapter.py`.
-EquiReduce does not import Dnipro. Dnipro now explicitly depends on
-`equireduce==0.1.0.dev0`; install both local projects together:
+EquiReduce does not import Dnipro. When installing both local projects, ensure
+Dnipro's dependency constraint accepts this checkout's `equireduce==0.1.1`.
+Earlier development checkouts pinned `0.1.0.dev0`; update that consumer constraint
+when integrating the current version. From a compatible Dnipro checkout:
 
 ```bash
 python -m pip install -e ./EquiReduce -e .

@@ -261,7 +261,7 @@ class Context:
             + result
             + " using 1 <;> (try field_simp ["
             + ", ".join(self.names)
-            + "]) <;> ring)"
+            + "]) <;> ring1)"
         )
 
     def guard(self, condition):
@@ -451,7 +451,7 @@ def generate_implicit_lean(certificate):
             f"({c.printer.print(rate, c.current)}) {c.clock} := by",
             "    refine HasDerivAt.congr_of_eventuallyEq "
             f"(({proof}).congr_deriv ?_) ?_",
-            "    · (try field_simp [" + ", ".join(c.field_names) + "]) <;> ring",
+            "    · (try field_simp [" + ", ".join(c.field_names) + "]) <;> ring1",
             "    · filter_upwards [Ioo_mem_nhds hTime.1 hTime.2] with "
             + c.sample
             + " hNear",
@@ -484,7 +484,7 @@ def generate_implicit_lean(certificate):
             + proof
             + " using 1 <;> (try field_simp ["
             + ", ".join(c.field_names)
-            + "]) <;> ring",
+            + "]) <;> ring1",
         ]
         denom_names.append(name)
     calculations, charge_proofs = c.calculate(
@@ -511,7 +511,7 @@ def generate_implicit_lean(certificate):
                 )
                 + "(try field_simp ["
                 + ", ".join(c.field_names)
-                + "]) <;> ring",
+                + "]) <;> ring1",
                 "    · filter_upwards [Ioo_mem_nhds hTime.1 hTime.2] with "
                 f"{c.sample} hNear",
                 f"      have hNearDomain := hBranchRegion {c.sample} hNear",
@@ -551,7 +551,7 @@ def generate_implicit_lean(certificate):
                 ),
             ]
         )
-        + "]) <;> (try ring_nf) <;> ring"
+        + "]) <;> (try ring_nf) <;> ring1"
     )
     for i, condition in enumerate(s.conditions):
         projected = substitute_condition(condition, dict(c.composites))
@@ -570,7 +570,7 @@ def generate_implicit_lean(certificate):
             + proof
             + " using 1 <;> (try field_simp ["
             + ", ".join(c.field_names)
-            + "]) <;> (try ring_nf) <;> ring",
+            + "]) <;> (try ring_nf) <;> ring1",
         ]
     for i, row in enumerate(s.residuals):
         lines += [
@@ -673,7 +673,7 @@ def generate_implicit_lean(certificate):
                     ),
                 ]
             )
-            + "]) <;> (try ring_nf) <;> ring",
+            + "]) <;> (try ring_nf) <;> ring1",
         ]
         if any(v.has(sp.exp) for v in s.residuals):
             lines[-1] = lines[-1].replace(

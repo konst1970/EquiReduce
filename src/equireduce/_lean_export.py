@@ -488,7 +488,7 @@ def generate_lean_reduction_source(result: ReductionResult) -> str:
                     f"{print_expr(pivot_residual)} := by",
                     "      "
                     + (f"(try simp only [{exp_rules}]) <;> " if has_exp else "")
-                    + f"field_simp {_tactic_conditions(condition_names)} <;> ring",
+                    + f"field_simp {_tactic_conditions(condition_names)} <;> ring1",
                 ]
             )
             current_name = f"hCurrent{step_number}_{local_index}"
@@ -662,18 +662,24 @@ def generate_lean_reduction_source(result: ReductionResult) -> str:
             lines.append(
                 "      try simp only [" + ", ".join(final_proofs.values()) + "]"
             )
-            lines.append("      all_goals try norm_num")
         target_index = reduced_by_source.get(source_index)
         if has_exp:
             lines.append(f"      all_goals try simp only [{exp_rules}]")
         if target_index is None:
+            # Preserve the polynomial equality before general simplification
+            # can turn a shared factor into a disjunction. Substitution may
+            # already have closed the goal, hence all_goals around first.
+            conds = _tactic_conditions(condition_names)
             lines.append(
-                "      all_goals (try simp) <;> field_simp "
-                + _tactic_conditions(condition_names)
-                + " "
-                "<;> norm_num <;> (try ring_nf) <;> ring"
+                "      all_goals (first"
+                " | ring1"
+                f" | (field_simp {conds}; ring1)"
+                f" | ((try simp) <;> field_simp {conds} <;> norm_num "
+                "<;> (try ring_nf) <;> ring1))"
             )
         else:
+            if final_proofs:
+                lines.append("      all_goals try norm_num")
             reduced_hypothesis = (
                 f"hReduced{target_index}"
                 if len(result.reduced_residuals) != 1

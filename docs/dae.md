@@ -2,7 +2,7 @@
 
 ## Status and goal
 
-`0.1.0.dev0` provides a separate experimental `DAESystem` / `reduce_dae` API.
+`0.1.1` provides a separate experimental `DAESystem` / `reduce_dae` API.
 It supports the semi-explicit class described below with rational
 reconstruction. Lean compiles a bidirectional trajectory theorem on an open
 interval and the chain rule using actual `HasDerivAt` statements.

@@ -1,6 +1,71 @@
 # Plan progress and TDD log
 
-Date: 2026-11-20. Version: `0.1.0.dev0`.
+Current validation: 2026-12-03. Package version: `0.1.1`.
+
+## Version update to 0.1.1 — 2026-12-03
+
+The version-only update aligns `pyproject.toml`, the runtime package, both
+Lean project templates, and current documentation at `0.1.1`. The installed
+editable package metadata was refreshed as well. After the update, 273 Python
+tests passed, eight optional adapter tests skipped, and all four named-runner
+checks passed on Lean 4.36.0 with standard and umbrella imports.
+
+The full formal acceptance record below was captured before this version-only
+update. The mathematical exporter and its theorem statements are unchanged.
+
+## Latest full validation — 2026-12-03
+
+The five Lean backend fixes are implemented: reconstruction tactic ordering,
+proof-closing `ring1`, configurable theorem names, explicit environment pairs,
+and import overrides. A separate time-chart domain typing regression is fixed.
+Artifact replay accepts named/custom-import exports only when the complete
+regenerated source and its hash match. A repeated axiom audit containing a
+forbidden dependency is rejected. Runtime and distribution versions agree.
+
+Local environment: Python 3.13.5, SymPy 1.14.0, Lean 4.36.0, and Mathlib
+revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
+
+```text
+.venv/bin/python -m pytest -m 'not lean' -q -rs
+273 passed, 8 skipped, 88 deselected
+
+EQUIREDUCE_REQUIRE_LEAN=1 .venv/bin/python -m pytest -m lean -q -rs
+88 passed, 281 deselected
+```
+
+The eight skips belong to the optional parent Dnipro adapter. Every formal
+test ran; there were no formal skips. Together, the two runs passed 361 tests.
+Lean compilation treats warnings as errors and audits the requested theorem
+against `propext`, `Classical.choice`, and `Quot.sound`.
+
+Additional checks passed:
+
+- Ruff lint and formatting; mypy for all 29 source files.
+- Sphinx HTML build with warnings treated as errors.
+- Wheel and sdist builds, with the wheel built from the sdist; both passed
+  `twine check`.
+- Separate clean Python 3.13 installations from wheel and sdist, including
+  import and generation with Lean absent from `PATH`, reduction, DAE export,
+  resource files, version metadata, and artifact replay.
+- All 35 installed package files in each environment matched the final wheel.
+- The installed wheel's `verify_with_lean` compiled a named theorem using
+  `imports=("Mathlib",)` on the pinned Lean 4.36.0 environment.
+
+Earlier targeted compatibility checks passed 33 selected formal scenarios on
+Lean 4.35.0 and Mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`.
+That was a subset run. The full formal run above used Lean 4.36.0.
+The CI matrix declares Python 3.11/3.13; this local record covers Python 3.13.
+Hosted CI results have their own run records.
+
+The regression suites are `test_lean_reconstruction.py`, `test_lean_tactics.py`,
+`test_lean_names.py`, `test_lean_environments.py`, `test_lean_imports.py`, and
+`test_packaging.py`, with additional named-runner tests in `test_lean.py`.
+Reproduction commands are in [testing](testing.md) and
+[development](development.md).
+
+## Historical implementation log — 2026-11-20
+
+The following implementation history was recorded for `0.1.0.dev0`.
 
 Update, 2026-11-20: integration stages DN-DAE-01–12 are implemented — the
 implicit contract, Dnipro time adapter, exact derivative/rank analysis,
@@ -29,7 +94,7 @@ The historical ER results below refer to the previously implemented subset.
 | ER-09 | done | Scalar, sequential, and block bidirectional proofs; new 14 → 4 example |
 | ER-10 | done | Actual runner, proof modes, axiom audit, hashes, and logs |
 | ER-11 | done | JSON AST, machine-readable schema, integrity checks, and reproduction bundle |
-| ER-12 | in_progress | Technical version works; MIT selected; PyPI name availability and stable-release metadata remain open |
+| ER-12 | in_progress | Wheel/sdist and version metadata validated for 0.1.1; MIT selected; release publication remains separate |
 | ER-13 | done | Affine charts, independent composition checks, and complete Lean proof |
 | ER-14 | done | Deterministic budgeted search, metrics, and actual Lean measurements |
 | ER-15 | done | Adapter, stationary projection, formal 4 → 3 / 14 → 3; the old DC reducer delegates to the shared EquiReduce core |
@@ -102,7 +167,7 @@ hosted results are reported separately by GitHub Actions.
     initial data, coverage, and source snapshots are rejected even after
     recomputing the transport hash.
 
-## Confirmed checks
+## Historical confirmed checks — 2026-11-20
 
 ```text
 .venv/bin/python -m pytest -q
@@ -152,7 +217,7 @@ also restored without importing Dnipro. The wheel contains `py.typed`, JSON
 Schema, and pinned Lean configuration; caches, virtual environments, and Dnipro
 code are excluded.
 
-## Standalone repository validation
+## Historical standalone validation — 2026-11-20
 
 The standalone checkout contains only the EquiReduce subtree and preserves
 its two source commits. It was checked separately from the parent project:
@@ -182,9 +247,7 @@ expression `MIT` in package metadata.
 - `generated`, `verified`, and historical JSON results are distinguished.
 - Conditional reduction is not described as complete source-solution coverage.
 - No numerical solver or integrator is added.
-- The implementation did not publish a release or create automatic Git commits.
 
-The remaining original-plan work is the release part of ER-12: decisions on
-name availability and public release metadata; the project owner selected MIT. Technical stages
-are complete within the documented support limits. The package remains
-`0.1.0.dev0`, unpublished.
+ER-12 still tracks release publication. Package metadata, runtime version,
+and documentation currently report `0.1.1`; packaging acceptance is recorded
+above. Technical stages are complete within the documented support limits.

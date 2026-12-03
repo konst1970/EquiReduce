@@ -8,10 +8,11 @@ those decisions may be revised before implementation with consequences recorded.
 
 **Status:** approved by the user, 2026-11-19.
 
-The name refers to reduction that preserves equivalence. The target Python
+The name refers to reduction that preserves equivalence. The Python
 import name is `equireduce`. The separate repository is
 [github.com/konst1970/EquiReduce](https://github.com/konst1970/EquiReduce).
-Availability of the PyPI name has not yet been checked.
+Distribution metadata also uses `equireduce`; publication is managed through
+the [release workflow](development.md).
 
 ## ADR-002 — independent Python package using SymPy
 
@@ -43,7 +44,8 @@ coverage completeness, search completeness, and proof success are separate field
 **Status:** foundational technical decision of this specification.
 
 Lean is optional when installing the Python core, but `verified` status requires
-an actual run of the pinned environment. `proof="require"` has no silent
+an actual run in an explicitly allowed Lean/Mathlib environment. The default
+pair remains pinned to Lean 4.36.0. `proof="require"` has no silent
 fallback. Consequence: separate integration tests, unavailability handling,
 and a reproducible proof bundle.
 
@@ -58,11 +60,10 @@ does not execute Python code.
 
 ## Open decisions
 
-Before a package release, determine
-distribution name availability, final JSON Schema, and minimum supported
-formal export subset. The experimental DAE API and Lean abstractions are
-covered by ADR-007 below. Listing these open questions does not claim that
-the corresponding work has already been completed.
+Release publication, future schema compatibility, and extensions to the formal
+export subset remain separate decisions. The current schemas and tested
+subset are recorded in [artifacts](artifacts.md) and [Lean verification](lean.md).
+The experimental DAE API and Lean abstractions are covered by ADR-007 below.
 
 ## ADR-007 — a narrow verified DAE class
 

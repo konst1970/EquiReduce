@@ -141,3 +141,21 @@ def test_implicit_sympy_sign_assumptions_are_explicit_in_lean(functional):
     )
     assert result.formal_check.status.value == "verified"
     assert "hCond" in result.formal_check.source
+
+
+@pytest.mark.lean
+@pytest.mark.parametrize("imports", [None, ("Mathlib",)])
+@pytest.mark.parametrize("name", ["custom_reduction", "RHMap.M_system_reduction'"])
+def test_real_runner_checks_the_requested_theorem(name, imports, lean_config):
+    system = System.algebraic((a * y - x, x + y - 1), (x, y), parameters=(a,))
+    result = reduce_system(system, candidates=(y,))
+    checked = verify_with_lean(
+        system,
+        result.certificate,
+        config=lean_config,
+        theorem_name=name,
+        imports=imports,
+    )
+    assert checked.status.value == "verified", checked.output
+    assert f"#print axioms {name}" in checked.source
+    assert set(checked.axioms) <= {"propext", "Classical.choice", "Quot.sound"}
