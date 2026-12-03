@@ -1,6 +1,6 @@
 # Implemented API reference
 
-This page is generated from the Python code of `0.1.0.dev0`. The design
+This page is generated from the Python code of `0.1.1`. The design
 contract and future additions are described separately in the [API guide](api.md).
 
 ## Systems and reduction
@@ -117,6 +117,9 @@ contract and future additions are described separately in the [API guide](api.md
 
 ## Lean
 
+For examples and defaults, see [Lean verification](lean.md) and the
+[quickstart](quickstart.md).
+
 ```{autoclass} equireduce.LeanConfig
 ```
 
@@ -124,6 +127,12 @@ contract and future additions are described separately in the [API guide](api.md
 ```
 
 ```{autofunction} equireduce.verify_with_lean
+```
+
+```{autofunction} equireduce.lean.compile_source
+```
+
+```{autoclass} equireduce.result.FormalCheck
 ```
 
 ## Artifacts

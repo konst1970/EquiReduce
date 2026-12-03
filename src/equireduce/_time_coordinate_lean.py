@@ -125,7 +125,7 @@ def generate_time_coordinate_lean(certificate):
         lines += [
             f"      have {name} : {inverse_props[i]} := by",
             f"        refine ({proof}).congr_deriv ?_",
-            "        (try field_simp [" + ", ".join(outer.names) + "]) <;> ring",
+            "        (try field_simp [" + ", ".join(outer.names) + "]) <;> ring1",
         ]
     lines.append("      exact " + _tuple(inverse_has_names))
     inverse_domain = _conjunction([inverse_render(v) for v in inner.conditions])
@@ -134,6 +134,9 @@ def generate_time_coordinate_lean(certificate):
         f"{c.membership} → ({inverse_domain}) := by",
         f"      intro {c.clock} hTime",
         f"      have hOuter := hInverseDomain {c.clock} hTime",
+        # Preserve a typed proof before unpacking the conjunction. An anonymous
+        # tuple passed to convert has no inferred type with multiple conditions.
+        f"      have hProjectedDomain : ({projected_domain}) := hOuter",
         f"      have hRates := hInverseRates {c.clock} hTime",
     ]
     _unpack(lines, "hRates", inverse_has_names, "      ")
@@ -146,11 +149,9 @@ def generate_time_coordinate_lean(certificate):
     lines += [
         "      (try simp only ["
         + ", ".join(inverse_equalities)
-        + "]) <;> convert "
-        + _tuple(outer.names)
-        + " using 1 <;> (try field_simp ["
+        + "]) <;> convert hProjectedDomain using 1 <;> (try field_simp ["
         + ", ".join(outer.names)
-        + "]) <;> (try ring_nf) <;> ring"
+        + "]) <;> (try ring_nf) <;> ring1"
     ]
     # The chosen inverse trajectories satisfy the complete augmented MNA.
     all_diff = []
@@ -203,7 +204,7 @@ def generate_time_coordinate_lean(certificate):
             f"      have {name} : {inverse_render(row)} = 0 := by",
             "        (try field_simp ["
             + ", ".join(outer.names)
-            + "]) <;> (try ring_nf) <;> ring",
+            + "]) <;> (try ring_nf) <;> ring1",
         ]
     lines.append(
         "      exact ⟨"

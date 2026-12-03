@@ -2,7 +2,7 @@
 
 This roadmap defines the original milestone order and completion criteria,
 without calendar deadlines. M1 is implemented and the main engineering scope
-of M2 works in `0.1.0.dev0`; release decisions and subsequent milestones are
+of M2 works in `0.1.1`; release decisions and subsequent milestones are
 tracked in the [progress report](progress.md), including completed extensions.
 
 The [detailed implementation plan](implementation_plan.md) contains ER-01–ER-19,
@@ -46,7 +46,7 @@ Complete when actual Lean tests accept correct transformations, reject
 deliberate errors, and do not allow an unrelated run report or changed proof
 to be presented as a current verification.
 
-**First `0.1.0` release candidate = M1 + M2**, including all general testing
+**First `0.1.1` release candidate = M1 + M2**, including all general testing
 and packaging criteria. Universal DAE reduction and complex automatic search
 are not prerequisites.
 

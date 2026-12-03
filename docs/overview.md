@@ -17,7 +17,7 @@ systems are not guaranteed.
 
 ## Verified starting point
 
-The independent `0.1.0.dev0` implementation in `src/equireduce` is based on this
+The independent `0.1.1` implementation in `src/equireduce` is based on this
 starting point. The new pipeline compiles 14 → 4, 4 → 3, 14 → 3, two examples
 outside electronics, and semi-explicit DAE trajectory correspondence theorems.
 See the [TDD log](progress.md) for the current status.
@@ -49,7 +49,7 @@ BJT laws, the 4 → 3 step, DAE support, or every branch of the Lean generator.
 | Lean proof | Actual bidirectional compilations | Documented SymPy subset |
 | Coordinates and search | Charts, budgets, metrics, benchmark | Finite declared family |
 | Differential equations | Experimental semi-explicit DAEs | Rational reconstruction |
-| Python package | Wheel and sdist | Public release metadata is unfinished |
+| Python package | Wheel and sdist; clean installations checked | Local validation is recorded separately from publication |
 
 ## First release
 

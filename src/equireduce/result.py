@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from enum import StrEnum
@@ -15,6 +16,27 @@ if TYPE_CHECKING:
     from equireduce._core import ReductionResult as CoreResult
     from equireduce.coordinates import AffineTransform
     from equireduce.system import System
+
+
+_DEFAULT_LEAN_ENVIRONMENT = (
+    "4.36.0",
+    "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+)
+
+
+def _normalize_lean_imports(imports: tuple[str, ...] | None) -> tuple[str, ...] | None:
+    if imports is None:
+        return None
+    if not isinstance(imports, (tuple, list)) or any(
+        not isinstance(module, str)
+        or re.fullmatch(
+            r"[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*", module
+        )
+        is None
+        for module in imports
+    ):
+        raise ValueError("imports must be a sequence of dotted Lean module names")
+    return tuple(dict.fromkeys(imports))
 
 
 class ProofStatus(StrEnum):
@@ -48,6 +70,8 @@ class LeanConfig:
     project_dir: str
     command: tuple = ("lake", "env", "lean")
     timeout_seconds: float = 120
+    allowed_environments: tuple[tuple[str, str], ...] = (_DEFAULT_LEAN_ENVIRONMENT,)
+    imports: tuple[str, ...] | None = None
 
     def __post_init__(self):
         if (
@@ -59,6 +83,30 @@ class LeanConfig:
         if not 0 < self.timeout_seconds < float("inf"):
             raise ValueError("timeout_seconds must be positive and finite")
         object.__setattr__(self, "command", tuple(self.command))
+        if not isinstance(self.allowed_environments, (tuple, list)) or not (
+            self.allowed_environments
+        ):
+            raise ValueError("allowed_environments must contain Lean/Mathlib pairs")
+        environments = []
+        for pair in self.allowed_environments:
+            if (
+                not isinstance(pair, (tuple, list))
+                or len(pair) != 2
+                or not all(isinstance(value, str) for value in pair)
+                or re.fullmatch(
+                    r"[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?",
+                    pair[0],
+                )
+                is None
+                or re.fullmatch(r"(?:[0-9a-f]{40}|[0-9a-f]{64})", pair[1]) is None
+            ):
+                raise ValueError(
+                    "allowed_environments requires version strings "
+                    "and full Git revisions"
+                )
+            environments.append((pair[0], pair[1]))
+        object.__setattr__(self, "allowed_environments", tuple(environments))
+        object.__setattr__(self, "imports", _normalize_lean_imports(self.imports))
 
 
 @dataclass(frozen=True)

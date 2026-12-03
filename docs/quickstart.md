@@ -1,6 +1,6 @@
 # Getting started
 
-This guide covers the implemented algebraic version `0.1.0.dev0`.
+This guide covers the implemented algebraic version `0.1.1`.
 Coordinate search and experimental DAEs have separate sections.
 Run the commands from the `EquiReduce` root.
 
@@ -46,7 +46,7 @@ Install Elan/Lean separately. Prepare the pinned Lake project:
 ```bash
 cd lean
 MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
-lake exe cache get Mathlib.Basic.Real.Basic Mathlib.Tactic.FieldSimp Mathlib.Tactic.LinearCombination Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum Mathlib.Tactic.Ring Mathlib.Analysis.Calculus.Deriv.Pow Mathlib.Analysis.Calculus.Deriv.Inv Mathlib.Analysis.Calculus.Deriv.Add Mathlib.Analysis.Calculus.Deriv.Prod Mathlib.Analysis.SpecialFunctions.ExpDeriv Mathlib.Tactic.Convert
+lake exe cache get Mathlib
 cd ..
 ```
 
@@ -68,6 +68,51 @@ only after compilation and axiom auditing.
 The current formal subset includes rational arithmetic, integer powers,
 condition predicates, and opaque functions. For example, explicit `sin` in a
 residual yields `unsupported` rather than an unsupported claim of proof.
+
+### Named certificates and imports
+
+Give each certificate a distinct theorem name when exporting several proofs
+into the same Lean project. Qualified names and apostrophes are supported;
+helper declarations are isolated automatically.
+
+```python
+from equireduce import generate_lean, verify_with_lean
+
+name = "RHMap.M_system_reduction"
+source = generate_lean(
+    system, result.certificate, theorem_name=name, imports=("Mathlib",),
+)
+check = verify_with_lean(
+    system, result.certificate, config=LeanConfig(project_dir="lean"),
+    theorem_name=name, imports=("Mathlib",),
+)
+assert check.status.value == "verified"
+```
+
+`imports=("Mathlib",)` replaces the complete generated import list, including
+helper proofs. Omitting it uses the exporter defaults. Keep all imports before
+declarations when combining standalone source strings in one file.
+
+### Another prepared Lean environment
+
+The default policy allows Lean 4.36.0 with the bundled Mathlib revision.
+For another prepared project, explicitly allow its version/revision pair:
+
+```python
+older = LeanConfig(
+    project_dir="/path/to/grh-lean/grh",
+    allowed_environments=(
+        ("4.35.0", "56a005855ea17e0b0958f73ec801ae140b0a1679"),
+    ),
+    imports=("Mathlib",),
+)
+```
+
+Use that configuration as `config=older` for `verify_with_lean`, or as
+`lean=older` for `reduce_system`. Its `imports` setting also applies to
+`proof="generate"`. The runner checks the project pins, executable version,
+and dependency working trees before compiling. See [Lean verification](lean.md)
+for import precedence, failure statuses, and supported version syntax.
 
 ## Portable bundle
 

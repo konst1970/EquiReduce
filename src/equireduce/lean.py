@@ -15,7 +15,11 @@ from time import perf_counter
 
 import sympy as sp
 
-from equireduce._lean_export import LeanExportError, generate_lean_reduction_source
+from equireduce._lean_export import (
+    _LEAN_KEYWORDS,
+    LeanExportError,
+    generate_lean_reduction_source,
+)
 from equireduce.api import verify_certificate
 from equireduce.dae import DAECertificate, DAESystem, verify_dae_certificate
 from equireduce.errors import (
@@ -29,11 +33,13 @@ from equireduce.implicit_reduction import (
     verify_implicit_certificate,
 )
 from equireduce.result import (
+    _DEFAULT_LEAN_ENVIRONMENT,
     Certificate,
     CoordinateCertificate,
     FormalCheck,
     LeanConfig,
     ProofStatus,
+    _normalize_lean_imports,
 )
 from equireduce.system import System
 from equireduce.time_coordinates import (
@@ -41,9 +47,79 @@ from equireduce.time_coordinates import (
     verify_implicit_coordinate_certificate,
 )
 
-MATHLIB_REVISION = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
-TOOLCHAIN = "leanprover/lean4:v4.36.0"
+MATHLIB_REVISION = _DEFAULT_LEAN_ENVIRONMENT[1]
+TOOLCHAIN = f"leanprover/lean4:v{_DEFAULT_LEAN_ENVIRONMENT[0]}"
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+
+
+def _validate_theorem_name(theorem_name: str) -> None:
+    reserved = _LEAN_KEYWORDS | {
+        "_",
+        "_root_",
+        "admit",
+        "axiom",
+        "class",
+        "def",
+        "inductive",
+        "instance",
+        "lemma",
+        "mutual",
+        "noncomputable",
+        "sorry",
+        "unsafe",
+        "variable",
+        "variables",
+    }
+    if not isinstance(theorem_name, str) or any(
+        re.fullmatch(r"[A-Za-z_][A-Za-z0-9_']*", part) is None or part in reserved
+        for part in theorem_name.split(".")
+    ):
+        raise ValueError("theorem_name must be a Lean identifier or qualified name")
+
+
+def _name_lean_source(source: str, theorem_name: str) -> str:
+    """Name the final theorem and isolate the entire composed proof's helpers."""
+    if theorem_name == "reduction_equivalence":
+        return source
+    # Every exporter emits one final declaration and audit with this name.
+    # Rename only those markers, preserving symbols and helper references.
+    declaration = "theorem reduction_equivalence "
+    audit = "#print axioms reduction_equivalence\n"
+    if source.count(declaration) != 1 or not source.endswith(audit):
+        raise LeanExportError("expected one final reduction theorem and axiom audit")
+    source = source.removesuffix(audit).replace(
+        declaration, f"theorem _root_.{theorem_name} ", 1
+    )
+    imports: list[str] = []
+    body: list[str] = []
+    for line in source.splitlines():
+        (imports if line.startswith("import ") else body).append(line)
+    namespace = "equireduce_proof_" + hashlib.sha256(theorem_name.encode()).hexdigest()
+    return "\n".join(
+        [
+            *imports,
+            f"namespace {namespace}",
+            *body,
+            f"end {namespace}",
+            f"#print axioms {theorem_name}",
+            "",
+        ]
+    )
+
+
+def _prepare_lean_source(
+    source: str, theorem_name: str, imports: tuple[str, ...] | None
+) -> str:
+    if imports is not None:
+        # Finalize after composition so helper exporters cannot reintroduce
+        # imports that are unavailable in the caller's Mathlib revision.
+        body = "".join(
+            line
+            for line in source.splitlines(keepends=True)
+            if not line.startswith("import ")
+        )
+        source = "".join(f"import {module}\n" for module in imports) + body
+    return _name_lean_source(source, theorem_name)
 
 
 def generate_lean(
@@ -55,29 +131,45 @@ def generate_lean(
     | ImplicitCoordinateCertificate,
     *,
     config: LeanConfig | None = None,
+    theorem_name: str = "reduction_equivalence",
+    imports: tuple[str, ...] | None = None,
 ) -> str:
     """Export the exact caller-supplied system and checked trace."""
+    _validate_theorem_name(theorem_name)
+    imports = _normalize_lean_imports(
+        imports
+        if imports is not None
+        else config.imports
+        if config is not None
+        else None
+    )
     if isinstance(certificate, ImplicitCoordinateCertificate):
         from equireduce._time_coordinate_lean import generate_time_coordinate_lean
 
         check = verify_implicit_coordinate_certificate(system, certificate)
         if check.status.value != "verified":
             raise CertificateError("; ".join((*check.failures, *check.unresolved)))
-        return generate_time_coordinate_lean(certificate)
+        return _prepare_lean_source(
+            generate_time_coordinate_lean(certificate), theorem_name, imports
+        )
     if isinstance(certificate, ImplicitReductionCertificate):
         check = verify_implicit_certificate(system, certificate)
         if check.status.value != "verified":
             raise CertificateError("; ".join((*check.failures, *check.unresolved)))
         from equireduce._implicit_lean import generate_implicit_lean
 
-        return generate_implicit_lean(certificate)
+        return _prepare_lean_source(
+            generate_implicit_lean(certificate), theorem_name, imports
+        )
     if isinstance(certificate, DAECertificate):
         from equireduce._dae_lean import generate_dae_lean
 
         check = verify_dae_certificate(system, certificate)
         if check.status.value != "verified":
             raise CertificateError("; ".join((*check.failures, *check.unresolved)))
-        return generate_dae_lean(certificate)
+        return _prepare_lean_source(
+            generate_dae_lean(certificate), theorem_name, imports
+        )
     if not isinstance(system, System):
         raise CertificateError("algebraic certificate requires an algebraic System")
     check = verify_certificate(system, certificate)
@@ -86,7 +178,9 @@ def generate_lean(
     if isinstance(certificate, CoordinateCertificate):
         from equireduce._coordinate_lean import generate_coordinate_lean
 
-        return generate_coordinate_lean(certificate)
+        return _prepare_lean_source(
+            generate_coordinate_lean(certificate), theorem_name, imports
+        )
     core = certificate.reduction
     expressions = (*core.source_residuals, *core.reduced_residuals, *core.conditions)
     for expression in expressions:
@@ -107,16 +201,24 @@ def generate_lean(
         source = generate_lean_reduction_source(core)
         if any(v.has(sp.exp) for v in expressions):
             source = "import Mathlib.Analysis.SpecialFunctions.ExpDeriv\n" + source
-        return source
+        return _prepare_lean_source(source, theorem_name, imports)
     except LeanExportError as exc:
         raise UnsupportedExpressionError(str(exc)) from exc
 
 
-def compile_source(source: str, *, config: LeanConfig | None) -> FormalCheck:
+def compile_source(
+    source: str,
+    *,
+    config: LeanConfig | None,
+    theorem_name: str = "reduction_equivalence",
+) -> FormalCheck:
     """Compile a theorem; this function alone does not associate it with an input."""
+    _validate_theorem_name(theorem_name)
     digest = hashlib.sha256(source.encode()).hexdigest()
     started = perf_counter()
     command = ()
+    actual_version = None
+    revision = None
 
     def outcome(status, output, **kwargs):
         return FormalCheck(
@@ -127,6 +229,8 @@ def compile_source(source: str, *, config: LeanConfig | None) -> FormalCheck:
             command=command,
             seconds=perf_counter() - started,
             checked_at_utc=datetime.now(UTC).isoformat(),
+            toolchain_version=actual_version,
+            mathlib_revision=revision,
             **kwargs,
         )
 
@@ -145,8 +249,20 @@ def compile_source(source: str, *, config: LeanConfig | None) -> FormalCheck:
         )
     except (OSError, ValueError, KeyError, StopIteration) as exc:
         return outcome(ProofStatus.UNAVAILABLE, f"unprepared Lean project: {exc}")
-    if toolchain != TOOLCHAIN or revision != MATHLIB_REVISION:
-        return outcome(ProofStatus.UNSUPPORTED, "unrecognized Lean/Mathlib versions")
+    expected_version = next(
+        (
+            lean_version
+            for lean_version, mathlib_revision in config.allowed_environments
+            if toolchain == f"leanprover/lean4:v{lean_version}"
+            and revision == mathlib_revision
+        ),
+        None,
+    )
+    if expected_version is None:
+        return outcome(
+            ProofStatus.UNSUPPORTED,
+            f"Lean/Mathlib pair is not allowed: {toolchain}, {revision}",
+        )
     try:
         for package in manifest["packages"]:
             package_dir = directory / ".lake/packages" / package["name"]
@@ -178,11 +294,24 @@ def compile_source(source: str, *, config: LeanConfig | None) -> FormalCheck:
             text=True,
             timeout=config.timeout_seconds,
         )
-        if version.returncode or "version 4.36.0," not in version.stdout:
+        actual_version = version.stdout.strip()
+        if version.returncode:
             return outcome(ProofStatus.UNAVAILABLE, version.stdout + version.stderr)
-        with tempfile.TemporaryDirectory(
-            prefix="equireduce_", dir=directory / ".lake"
-        ) as temp:
+        reported_version = re.search(r"\bLean \(version ([^,\s()]+),", version.stdout)
+        if reported_version is None:
+            return outcome(
+                ProofStatus.UNAVAILABLE,
+                "cannot parse Lean executable version: "
+                + version.stdout
+                + version.stderr,
+            )
+        if reported_version[1] != expected_version:
+            return outcome(
+                ProofStatus.UNSUPPORTED,
+                f"Lean executable version {reported_version[1]} does not match "
+                f"project toolchain {expected_version}",
+            )
+        with tempfile.TemporaryDirectory(prefix="equireduce_") as temp:
             proof = Path(temp) / "Proof.lean"
             proof.write_text(source, encoding="utf-8")
             command = (*config.command, "-DwarningAsError=true", str(proof))
@@ -198,18 +327,21 @@ def compile_source(source: str, *, config: LeanConfig | None) -> FormalCheck:
     except (OSError, subprocess.CalledProcessError) as exc:
         return outcome(ProofStatus.UNAVAILABLE, str(exc))
     output = compiled.stdout + compiled.stderr
-    match = re.search(
-        r"'reduction_equivalence' depends on axioms:\s*\[([^]]*)\]", output
+    matches = re.findall(
+        rf"'{re.escape(theorem_name)}' depends on axioms:\s*\[([^]]*)\]", output
     )
-    no_axioms = "'reduction_equivalence' does not depend on any axioms" in output
-    axioms = (
-        tuple(value.strip() for value in match[1].split(",") if value.strip())
-        if match
-        else ()
+    no_axioms = f"'{theorem_name}' does not depend on any axioms" in output
+    axioms = tuple(
+        dict.fromkeys(
+            value.strip()
+            for match in matches
+            for value in match.split(",")
+            if value.strip()
+        )
     )
     success = (
         compiled.returncode == 0
-        and (match or no_axioms)
+        and (matches or no_axioms)
         and set(axioms) <= ALLOWED_AXIOMS
     )
     return outcome(
@@ -217,8 +349,6 @@ def compile_source(source: str, *, config: LeanConfig | None) -> FormalCheck:
         output,
         returncode=compiled.returncode,
         axioms=axioms,
-        toolchain_version=version.stdout.strip(),
-        mathlib_revision=revision,
         origin="compiled",
     )
 
@@ -232,21 +362,29 @@ def verify_with_lean(
     | ImplicitCoordinateCertificate,
     *,
     config: LeanConfig | None,
+    theorem_name: str = "reduction_equivalence",
+    imports: tuple[str, ...] | None = None,
 ) -> FormalCheck:
     """Verify the certificate and compile its exact formal translation."""
     try:
-        source = generate_lean(system, certificate)
+        source = generate_lean(
+            system,
+            certificate,
+            config=config,
+            theorem_name=theorem_name,
+            imports=imports,
+        )
     except CertificateError as exc:
         return FormalCheck(ProofStatus.FAILED, output=str(exc))
     except UnsupportedExpressionError as exc:
         return FormalCheck(ProofStatus.UNSUPPORTED, output=str(exc))
-    return compile_source(source, config=config)
+    return compile_source(source, config=config, theorem_name=theorem_name)
 
 
 def attach_proof(result, *, proof, config):
     if proof == "generate":
         try:
-            source = generate_lean(result.source, result.certificate)
+            source = generate_lean(result.source, result.certificate, config=config)
             check = FormalCheck(
                 ProofStatus.GENERATED,
                 source=source,

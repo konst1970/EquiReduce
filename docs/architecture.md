@@ -16,7 +16,7 @@ or Mathlib.
 
 ## Planned structure
 
-`0.1.0.dev0` already includes `system.py`, `result.py`, `conditions.py`,
+`0.1.1` already includes `system.py`, `result.py`, `conditions.py`,
 `api.py`, `artifacts.py`, `lean.py`, `coordinates.py`, `search.py`,
 `metrics.py`, `dae.py`, and private modules `_core.py`, `_lean_export.py`,
 `_coordinate_lean.py`, and `_dae_lean.py`. Extracted primitives remain in

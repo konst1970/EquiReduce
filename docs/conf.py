@@ -1,8 +1,10 @@
 """Build design documentation and the reference for the installed Python API."""
 
+from equireduce import __version__
+
 project = "EquiReduce"
 author = "EquiReduce contributors"
-release = "0.1.0.dev0"
+release = __version__
 language = "en"
 extensions = [
     "myst_parser",
