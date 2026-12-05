@@ -13,3 +13,14 @@ build/
 docs/_build/
 .hypothesis/
 examples/output/
+
+# LaTeX build artifacts
+docs/**/*.aux
+docs/**/*.fdb_latexmk
+docs/**/*.fls
+docs/**/*.log
+docs/**/*.out
+docs/**/*.pdf
+docs/**/*.synctex.gz
+docs/**/*.toc
+docs/**/*.xdv
