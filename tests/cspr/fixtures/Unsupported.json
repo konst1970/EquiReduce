@@ -4,7 +4,7 @@
     {
       "type_text": "∀ (n m : ℕ), m = n + 1 → m - n = 1",
       "status": "unsupported",
-      "statement_text": "∀ (n m : ℕ), m = n + (1 : ℕ) → m - n = (1 : ℕ)",
+      "statement_text": "∀ (n m : Nat), Eq m (HAdd.hAdd n (1 : Nat)) → Eq (HSub.hSub m n) (1 : Nat)",
       "reason": "binder `n` has type `ℕ`, only ℝ variables and hypotheses are supported",
       "name": "CSPRExamples.Unsupported.natural",
       "line": 7,
@@ -37,7 +37,7 @@
     {
       "type_text": "∀ (a : ℝ), 0 ≤ a → ∃ x, x ^ 2 = a",
       "status": "unsupported",
-      "statement_text": "∀ (a : ℝ), (0 : ℝ) ≤ a → ∃ x, x ^ (2 : ℕ) = a",
+      "statement_text": "∀ (a : Real), LE.le (0 : Real) a → Exists fun x => Eq (HPow.hPow x (2 : Nat)) a",
       "reason": "conclusion: existential quantifier `∃ x, x ^ 2 = a` is not supported",
       "name": "CSPRExamples.Unsupported.exists_root",
       "line": 10,
@@ -78,7 +78,7 @@
     {
       "type_text": "∀ (x : ℝ), x = 1 ∨ x = 2 → x ≤ 2",
       "status": "unsupported",
-      "statement_text": "∀ (x : ℝ), x = (1 : ℝ) ∨ x = (2 : ℝ) → x ≤ (2 : ℝ)",
+      "statement_text": "∀ (x : Real), Or (Eq x (1 : Real)) (Eq x (2 : Real)) → LE.le x (2 : Real)",
       "reason": "hypothesis `h`: disjunction `x = 1 ∨ x = 2` is not supported",
       "name": "CSPRExamples.Unsupported.disjunction",
       "line": 13,
@@ -105,7 +105,7 @@
     {
       "type_text": "∀ (f : ℝ → ℝ) (x : ℝ), f x = 0 → f x ≤ 0",
       "status": "unsupported",
-      "statement_text": "∀ (f : ℝ → ℝ) (x : ℝ), f x = (0 : ℝ) → f x ≤ (0 : ℝ)",
+      "statement_text": "∀ (f : Real → Real) (x : Real), Eq (f x) (0 : Real) → LE.le (f x) (0 : Real)",
       "reason": "binder `f` has type `ℝ → ℝ`, only ℝ variables and hypotheses are supported",
       "name": "CSPRExamples.Unsupported.function_binder",
       "line": 16,
@@ -160,7 +160,7 @@
     {
       "type_text": "∀ (k : ℤ) (x : ℝ), x = ↑k → x = ↑k",
       "status": "unsupported",
-      "statement_text": "∀ (k : ℤ) (x : ℝ), x = ↑k → x = ↑k",
+      "statement_text": "∀ (k : Int) (x : Real), Eq x ↑k → Eq x ↑k",
       "reason": "binder `k` has type `ℤ`, only ℝ variables and hypotheses are supported",
       "name": "CSPRExamples.Unsupported.integer_equality",
       "line": 19,

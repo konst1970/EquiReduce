@@ -120,7 +120,7 @@ def test_linear_chain_emission():
     )
     certificate = texts.certificate.splitlines()
     assert certificate[0].startswith(
-        "theorem _root_.ER.CSPRExamples.LinearChain.chain : ∀ (a x y z w : ℝ)"
+        "theorem _root_.ER.CSPRExamples.LinearChain.chain : ∀ (a x y z w : Real)"
     )
     assert "  intro a x y z w h1 h2 h3 h4" in certificate
     assert "  subst e0" in certificate
@@ -159,6 +159,8 @@ def test_reduced_file_layout_and_blocks():
         assert block.theorem == "CSPRExamples.LinearChain.chain"
     assert blocks[0].end < blocks[1].start
     assert forbidden_constructs(text) == []
+    # Unknown names must fail instead of becoming implicit variables.
+    assert "set_option autoImplicit false" in lines
 
 
 def test_check_file_contains_original_and_checks():

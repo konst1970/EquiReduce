@@ -2,6 +2,32 @@
 
 Current validation: 2026-12-03. Package version: `0.1.1`.
 
+## CSPR stages S0–S5 — 2026-12-06 (branch RH1)
+
+Design: `docs/cspr/design.tex`. Each stage followed Red → Green → Refactor;
+detailed records are in the local `logs/development.log`.
+
+- S1 extraction, S2 reduction, S3 emission and Lean verification (C1–C4),
+  S4 modes, metrics and reports, S5 module-system support, 17 Mathlib
+  `Archive/Imo` files (Apache-2.0, provenance in
+  `examples/cspr/external/PROVENANCE.md`) and the benchmark.
+- Follow-up: statements are restated without notation and generated files
+  use `autoImplicit false`.
+
+```text
+.venv/bin/python -m pytest -m 'not lean' -q
+422 passed, 8 skipped, 127 deselected
+
+EQUIREDUCE_REQUIRE_LEAN=1 .venv/bin/python -m pytest -m lean -q
+127 passed, 430 deselected in 987.14s
+```
+
+Benchmark (27 files, 108 theorems, `examples/cspr/benchmark/benchmark.md`):
+reduce 19 reduced / 22 no-improvement / 67 unsupported; shorten 2 shortened;
+both 18 reduced + 2 shortened; no failures, limits or file errors. The
+external files give no improvement (61 of 81 unsupported, 20 without equality
+hypotheses); 37 of 41 improvements have longer proofs than the originals.
+
 ## Version update to 0.1.1 — 2026-12-03
 
 The version-only update aligns `pyproject.toml`, the runtime package, both

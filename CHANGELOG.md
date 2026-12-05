@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased — CSPR (branch RH1)
+
+- Add CSPR (Certified Symbolic Proof Reduction) in `equireduce.cspr`: a Lean
+  extractor of top-level theorem statements over ℝ, translation to SymPy with
+  Lean's total division, elimination with the core, and generated
+  `Foo_Reduced.lean` / `Foo_Check.lean` files checked by Lean (C1–C4: strict
+  compilation, `@foo = @ER.foo := rfl`, axiom subset, no forbidden constructs).
+- Modes `reduce`, `shorten` and `both`; metrics before/after (variables,
+  hypotheses, net proof lines, bytes, heartbeats); `report.json`/`report.md`;
+  CLI `python -m equireduce.cspr reduce|benchmark`.
+- Support Lean module-system files; restate statements without notation and
+  with `autoImplicit false`, so scoped notation (such as `π`) cannot change
+  their meaning between the Reduced and Check files.
+- Benchmark on 10 own and 17 Mathlib `Archive/Imo` files (27 files, 108
+  theorems): 19 reduced, 2 shortened; no improvement on the external files;
+  37 of 41 improvements have longer proofs. See `examples/cspr/benchmark/`.
+
 ## 0.1.1 — unreleased
 
 Changes in the working tree, validated on 2026-12-03:

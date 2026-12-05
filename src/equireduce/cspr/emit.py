@@ -44,6 +44,10 @@ from equireduce.cspr.translate import (
 )
 from equireduce.errors import EquiReduceError
 
+GENERATED_OPTIONS = (
+    # Unknown names must be errors, never implicit variables.
+    ("autoImplicit", "false"),
+)
 LINTER_OPTIONS = (
     "linter.unusedVariables",
     "linter.unreachableTactic",
@@ -450,7 +454,7 @@ class _Writer:
 
 
 def _options() -> str:
-    return "\n".join(f"set_option {option} false" for option in LINTER_OPTIONS)
+    return "\n".join(generated_options())
 
 
 def _body(writer: _Writer, items: Sequence[TheoremTexts], probe: bool = False) -> None:
@@ -524,6 +528,14 @@ def render_check_file(
     return writer.text(), writer.blocks
 
 
+def generated_options() -> list[str]:
+    """``set_option`` lines at the start of every generated part."""
+    return [f"set_option {name} {value}" for name, value in GENERATED_OPTIONS] + [
+        f"set_option {option} false" for option in LINTER_OPTIONS
+    ]
+
+
+_ALLOWED_OPTIONS = {name for name, _ in GENERATED_OPTIONS} | set(LINTER_OPTIONS)
 _FORBIDDEN = re.compile(
     r"\b(sorry|admit|native_decide|axiom|unsafe|implemented_by|extern|decide := true)\b"
 )
@@ -537,7 +549,7 @@ def forbidden_constructs(text: str) -> list[str]:
         code = line.split("--", 1)[0]
         if match := _FORBIDDEN.search(code):
             found.append(f"line {number}: {match.group(0)}")
-        if (option := _OPTION.match(code)) and option.group(1) not in LINTER_OPTIONS:
+        if (option := _OPTION.match(code)) and option.group(1) not in _ALLOWED_OPTIONS:
             found.append(f"line {number}: set_option {option.group(1)}")
     return found
 

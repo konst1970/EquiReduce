@@ -4,7 +4,7 @@
     {
       "type_text": "∀ (a b c : ℝ), b = a + 1 → c = b + 1 → c = a + 2",
       "status": "supported",
-      "statement_text": "∀ (a b c : ℝ), b = a + (1 : ℝ) → c = b + (1 : ℝ) → c = a + (2 : ℝ)",
+      "statement_text": "∀ (a b c : Real), Eq b (HAdd.hAdd a (1 : Real)) → Eq c (HAdd.hAdd b (1 : Real)) → Eq c (HAdd.hAdd a (2 : Real))",
       "reason": null,
       "name": "CSPRExamples.Modes.long_linear",
       "line": 8,
@@ -117,7 +117,7 @@
     {
       "type_text": "∀ (a b : ℝ), 0 ≤ a → 0 ≤ b → 0 ≤ a + b",
       "status": "supported",
-      "statement_text": "∀ (a b : ℝ), (0 : ℝ) ≤ a → (0 : ℝ) ≤ b → (0 : ℝ) ≤ a + b",
+      "statement_text": "∀ (a b : Real), LE.le (0 : Real) a → LE.le (0 : Real) b → LE.le (0 : Real) (HAdd.hAdd a b)",
       "reason": null,
       "name": "CSPRExamples.Modes.already_short",
       "line": 13,
@@ -206,7 +206,7 @@
     {
       "type_text": "∀ (a b : ℝ), 0 < a → 0 < b → 0 < a * b",
       "status": "supported",
-      "statement_text": "∀ (a b : ℝ), (0 : ℝ) < a → (0 : ℝ) < b → (0 : ℝ) < a * b",
+      "statement_text": "∀ (a b : Real), LT.lt (0 : Real) a → LT.lt (0 : Real) b → LT.lt (0 : Real) (HMul.hMul a b)",
       "reason": null,
       "name": "CSPRExamples.Modes.nothing_to_eliminate",
       "line": 16,

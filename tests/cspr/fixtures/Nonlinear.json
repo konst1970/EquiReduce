@@ -4,7 +4,7 @@
     {
       "type_text": "∀ (x u v w : ℝ), u = x ^ 2 → v = u ^ 2 + 1 → w = v + x → w = x ^ 4 + x + 1",
       "status": "supported",
-      "statement_text": "∀ (x u v w : ℝ), u = x ^ (2 : ℕ) → v = u ^ (2 : ℕ) + (1 : ℝ) → w = v + x → w = x ^ (4 : ℕ) + x + (1 : ℝ)",
+      "statement_text": "∀ (x u v w : Real), Eq u (HPow.hPow x (2 : Nat)) → Eq v (HAdd.hAdd (HPow.hPow u (2 : Nat)) (1 : Real)) → Eq w (HAdd.hAdd v x) → Eq w (HAdd.hAdd (HAdd.hAdd (HPow.hPow x (4 : Nat)) x) (1 : Real))",
       "reason": null,
       "name": "CSPRExamples.Nonlinear.quartic",
       "line": 7,
@@ -168,7 +168,7 @@
     {
       "type_text": "∀ (x y : ℝ), x ≠ 0 → y = x ^ 2 → y / x = x",
       "status": "supported",
-      "statement_text": "∀ (x y : ℝ), x ≠ (0 : ℝ) → y = x ^ (2 : ℕ) → y / x = x",
+      "statement_text": "∀ (x y : Real), Ne x (0 : Real) → Eq y (HPow.hPow x (2 : Nat)) → Eq (HDiv.hDiv y x) x",
       "reason": null,
       "name": "CSPRExamples.Nonlinear.quotient",
       "line": 12,

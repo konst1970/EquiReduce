@@ -4,7 +4,7 @@
     {
       "type_text": "∀ (a x y z w : ℝ), x = a + 1 → y = 2 * x → z = y + 3 → w = 3 * z - 4 → w = 6 * a + 11",
       "status": "supported",
-      "statement_text": "∀ (a x y z w : ℝ), x = a + (1 : ℝ) → y = (2 : ℝ) * x → z = y + (3 : ℝ) → w = (3 : ℝ) * z - (4 : ℝ) → w = (6 : ℝ) * a + (11 : ℝ)",
+      "statement_text": "∀ (a x y z w : Real), Eq x (HAdd.hAdd a (1 : Real)) → Eq y (HMul.hMul (2 : Real) x) → Eq z (HAdd.hAdd y (3 : Real)) → Eq w (HSub.hSub (HMul.hMul (3 : Real) z) (4 : Real)) → Eq w (HAdd.hAdd (HMul.hMul (6 : Real) a) (11 : Real))",
       "reason": null,
       "name": "CSPRExamples.LinearChain.chain",
       "line": 7,

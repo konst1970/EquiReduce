@@ -4,7 +4,7 @@
     {
       "type_text": "∀ (a b c : ℝ), c = a + b → 0 ≤ a → 0 ≤ b → 0 ≤ c",
       "status": "supported",
-      "statement_text": "∀ (a b c : ℝ), c = a + b → (0 : ℝ) ≤ a → (0 : ℝ) ≤ b → (0 : ℝ) ≤ c",
+      "statement_text": "∀ (a b c : Real), Eq c (HAdd.hAdd a b) → LE.le (0 : Real) a → LE.le (0 : Real) b → LE.le (0 : Real) c",
       "reason": null,
       "name": "CSPRExamples.Inequalities.sum_nonneg",
       "line": 7,
@@ -118,7 +118,7 @@
     {
       "type_text": "∀ (a c : ℝ), c = a ^ 2 + 1 → c > 0",
       "status": "supported",
-      "statement_text": "∀ (a c : ℝ), c = a ^ (2 : ℕ) + (1 : ℝ) → c > (0 : ℝ)",
+      "statement_text": "∀ (a c : Real), Eq c (HAdd.hAdd (HPow.hPow a (2 : Nat)) (1 : Real)) → GT.gt c (0 : Real)",
       "reason": null,
       "name": "CSPRExamples.Inequalities.strict",
       "line": 11,
@@ -193,7 +193,7 @@
     {
       "type_text": "∀ (a b c : ℝ), c = a + b → a ≥ 0 → 0 < b → 0 < c ∧ c ≥ b",
       "status": "supported",
-      "statement_text": "∀ (a b c : ℝ), c = a + b → a ≥ (0 : ℝ) → (0 : ℝ) < b → (0 : ℝ) < c ∧ c ≥ b",
+      "statement_text": "∀ (a b c : Real), Eq c (HAdd.hAdd a b) → GE.ge a (0 : Real) → LT.lt (0 : Real) b → And (LT.lt (0 : Real) c) (GE.ge c b)",
       "reason": null,
       "name": "CSPRExamples.Inequalities.bounds",
       "line": 15,

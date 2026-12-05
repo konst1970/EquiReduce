@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "theorems": [
+    {
+      "type_text": "∀ (x : ℝ), x = π + 1 → x - 1 = π",
+      "status": "supported",
+      "statement_text": "∀ (x : Real), Eq x (HAdd.hAdd Real.pi (1 : Real)) → Eq (HSub.hSub x (1 : Real)) Real.pi",
+      "reason": null,
+      "name": "CSPRExamples.Scoped.pi_shift",
+      "line": 10,
+      "end_line": 12,
+      "end_column": 6,
+      "conclusion": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "sub",
+            "args": [
+              {
+                "op": "var",
+                "binder": 0
+              },
+              {
+                "op": "num",
+                "num": 1,
+                "den": 1
+              }
+            ]
+          },
+          {
+            "op": "atom",
+            "id": 0
+          }
+        ]
+      },
+      "column": 0,
+      "binders": [
+        {
+          "type_text": "ℝ",
+          "name": "x",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "x = π + 1",
+          "name": "h",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "binder": 0
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "atom",
+                    "id": 0
+                  },
+                  {
+                    "op": "num",
+                    "num": 1,
+                    "den": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "binder_info": "default"
+        }
+      ],
+      "atoms": [
+        {
+          "text": "Real.pi",
+          "id": 0,
+          "depends_on": []
+        }
+      ]
+    },
+    {
+      "type_text": "∀ (c x : ℝ), c = cos (π / 7) → x = 2 * c → x / 2 = cos (π / 7)",
+      "status": "supported",
+      "statement_text": "∀ (c x : Real), Eq c (Real.cos (HDiv.hDiv Real.pi (7 : Real))) → Eq x (HMul.hMul (2 : Real) c) → Eq (HDiv.hDiv x (2 : Real)) (Real.cos (HDiv.hDiv Real.pi (7 : Real)))",
+      "reason": null,
+      "name": "CSPRExamples.Scoped.cos_atom",
+      "line": 14,
+      "end_line": 16,
+      "end_column": 6,
+      "conclusion": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "div",
+            "args": [
+              {
+                "op": "var",
+                "binder": 1
+              },
+              {
+                "op": "num",
+                "num": 2,
+                "den": 1
+              }
+            ]
+          },
+          {
+            "op": "atom",
+            "id": 0
+          }
+        ]
+      },
+      "column": 0,
+      "binders": [
+        {
+          "type_text": "ℝ",
+          "name": "c",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "ℝ",
+          "name": "x",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "c = cos (π / 7)",
+          "name": "hc",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "binder": 0
+              },
+              {
+                "op": "atom",
+                "id": 0
+              }
+            ]
+          },
+          "binder_info": "default"
+        },
+        {
+          "type_text": "x = 2 * c",
+          "name": "hx",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "binder": 1
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "num",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "binder": 0
+                  }
+                ]
+              }
+            ]
+          },
+          "binder_info": "default"
+        }
+      ],
+      "atoms": [
+        {
+          "text": "Real.cos (HDiv.hDiv Real.pi (7 : Real))",
+          "id": 0,
+          "depends_on": []
+        }
+      ]
+    }
+  ],
+  "lean_version": "4.36.0",
+  "format": "equireduce-cspr-extract"
+}

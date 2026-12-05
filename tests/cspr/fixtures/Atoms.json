@@ -4,7 +4,7 @@
     {
       "type_text": "∀ {b : ℝ} (L x : ℝ), L = Real.log b → x = 2 * L → x = 2 * Real.log b",
       "status": "supported",
-      "statement_text": "∀ {b : ℝ} (L x : ℝ), L = Real.log b → x = (2 : ℝ) * L → x = (2 : ℝ) * Real.log b",
+      "statement_text": "∀ {b : Real} (L x : Real), Eq L (Real.log b) → Eq x (HMul.hMul (2 : Real) L) → Eq x (HMul.hMul (2 : Real) (Real.log b))",
       "reason": null,
       "name": "CSPRExamples.Atoms.log_scale",
       "line": 7,
@@ -115,7 +115,7 @@
     {
       "type_text": "∀ (a x : ℝ), x = 1.5 * a → 2 * x = 3 * a",
       "status": "supported",
-      "statement_text": "∀ (a x : ℝ), x = 1.5 * a → (2 : ℝ) * x = (3 : ℝ) * a",
+      "statement_text": "∀ (a x : Real), Eq x (HMul.hMul 1.5 a) → Eq (HMul.hMul (2 : Real) x) (HMul.hMul (3 : Real) a)",
       "reason": null,
       "name": "CSPRExamples.Atoms.decimal",
       "line": 11,
@@ -203,7 +203,7 @@
     {
       "type_text": "∀ (a x : ℝ), a ≠ 0 → x = a⁻¹ → x * a = 1",
       "status": "supported",
-      "statement_text": "∀ (a x : ℝ), a ≠ (0 : ℝ) → x = a⁻¹ → x * a = (1 : ℝ)",
+      "statement_text": "∀ (a x : Real), Ne a (0 : Real) → Eq x (Inv.inv a) → Eq (HMul.hMul x a) (1 : Real)",
       "reason": null,
       "name": "CSPRExamples.Atoms.inverse",
       "line": 15,
@@ -296,7 +296,7 @@
     {
       "type_text": "∀ (a x : ℝ), x = -a / 2 → 2 * x + a = 0",
       "status": "supported",
-      "statement_text": "∀ (a x : ℝ), x = -a / (2 : ℝ) → (2 : ℝ) * x + a = (0 : ℝ)",
+      "statement_text": "∀ (a x : Real), Eq x (HDiv.hDiv (Neg.neg a) (2 : Real)) → Eq (HAdd.hAdd (HMul.hMul (2 : Real) x) a) (0 : Real)",
       "reason": null,
       "name": "CSPRExamples.Atoms.negation",
       "line": 19,

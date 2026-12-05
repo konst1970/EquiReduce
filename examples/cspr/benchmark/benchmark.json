@@ -1,7 +1,7 @@
 {
   "format": "equireduce-cspr-benchmark",
   "version": 1,
-  "generated_utc": "2026-12-05T22:27:23+00:00",
+  "generated_utc": "2026-12-05T23:45:12+00:00",
   "lean": {
     "toolchain_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
     "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
@@ -9,10 +9,10 @@
   "modes": [
     {
       "mode": "reduce",
-      "files": 26,
-      "theorems": 106,
+      "files": 27,
+      "theorems": 108,
       "outcomes": {
-        "reduced": 17,
+        "reduced": 19,
         "shortened": 0,
         "no-improvement": 22,
         "unsupported": 67,
@@ -20,29 +20,29 @@
         "failed": 0
       },
       "file_errors": 0,
-      "seconds": 272.845
+      "seconds": 273.392
     },
     {
       "mode": "shorten",
-      "files": 26,
-      "theorems": 106,
+      "files": 27,
+      "theorems": 108,
       "outcomes": {
         "reduced": 0,
         "shortened": 2,
-        "no-improvement": 37,
+        "no-improvement": 39,
         "unsupported": 67,
         "limit": 0,
         "failed": 0
       },
       "file_errors": 0,
-      "seconds": 230.77
+      "seconds": 223.164
     },
     {
       "mode": "both",
-      "files": 26,
-      "theorems": 106,
+      "files": 27,
+      "theorems": 108,
       "outcomes": {
-        "reduced": 16,
+        "reduced": 18,
         "shortened": 2,
         "no-improvement": 21,
         "unsupported": 67,
@@ -50,7 +50,7 @@
         "failed": 0
       },
       "file_errors": 0,
-      "seconds": 285.204
+      "seconds": 286.052
     }
   ],
   "theorems": [
@@ -73,7 +73,7 @@
         "hypotheses": 0,
         "proof_lines": 8,
         "proof_bytes": 229,
-        "heartbeats": 267
+        "heartbeats": 263
       }
     },
     {
@@ -95,7 +95,7 @@
         "hypotheses": 0,
         "proof_lines": 6,
         "proof_bytes": 168,
-        "heartbeats": 267
+        "heartbeats": 266
       }
     },
     {
@@ -117,7 +117,7 @@
         "hypotheses": 1,
         "proof_lines": 6,
         "proof_bytes": 191,
-        "heartbeats": 215
+        "heartbeats": 213
       }
     },
     {
@@ -139,7 +139,7 @@
         "hypotheses": 0,
         "proof_lines": 6,
         "proof_bytes": 182,
-        "heartbeats": 231
+        "heartbeats": 229
       }
     },
     {
@@ -225,7 +225,7 @@
         "hypotheses": 0,
         "proof_lines": 8,
         "proof_bytes": 229,
-        "heartbeats": 267
+        "heartbeats": 263
       }
     },
     {
@@ -247,7 +247,7 @@
         "hypotheses": 0,
         "proof_lines": 6,
         "proof_bytes": 168,
-        "heartbeats": 267
+        "heartbeats": 266
       }
     },
     {
@@ -269,7 +269,7 @@
         "hypotheses": 1,
         "proof_lines": 6,
         "proof_bytes": 191,
-        "heartbeats": 215
+        "heartbeats": 213
       }
     },
     {
@@ -291,7 +291,7 @@
         "hypotheses": 0,
         "proof_lines": 6,
         "proof_bytes": 182,
-        "heartbeats": 231
+        "heartbeats": 229
       }
     },
     {
@@ -313,7 +313,7 @@
         "hypotheses": 0,
         "proof_lines": 6,
         "proof_bytes": 183,
-        "heartbeats": 271
+        "heartbeats": 266
       }
     },
     {
@@ -345,7 +345,7 @@
         "hypotheses": 0,
         "proof_lines": 6,
         "proof_bytes": 164,
-        "heartbeats": 151
+        "heartbeats": 147
       }
     },
     {
@@ -367,7 +367,7 @@
         "hypotheses": 0,
         "proof_lines": 8,
         "proof_bytes": 212,
-        "heartbeats": 131
+        "heartbeats": 129
       }
     },
     {
@@ -447,7 +447,7 @@
         "hypotheses": 0,
         "proof_lines": 6,
         "proof_bytes": 183,
-        "heartbeats": 271
+        "heartbeats": 266
       }
     },
     {
@@ -479,7 +479,7 @@
         "hypotheses": 0,
         "proof_lines": 6,
         "proof_bytes": 164,
-        "heartbeats": 151
+        "heartbeats": 147
       }
     },
     {
@@ -501,7 +501,7 @@
         "hypotheses": 0,
         "proof_lines": 8,
         "proof_bytes": 212,
-        "heartbeats": 131
+        "heartbeats": 129
       }
     },
     {
@@ -523,7 +523,7 @@
         "hypotheses": 2,
         "proof_lines": 6,
         "proof_bytes": 192,
-        "heartbeats": 302
+        "heartbeats": 303
       }
     },
     {
@@ -545,7 +545,7 @@
         "hypotheses": 0,
         "proof_lines": 6,
         "proof_bytes": 165,
-        "heartbeats": 637
+        "heartbeats": 634
       }
     },
     {
@@ -567,7 +567,7 @@
         "hypotheses": 2,
         "proof_lines": 6,
         "proof_bytes": 272,
-        "heartbeats": 302
+        "heartbeats": 299
       }
     },
     {
@@ -637,7 +637,7 @@
         "hypotheses": 2,
         "proof_lines": 6,
         "proof_bytes": 192,
-        "heartbeats": 302
+        "heartbeats": 303
       }
     },
     {
@@ -659,7 +659,7 @@
         "hypotheses": 0,
         "proof_lines": 6,
         "proof_bytes": 165,
-        "heartbeats": 637
+        "heartbeats": 634
       }
     },
     {
@@ -681,7 +681,7 @@
         "hypotheses": 2,
         "proof_lines": 6,
         "proof_bytes": 272,
-        "heartbeats": 302
+        "heartbeats": 299
       }
     },
     {
@@ -703,7 +703,7 @@
         "hypotheses": 0,
         "proof_lines": 12,
         "proof_bytes": 406,
-        "heartbeats": 468
+        "heartbeats": 455
       }
     },
     {
@@ -741,7 +741,7 @@
         "hypotheses": 0,
         "proof_lines": 12,
         "proof_bytes": 406,
-        "heartbeats": 468
+        "heartbeats": 455
       }
     },
     {
@@ -763,7 +763,7 @@
         "hypotheses": 0,
         "proof_lines": 8,
         "proof_bytes": 223,
-        "heartbeats": 279
+        "heartbeats": 273
       }
     },
     {
@@ -817,7 +817,7 @@
         "hypotheses": 2,
         "proof_lines": 2,
         "proof_bytes": 44,
-        "heartbeats": 183
+        "heartbeats": 178
       }
     },
     {
@@ -877,7 +877,7 @@
         "hypotheses": 2,
         "proof_lines": 2,
         "proof_bytes": 44,
-        "heartbeats": 183
+        "heartbeats": 178
       }
     },
     {
@@ -937,7 +937,7 @@
         "hypotheses": 0,
         "proof_lines": 6,
         "proof_bytes": 161,
-        "heartbeats": 239
+        "heartbeats": 232
       }
     },
     {
@@ -975,7 +975,7 @@
         "hypotheses": 0,
         "proof_lines": 6,
         "proof_bytes": 161,
-        "heartbeats": 239
+        "heartbeats": 232
       }
     },
     {
@@ -997,7 +997,7 @@
         "hypotheses": 0,
         "proof_lines": 10,
         "proof_bytes": 301,
-        "heartbeats": 544
+        "heartbeats": 535
       }
     },
     {
@@ -1019,7 +1019,7 @@
         "hypotheses": 1,
         "proof_lines": 6,
         "proof_bytes": 180,
-        "heartbeats": 240
+        "heartbeats": 235
       }
     },
     {
@@ -1073,7 +1073,7 @@
         "hypotheses": 0,
         "proof_lines": 10,
         "proof_bytes": 301,
-        "heartbeats": 544
+        "heartbeats": 535
       }
     },
     {
@@ -1095,7 +1095,7 @@
         "hypotheses": 1,
         "proof_lines": 6,
         "proof_bytes": 180,
-        "heartbeats": 240
+        "heartbeats": 235
       }
     },
     {
@@ -1117,7 +1117,7 @@
         "hypotheses": 1,
         "proof_lines": 8,
         "proof_bytes": 272,
-        "heartbeats": 450
+        "heartbeats": 446
       }
     },
     {
@@ -1139,7 +1139,7 @@
         "hypotheses": 0,
         "proof_lines": 6,
         "proof_bytes": 181,
-        "heartbeats": 228
+        "heartbeats": 221
       }
     },
     {
@@ -1193,7 +1193,7 @@
         "hypotheses": 1,
         "proof_lines": 8,
         "proof_bytes": 272,
-        "heartbeats": 450
+        "heartbeats": 446
       }
     },
     {
@@ -1215,7 +1215,127 @@
         "hypotheses": 0,
         "proof_lines": 6,
         "proof_bytes": 181,
-        "heartbeats": 228
+        "heartbeats": 221
+      }
+    },
+    {
+      "file": "examples/cspr/Scoped.lean",
+      "theorem": "CSPRExamples.Scoped.pi_shift",
+      "mode": "reduce",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 1,
+        "hypotheses": 1,
+        "proof_lines": 2,
+        "proof_bytes": 11,
+        "heartbeats": 109
+      },
+      "after": {
+        "variables": 0,
+        "hypotheses": 0,
+        "proof_lines": 6,
+        "proof_bytes": 166,
+        "heartbeats": 230
+      }
+    },
+    {
+      "file": "examples/cspr/Scoped.lean",
+      "theorem": "CSPRExamples.Scoped.cos_atom",
+      "mode": "reduce",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 2,
+        "hypotheses": 2,
+        "proof_lines": 2,
+        "proof_bytes": 16,
+        "heartbeats": 127
+      },
+      "after": {
+        "variables": 0,
+        "hypotheses": 0,
+        "proof_lines": 8,
+        "proof_bytes": 296,
+        "heartbeats": 235
+      }
+    },
+    {
+      "file": "examples/cspr/Scoped.lean",
+      "theorem": "CSPRExamples.Scoped.pi_shift",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: the new proof is not shorter than the original (2 → 2 lines, 11 → 30 bytes)",
+      "before": {
+        "variables": 1,
+        "hypotheses": 1,
+        "proof_lines": 2,
+        "proof_bytes": 11,
+        "heartbeats": 109
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Scoped.lean",
+      "theorem": "CSPRExamples.Scoped.cos_atom",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: the new proof is not shorter than the original (2 → 2 lines, 16 → 60 bytes)",
+      "before": {
+        "variables": 2,
+        "hypotheses": 2,
+        "proof_lines": 2,
+        "proof_bytes": 16,
+        "heartbeats": 127
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Scoped.lean",
+      "theorem": "CSPRExamples.Scoped.pi_shift",
+      "mode": "both",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 1,
+        "hypotheses": 1,
+        "proof_lines": 2,
+        "proof_bytes": 11,
+        "heartbeats": 109
+      },
+      "after": {
+        "variables": 0,
+        "hypotheses": 0,
+        "proof_lines": 6,
+        "proof_bytes": 166,
+        "heartbeats": 230
+      }
+    },
+    {
+      "file": "examples/cspr/Scoped.lean",
+      "theorem": "CSPRExamples.Scoped.cos_atom",
+      "mode": "both",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 2,
+        "hypotheses": 2,
+        "proof_lines": 2,
+        "proof_bytes": 16,
+        "heartbeats": 127
+      },
+      "after": {
+        "variables": 0,
+        "hypotheses": 0,
+        "proof_lines": 8,
+        "proof_bytes": 296,
+        "heartbeats": 235
       }
     },
     {
@@ -2250,7 +2370,7 @@
       "mode": "shorten",
       "status": "no-improvement",
       "candidate": null,
-      "reason": "shorten: no tactic proved the statement: Tactic `constructor` failed: target is not an inductive datatype\n\nπ : ℝ\n⊢ 2 * Real.sin (π / 7) ≠ 0",
+      "reason": "shorten: no tactic proved the statement: Tactic `constructor` failed: target is not an inductive datatype\n\n⊢ 2 * Real.sin (Real.pi / 7) ≠ 0",
       "before": {
         "variables": 0,
         "hypotheses": 0,
@@ -2266,7 +2386,7 @@
       "mode": "shorten",
       "status": "no-improvement",
       "candidate": null,
-      "reason": "shorten: no tactic proved the statement: Tactic `constructor` failed: no applicable constructor found\n\nπ a b : ℝ\n⊢ Real.sin (π * (-a / b)) = -Real.sin (π * (a / b))",
+      "reason": "shorten: no tactic proved the statement: Tactic `constructor` failed: no applicable constructor found\n\na b : ℝ\n⊢ Real.sin (Real.pi * (-a / b)) = -Real.sin (Real.pi * (a / b))",
       "before": {
         "variables": 2,
         "hypotheses": 0,
@@ -2282,7 +2402,7 @@
       "mode": "shorten",
       "status": "no-improvement",
       "candidate": null,
-      "reason": "shorten: no tactic proved the statement: Tactic `constructor` failed: no applicable constructor found\n\nπ : ℝ\n⊢ Real.cos (π / 7) - Real.cos (2 * π / 7) + Real.cos (3 * π / 7) = 1 / 2",
+      "reason": "shorten: no tactic proved the statement: Tactic `constructor` failed: no applicable constructor found\n\n⊢ Real.cos (Real.pi / 7) - Real.cos (2 * Real.pi / 7) + Real.cos (3 * Real.pi / 7) = 1 / 2",
       "before": {
         "variables": 0,
         "hypotheses": 0,
@@ -2298,7 +2418,7 @@
       "mode": "both",
       "status": "no-improvement",
       "candidate": null,
-      "reason": "reduce: nothing can be eliminated; shorten: no tactic proved the statement: Tactic `constructor` failed: target is not an inductive datatype\n\nπ : ℝ\n⊢ 2 * Real.sin (π / 7) ≠ 0",
+      "reason": "reduce: nothing can be eliminated; shorten: no tactic proved the statement: Tactic `constructor` failed: target is not an inductive datatype\n\n⊢ 2 * Real.sin (Real.pi / 7) ≠ 0",
       "before": {
         "variables": 0,
         "hypotheses": 0,
@@ -2314,7 +2434,7 @@
       "mode": "both",
       "status": "no-improvement",
       "candidate": null,
-      "reason": "reduce: nothing can be eliminated; shorten: no tactic proved the statement: Tactic `constructor` failed: no applicable constructor found\n\nπ a b : ℝ\n⊢ Real.sin (π * (-a / b)) = -Real.sin (π * (a / b))",
+      "reason": "reduce: nothing can be eliminated; shorten: no tactic proved the statement: Tactic `constructor` failed: no applicable constructor found\n\na b : ℝ\n⊢ Real.sin (Real.pi * (-a / b)) = -Real.sin (Real.pi * (a / b))",
       "before": {
         "variables": 2,
         "hypotheses": 0,
@@ -2330,7 +2450,7 @@
       "mode": "both",
       "status": "no-improvement",
       "candidate": null,
-      "reason": "reduce: nothing can be eliminated; shorten: no tactic proved the statement: Tactic `constructor` failed: no applicable constructor found\n\nπ : ℝ\n⊢ Real.cos (π / 7) - Real.cos (2 * π / 7) + Real.cos (3 * π / 7) = 1 / 2",
+      "reason": "reduce: nothing can be eliminated; shorten: no tactic proved the statement: Tactic `constructor` failed: no applicable constructor found\n\n⊢ Real.cos (Real.pi / 7) - Real.cos (2 * Real.pi / 7) + Real.cos (3 * Real.pi / 7) = 1 / 2",
       "before": {
         "variables": 0,
         "hypotheses": 0,
@@ -3922,7 +4042,7 @@
         "hypotheses": 4,
         "proof_lines": 9,
         "proof_bytes": 557,
-        "heartbeats": 5452
+        "heartbeats": 5447
       },
       "after": null
     },
@@ -3958,7 +4078,7 @@
         "hypotheses": 4,
         "proof_lines": 9,
         "proof_bytes": 557,
-        "heartbeats": 5452
+        "heartbeats": 5447
       },
       "after": null
     },

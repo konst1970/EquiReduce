@@ -120,9 +120,12 @@ def test_linear_chain_matches_golden_fixture(lean_project):
     assert _strip_text(extraction.document) == _strip_text(expected)
     (theorem,) = extraction.theorems
     assert theorem.type_text.endswith("w = 6 * a + 11")
+    # Without notation, so that it means the same in any file (no `open`).
     assert theorem.statement_text == (
-        "∀ (a x y z w : ℝ), x = a + (1 : ℝ) → y = (2 : ℝ) * x → z = y + (3 : ℝ) → "
-        "w = (3 : ℝ) * z - (4 : ℝ) → w = (6 : ℝ) * a + (11 : ℝ)"
+        "∀ (a x y z w : Real), Eq x (HAdd.hAdd a (1 : Real)) → "
+        "Eq y (HMul.hMul (2 : Real) x) → Eq z (HAdd.hAdd y (3 : Real)) → "
+        "Eq w (HSub.hSub (HMul.hMul (3 : Real) z) (4 : Real)) → "
+        "Eq w (HAdd.hAdd (HMul.hMul (6 : Real) a) (11 : Real))"
     )
 
 
@@ -181,7 +184,9 @@ def test_atoms_decimals_implicit_binders_and_inverses(lean_project):
         extract_theorems(EXAMPLES / "Atoms.lean", default_lean_config(lean_project))
     )
     log_scale = theorems["log_scale"]
-    assert log_scale.statement_text.startswith("∀ {b : ℝ} (L x : ℝ), L = Real.log b → ")
+    assert log_scale.statement_text.startswith(
+        "∀ {b : Real} (L x : Real), Eq L (Real.log b) → "
+    )
     assert "1.5" in theorems["decimal"].statement_text
     assert log_scale.binders[0].name == "b"
     assert log_scale.binders[0].binder_info == "implicit"

@@ -1,6 +1,6 @@
 # EquiReduce CSPR benchmark
 
-Generated 2026-12-05T22:27:23+00:00. Lean: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release). Mathlib: `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
+Generated 2026-12-05T23:45:12+00:00. Lean: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release). Mathlib: `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
 
 Every theorem of every file is listed with its outcome; file errors and failures are included. Values are before → after; for `reduced` the after-values add the reduced theorem and its certificate.
 
@@ -8,53 +8,57 @@ Every theorem of every file is listed with its outcome; file errors and failures
 
 | Mode | Files | Theorems | reduced | shortened | no-improvement | unsupported | limit | failed | File errors |
 |---|---|---|---|---|---|---|---|---|---|
-| reduce | 26 | 106 | 17 | 0 | 22 | 67 | 0 | 0 | 0 |
-| shorten | 26 | 106 | 0 | 2 | 37 | 67 | 0 | 0 | 0 |
-| both | 26 | 106 | 16 | 2 | 21 | 67 | 0 | 0 | 0 |
+| reduce | 27 | 108 | 19 | 0 | 22 | 67 | 0 | 0 | 0 |
+| shorten | 27 | 108 | 0 | 2 | 39 | 67 | 0 | 0 | 0 |
+| both | 27 | 108 | 18 | 2 | 21 | 67 | 0 | 0 | 0 |
 
 ## Verified improvements
 
 | File | Theorem | Mode | Outcome | Variables | Hypotheses | Proof lines | Proof bytes | Heartbeats |
 |---|---|---|---|---|---|---|---|---|
-| Atoms.lean | CSPRExamples.Atoms.log_scale | reduce | reduced | 3 → 1 | 2 → 0 | 1 → 8 | 11 → 229 | 44 → 267 |
-| Atoms.lean | CSPRExamples.Atoms.decimal | reduce | reduced | 2 → 1 | 1 → 0 | 2 → 6 | 12 → 168 | 207 → 267 |
-| Atoms.lean | CSPRExamples.Atoms.inverse | reduce | reduced | 2 → 1 | 2 → 1 | 2 → 6 | 34 → 191 | 71 → 215 |
-| Atoms.lean | CSPRExamples.Atoms.negation | reduce | reduced | 2 → 1 | 1 → 0 | 2 → 6 | 12 → 182 | 124 → 231 |
-| Atoms.lean | CSPRExamples.Atoms.log_scale | both | reduced | 3 → 1 | 2 → 0 | 1 → 8 | 11 → 229 | 44 → 267 |
-| Atoms.lean | CSPRExamples.Atoms.decimal | both | reduced | 2 → 1 | 1 → 0 | 2 → 6 | 12 → 168 | 207 → 267 |
-| Atoms.lean | CSPRExamples.Atoms.inverse | both | reduced | 2 → 1 | 2 → 1 | 2 → 6 | 34 → 191 | 71 → 215 |
-| Atoms.lean | CSPRExamples.Atoms.negation | both | reduced | 2 → 1 | 1 → 0 | 2 → 6 | 12 → 182 | 124 → 231 |
-| Declarations.lean | CSPRExamples.Declarations.uses_section_variable | reduce | reduced | 2 → 1 | 1 → 0 | 2 → 6 | 12 → 183 | 108 → 271 |
-| Declarations.lean | CSPRExamples.Declarations.Point.prot | reduce | reduced | 1 → 0 | 1 → 0 | 2 → 6 | 16 → 164 | 58 → 151 |
-| Declarations.lean | CSPRExamples.Declarations.curried | reduce | reduced | 2 → 0 | 2 → 0 | 2 → 8 | 23 → 212 | 27 → 131 |
-| Declarations.lean | CSPRExamples.Declarations.uses_section_variable | both | reduced | 2 → 1 | 1 → 0 | 2 → 6 | 12 → 183 | 108 → 271 |
-| Declarations.lean | CSPRExamples.Declarations.Point.prot | both | reduced | 1 → 0 | 1 → 0 | 2 → 6 | 16 → 164 | 58 → 151 |
-| Declarations.lean | CSPRExamples.Declarations.curried | both | reduced | 2 → 0 | 2 → 0 | 2 → 8 | 23 → 212 | 27 → 131 |
-| Inequalities.lean | CSPRExamples.Inequalities.sum_nonneg | reduce | reduced | 3 → 2 | 3 → 2 | 1 → 6 | 8 → 192 | 237 → 302 |
-| Inequalities.lean | CSPRExamples.Inequalities.strict | reduce | reduced | 2 → 1 | 1 → 0 | 2 → 6 | 18 → 165 | 188 → 637 |
-| Inequalities.lean | CSPRExamples.Inequalities.bounds | reduce | reduced | 3 → 2 | 3 → 2 | 1 → 6 | 24 → 272 | 262 → 302 |
-| Inequalities.lean | CSPRExamples.Inequalities.sum_nonneg | both | reduced | 3 → 2 | 3 → 2 | 1 → 6 | 8 → 192 | 237 → 302 |
-| Inequalities.lean | CSPRExamples.Inequalities.strict | both | reduced | 2 → 1 | 1 → 0 | 2 → 6 | 18 → 165 | 188 → 637 |
-| Inequalities.lean | CSPRExamples.Inequalities.bounds | both | reduced | 3 → 2 | 3 → 2 | 1 → 6 | 24 → 272 | 262 → 302 |
-| LinearChain.lean | CSPRExamples.LinearChain.chain | reduce | reduced | 5 → 1 | 4 → 0 | 2 → 12 | 22 → 406 | 196 → 468 |
-| LinearChain.lean | CSPRExamples.LinearChain.chain | both | reduced | 5 → 1 | 4 → 0 | 2 → 12 | 22 → 406 | 196 → 468 |
-| Modes.lean | CSPRExamples.Modes.long_linear | reduce | reduced | 3 → 1 | 2 → 0 | 3 → 8 | 20 → 223 | 126 → 279 |
-| Modes.lean | CSPRExamples.Modes.long_linear | shorten | shortened | 3 → 3 | 2 → 2 | 3 → 2 | 20 → 44 | 126 → 183 |
+| Atoms.lean | CSPRExamples.Atoms.log_scale | reduce | reduced | 3 → 1 | 2 → 0 | 1 → 8 | 11 → 229 | 44 → 263 |
+| Atoms.lean | CSPRExamples.Atoms.decimal | reduce | reduced | 2 → 1 | 1 → 0 | 2 → 6 | 12 → 168 | 207 → 266 |
+| Atoms.lean | CSPRExamples.Atoms.inverse | reduce | reduced | 2 → 1 | 2 → 1 | 2 → 6 | 34 → 191 | 71 → 213 |
+| Atoms.lean | CSPRExamples.Atoms.negation | reduce | reduced | 2 → 1 | 1 → 0 | 2 → 6 | 12 → 182 | 124 → 229 |
+| Atoms.lean | CSPRExamples.Atoms.log_scale | both | reduced | 3 → 1 | 2 → 0 | 1 → 8 | 11 → 229 | 44 → 263 |
+| Atoms.lean | CSPRExamples.Atoms.decimal | both | reduced | 2 → 1 | 1 → 0 | 2 → 6 | 12 → 168 | 207 → 266 |
+| Atoms.lean | CSPRExamples.Atoms.inverse | both | reduced | 2 → 1 | 2 → 1 | 2 → 6 | 34 → 191 | 71 → 213 |
+| Atoms.lean | CSPRExamples.Atoms.negation | both | reduced | 2 → 1 | 1 → 0 | 2 → 6 | 12 → 182 | 124 → 229 |
+| Declarations.lean | CSPRExamples.Declarations.uses_section_variable | reduce | reduced | 2 → 1 | 1 → 0 | 2 → 6 | 12 → 183 | 108 → 266 |
+| Declarations.lean | CSPRExamples.Declarations.Point.prot | reduce | reduced | 1 → 0 | 1 → 0 | 2 → 6 | 16 → 164 | 58 → 147 |
+| Declarations.lean | CSPRExamples.Declarations.curried | reduce | reduced | 2 → 0 | 2 → 0 | 2 → 8 | 23 → 212 | 27 → 129 |
+| Declarations.lean | CSPRExamples.Declarations.uses_section_variable | both | reduced | 2 → 1 | 1 → 0 | 2 → 6 | 12 → 183 | 108 → 266 |
+| Declarations.lean | CSPRExamples.Declarations.Point.prot | both | reduced | 1 → 0 | 1 → 0 | 2 → 6 | 16 → 164 | 58 → 147 |
+| Declarations.lean | CSPRExamples.Declarations.curried | both | reduced | 2 → 0 | 2 → 0 | 2 → 8 | 23 → 212 | 27 → 129 |
+| Inequalities.lean | CSPRExamples.Inequalities.sum_nonneg | reduce | reduced | 3 → 2 | 3 → 2 | 1 → 6 | 8 → 192 | 237 → 303 |
+| Inequalities.lean | CSPRExamples.Inequalities.strict | reduce | reduced | 2 → 1 | 1 → 0 | 2 → 6 | 18 → 165 | 188 → 634 |
+| Inequalities.lean | CSPRExamples.Inequalities.bounds | reduce | reduced | 3 → 2 | 3 → 2 | 1 → 6 | 24 → 272 | 262 → 299 |
+| Inequalities.lean | CSPRExamples.Inequalities.sum_nonneg | both | reduced | 3 → 2 | 3 → 2 | 1 → 6 | 8 → 192 | 237 → 303 |
+| Inequalities.lean | CSPRExamples.Inequalities.strict | both | reduced | 2 → 1 | 1 → 0 | 2 → 6 | 18 → 165 | 188 → 634 |
+| Inequalities.lean | CSPRExamples.Inequalities.bounds | both | reduced | 3 → 2 | 3 → 2 | 1 → 6 | 24 → 272 | 262 → 299 |
+| LinearChain.lean | CSPRExamples.LinearChain.chain | reduce | reduced | 5 → 1 | 4 → 0 | 2 → 12 | 22 → 406 | 196 → 455 |
+| LinearChain.lean | CSPRExamples.LinearChain.chain | both | reduced | 5 → 1 | 4 → 0 | 2 → 12 | 22 → 406 | 196 → 455 |
+| Modes.lean | CSPRExamples.Modes.long_linear | reduce | reduced | 3 → 1 | 2 → 0 | 3 → 8 | 20 → 223 | 126 → 273 |
+| Modes.lean | CSPRExamples.Modes.long_linear | shorten | shortened | 3 → 3 | 2 → 2 | 3 → 2 | 20 → 44 | 126 → 178 |
 | Modes.lean | CSPRExamples.Modes.nothing_to_eliminate | shorten | shortened | 2 → 2 | 2 → 2 | 2 → 2 | 31 → 25 | 87 → 577 |
-| Modes.lean | CSPRExamples.Modes.long_linear | both | shortened | 3 → 3 | 2 → 2 | 3 → 2 | 20 → 44 | 126 → 183 |
+| Modes.lean | CSPRExamples.Modes.long_linear | both | shortened | 3 → 3 | 2 → 2 | 3 → 2 | 20 → 44 | 126 → 178 |
 | Modes.lean | CSPRExamples.Modes.nothing_to_eliminate | both | shortened | 2 → 2 | 2 → 2 | 2 → 2 | 31 → 25 | 87 → 577 |
-| Module.lean | CSPRExamples.Module.shifted | reduce | reduced | 2 → 1 | 1 → 0 | 2 → 6 | 11 → 161 | 109 → 239 |
-| Module.lean | CSPRExamples.Module.shifted | both | reduced | 2 → 1 | 1 → 0 | 2 → 6 | 11 → 161 | 109 → 239 |
-| Nonlinear.lean | CSPRExamples.Nonlinear.quartic | reduce | reduced | 4 → 1 | 3 → 0 | 2 → 10 | 19 → 301 | 271 → 544 |
-| Nonlinear.lean | CSPRExamples.Nonlinear.quotient | reduce | reduced | 2 → 1 | 2 → 1 | 2 → 6 | 19 → 180 | 113 → 240 |
-| Nonlinear.lean | CSPRExamples.Nonlinear.quartic | both | reduced | 4 → 1 | 3 → 0 | 2 → 10 | 19 → 301 | 271 → 544 |
-| Nonlinear.lean | CSPRExamples.Nonlinear.quotient | both | reduced | 2 → 1 | 2 → 1 | 2 → 6 | 19 → 180 | 113 → 240 |
-| Pivot.lean | CSPRExamples.Pivot.with_condition | reduce | reduced | 4 → 2 | 3 → 1 | 2 → 8 | 26 → 272 | 223 → 450 |
-| Pivot.lean | CSPRExamples.Pivot.without_condition | reduce | reduced | 3 → 2 | 1 → 0 | 1 → 6 | 7 → 181 | 45 → 228 |
-| Pivot.lean | CSPRExamples.Pivot.with_condition | both | reduced | 4 → 2 | 3 → 1 | 2 → 8 | 26 → 272 | 223 → 450 |
-| Pivot.lean | CSPRExamples.Pivot.without_condition | both | reduced | 3 → 2 | 1 → 0 | 1 → 6 | 7 → 181 | 45 → 228 |
+| Module.lean | CSPRExamples.Module.shifted | reduce | reduced | 2 → 1 | 1 → 0 | 2 → 6 | 11 → 161 | 109 → 232 |
+| Module.lean | CSPRExamples.Module.shifted | both | reduced | 2 → 1 | 1 → 0 | 2 → 6 | 11 → 161 | 109 → 232 |
+| Nonlinear.lean | CSPRExamples.Nonlinear.quartic | reduce | reduced | 4 → 1 | 3 → 0 | 2 → 10 | 19 → 301 | 271 → 535 |
+| Nonlinear.lean | CSPRExamples.Nonlinear.quotient | reduce | reduced | 2 → 1 | 2 → 1 | 2 → 6 | 19 → 180 | 113 → 235 |
+| Nonlinear.lean | CSPRExamples.Nonlinear.quartic | both | reduced | 4 → 1 | 3 → 0 | 2 → 10 | 19 → 301 | 271 → 535 |
+| Nonlinear.lean | CSPRExamples.Nonlinear.quotient | both | reduced | 2 → 1 | 2 → 1 | 2 → 6 | 19 → 180 | 113 → 235 |
+| Pivot.lean | CSPRExamples.Pivot.with_condition | reduce | reduced | 4 → 2 | 3 → 1 | 2 → 8 | 26 → 272 | 223 → 446 |
+| Pivot.lean | CSPRExamples.Pivot.without_condition | reduce | reduced | 3 → 2 | 1 → 0 | 1 → 6 | 7 → 181 | 45 → 221 |
+| Pivot.lean | CSPRExamples.Pivot.with_condition | both | reduced | 4 → 2 | 3 → 1 | 2 → 8 | 26 → 272 | 223 → 446 |
+| Pivot.lean | CSPRExamples.Pivot.without_condition | both | reduced | 3 → 2 | 1 → 0 | 1 → 6 | 7 → 181 | 45 → 221 |
+| Scoped.lean | CSPRExamples.Scoped.pi_shift | reduce | reduced | 1 → 0 | 1 → 0 | 2 → 6 | 11 → 166 | 109 → 230 |
+| Scoped.lean | CSPRExamples.Scoped.cos_atom | reduce | reduced | 2 → 0 | 2 → 0 | 2 → 8 | 16 → 296 | 127 → 235 |
+| Scoped.lean | CSPRExamples.Scoped.pi_shift | both | reduced | 1 → 0 | 1 → 0 | 2 → 6 | 11 → 166 | 109 → 230 |
+| Scoped.lean | CSPRExamples.Scoped.cos_atom | both | reduced | 2 → 0 | 2 → 0 | 2 → 8 | 16 → 296 | 127 → 235 |
 
-33 of 37 verified improvements have a longer proof than the original (fewer variables or hypotheses instead).
+37 of 41 verified improvements have a longer proof than the original (fewer variables or hypotheses instead).
 
 ## Failures, limits and file errors
 
@@ -124,6 +128,12 @@ None.
 | Pivot.lean | CSPRExamples.Pivot.without_condition | shorten | no-improvement | shorten: the new proof is not shorter than the original (1 → 2 lines, 7 → 48 bytes) |
 | Pivot.lean | CSPRExamples.Pivot.with_condition | both | reduced |  |
 | Pivot.lean | CSPRExamples.Pivot.without_condition | both | reduced |  |
+| Scoped.lean | CSPRExamples.Scoped.pi_shift | reduce | reduced |  |
+| Scoped.lean | CSPRExamples.Scoped.cos_atom | reduce | reduced |  |
+| Scoped.lean | CSPRExamples.Scoped.pi_shift | shorten | no-improvement | shorten: the new proof is not shorter than the original (2 → 2 lines, 11 → 30 bytes) |
+| Scoped.lean | CSPRExamples.Scoped.cos_atom | shorten | no-improvement | shorten: the new proof is not shorter than the original (2 → 2 lines, 16 → 60 bytes) |
+| Scoped.lean | CSPRExamples.Scoped.pi_shift | both | reduced |  |
+| Scoped.lean | CSPRExamples.Scoped.cos_atom | both | reduced |  |
 | Unsupported.lean | CSPRExamples.Unsupported.natural | reduce | unsupported | binder `n` has type `ℕ`, only ℝ variables and hypotheses are supported |
 | Unsupported.lean | CSPRExamples.Unsupported.exists_root | reduce | unsupported | conclusion: existential quantifier `∃ x, x ^ 2 = a` is not supported |
 | Unsupported.lean | CSPRExamples.Unsupported.disjunction | reduce | unsupported | hypothesis `h`: disjunction `x = 1 ∨ x = 2` is not supported |
@@ -223,12 +233,12 @@ None.
 | Imo1963Q5.lean | two_sin_pi_div_seven_ne_zero | reduce | no-improvement | reduce: nothing can be eliminated |
 | Imo1963Q5.lean | sin_pi_mul_neg_div | reduce | no-improvement | reduce: nothing can be eliminated |
 | Imo1963Q5.lean | imo1963_q5 | reduce | no-improvement | reduce: nothing can be eliminated |
-| Imo1963Q5.lean | two_sin_pi_div_seven_ne_zero | shorten | no-improvement | shorten: no tactic proved the statement: Tactic `constructor` failed: target is not an inductive datatype  π : ℝ ⊢ 2 * Real.sin (π / 7) ≠ 0 |
-| Imo1963Q5.lean | sin_pi_mul_neg_div | shorten | no-improvement | shorten: no tactic proved the statement: Tactic `constructor` failed: no applicable constructor found  π a b : ℝ ⊢ Real.sin (π * (-a / b)) = -Real.sin (π * (a / b)) |
-| Imo1963Q5.lean | imo1963_q5 | shorten | no-improvement | shorten: no tactic proved the statement: Tactic `constructor` failed: no applicable constructor found  π : ℝ ⊢ Real.cos (π / 7) - Real.cos (2 * π / 7) + Real.cos (3 * π / 7) = 1 / 2 |
-| Imo1963Q5.lean | two_sin_pi_div_seven_ne_zero | both | no-improvement | reduce: nothing can be eliminated; shorten: no tactic proved the statement: Tactic `constructor` failed: target is not an inductive datatype  π : ℝ ⊢ 2 * Real.sin (π / 7) ≠ 0 |
-| Imo1963Q5.lean | sin_pi_mul_neg_div | both | no-improvement | reduce: nothing can be eliminated; shorten: no tactic proved the statement: Tactic `constructor` failed: no applicable constructor found  π a b : ℝ ⊢ Real.sin (π * (-a / b)) = -Real.sin (π * (a / b)) |
-| Imo1963Q5.lean | imo1963_q5 | both | no-improvement | reduce: nothing can be eliminated; shorten: no tactic proved the statement: Tactic `constructor` failed: no applicable constructor found  π : ℝ ⊢ Real.cos (π / 7) - Real.cos (2 * π / 7) + Real.cos (3 * π / 7) = 1 / 2 |
+| Imo1963Q5.lean | two_sin_pi_div_seven_ne_zero | shorten | no-improvement | shorten: no tactic proved the statement: Tactic `constructor` failed: target is not an inductive datatype  ⊢ 2 * Real.sin (Real.pi / 7) ≠ 0 |
+| Imo1963Q5.lean | sin_pi_mul_neg_div | shorten | no-improvement | shorten: no tactic proved the statement: Tactic `constructor` failed: no applicable constructor found  a b : ℝ ⊢ Real.sin (Real.pi * (-a / b)) = -Real.sin (Real.pi * (a / b)) |
+| Imo1963Q5.lean | imo1963_q5 | shorten | no-improvement | shorten: no tactic proved the statement: Tactic `constructor` failed: no applicable constructor found  ⊢ Real.cos (Real.pi / 7) - Real.cos (2 * Real.pi / 7) + Real.cos (3 * Real.pi / 7) = 1 / 2 |
+| Imo1963Q5.lean | two_sin_pi_div_seven_ne_zero | both | no-improvement | reduce: nothing can be eliminated; shorten: no tactic proved the statement: Tactic `constructor` failed: target is not an inductive datatype  ⊢ 2 * Real.sin (Real.pi / 7) ≠ 0 |
+| Imo1963Q5.lean | sin_pi_mul_neg_div | both | no-improvement | reduce: nothing can be eliminated; shorten: no tactic proved the statement: Tactic `constructor` failed: no applicable constructor found  a b : ℝ ⊢ Real.sin (Real.pi * (-a / b)) = -Real.sin (Real.pi * (a / b)) |
+| Imo1963Q5.lean | imo1963_q5 | both | no-improvement | reduce: nothing can be eliminated; shorten: no tactic proved the statement: Tactic `constructor` failed: no applicable constructor found  ⊢ Real.cos (Real.pi / 7) - Real.cos (2 * Real.pi / 7) + Real.cos (3 * Real.pi / 7) = 1 / 2 |
 | Imo1972Q5.lean | imo1972_q5 | reduce | unsupported | binder `f` has type `ℝ → ℝ`, only ℝ variables and hypotheses are supported |
 | Imo1972Q5.lean | imo1972_q5' | reduce | unsupported | binder `f` has type `ℝ → ℝ`, only ℝ variables and hypotheses are supported |
 | Imo1972Q5.lean | imo1972_q5 | shorten | unsupported | binder `f` has type `ℝ → ℝ`, only ℝ variables and hypotheses are supported |

@@ -50,7 +50,7 @@ def test_linear_chain_fixture_parses_into_typed_statement(chain_document):
         ),
     )
     assert theorem.atoms == ()
-    assert theorem.statement_text.startswith("∀ (a x y z w : ℝ), x = a + (1 : ℝ)")
+    assert theorem.statement_text.startswith("∀ (a x y z w : Real), Eq x (HAdd.hAdd a")
 
 
 def test_fixture_matches_published_json_schema(chain_document):

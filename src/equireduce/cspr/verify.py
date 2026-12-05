@@ -35,13 +35,13 @@ from pathlib import Path
 from time import perf_counter
 
 from equireduce.cspr.emit import (
-    LINTER_OPTIONS,
     Block,
     EmitError,
     TheoremTexts,
     emit_shortened,
     emit_theorem,
     forbidden_constructs,
+    generated_options,
     parse_axioms,
     parse_errors,
     render_check_file,
@@ -393,7 +393,7 @@ def _heartbeats(
     """Heartbeats of the original theorems and of the generated declarations."""
     lines, counters = _insert_counters(source_text, theorems)
     keys = {line: (name, "original") for line, name in counters.items()}
-    lines += ["", *(f"set_option {option} false" for option in LINTER_OPTIONS)]
+    lines += ["", *generated_options()]
     for name, texts in chosen.items():
         for kind, text in zip(("reduced", "certificate"), texts.render(), strict=True):
             if text is None:

@@ -19,6 +19,7 @@ from equireduce.cspr.benchmark import (
     write_benchmark,
 )
 from equireduce.cspr.emit import (
+    GENERATED_OPTIONS,
     LINTER_OPTIONS,
     Block,
     EmitError,
@@ -27,6 +28,7 @@ from equireduce.cspr.emit import (
     emit_shortened,
     emit_theorem,
     forbidden_constructs,
+    generated_options,
     lean_expr,
     lean_formula,
     lean_identifier,
@@ -144,7 +146,9 @@ __all__ = [
     "parse_selections",
     "render_lines",
     "resolve_selection",
+    "GENERATED_OPTIONS",
     "LINTER_OPTIONS",
+    "generated_options",
     "Block",
     "EmitError",
     "LeanDiagnostic",

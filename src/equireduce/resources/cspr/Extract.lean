@@ -47,9 +47,13 @@ def pretty (e : Expr) : MetaM String := do
   return (← ppExpr e).pretty 1000000
 
 /-- Text that re-elaborates to the same term outside the original file:
-full constant names and explicit numeral types. -/
+full constant names, explicit numeral types and no notation. Notation is
+switched off entirely because Lean cannot hide only scoped notation (such as
+`π` after `open Real`), which would mean something else in another file. -/
 def restatable (e : Expr) : MetaM String := do
-  let f ← withOptions (fun o => (o.setBool `pp.fullNames true).setBool `pp.numericTypes true)
+  let f ← withOptions
+    (fun o => ((o.setBool `pp.fullNames true).setBool `pp.numericTypes true).setBool
+      `pp.notation false)
     (ppExpr e)
   return f.pretty 1000000
 

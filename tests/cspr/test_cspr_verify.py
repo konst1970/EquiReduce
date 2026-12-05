@@ -37,6 +37,7 @@ EXPECTED = {
         "curried": "reduced",
     },
     "Module": {"shifted": "reduced"},
+    "Scoped": {"pi_shift": "reduced", "cos_atom": "reduced"},
     "Unsupported": {
         "natural": "unsupported",
         "exists_root": "unsupported",
@@ -77,6 +78,7 @@ def test_examples_reduce_and_verify(lean_project, tmp_path, example):
     assert result.check_path == tmp_path / f"{example}_Check.lean"
     reduced_text = result.reduced_path.read_text(encoding="utf-8")
     assert forbidden_constructs(reduced_text) == []
+    assert "π" not in reduced_text  # scoped notation is never printed
     assert f"import {example}" not in reduced_text
     for outcome in verified:
         assert "sorryAx" not in outcome.axioms
@@ -114,7 +116,9 @@ def test_wrong_restatement_fails_the_type_check(lean_project):
     (chain,) = reductions
     theorem = dataclasses.replace(
         chain.theorem,
-        statement_text=chain.theorem.statement_text.replace("(11 : ℝ)", "(11 : ℝ) + 0"),
+        statement_text=chain.theorem.statement_text.replace(
+            "(11 : Real)", "(HAdd.hAdd (11 : Real) (0 : Real))"
+        ),
     )
     tampered = dataclasses.replace(chain, theorem=theorem)
     result = verify_reductions(
