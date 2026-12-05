@@ -36,6 +36,7 @@ EXPECTED = {
         "prot": "reduced",
         "curried": "reduced",
     },
+    "Module": {"shifted": "reduced"},
     "Unsupported": {
         "natural": "unsupported",
         "exists_root": "unsupported",

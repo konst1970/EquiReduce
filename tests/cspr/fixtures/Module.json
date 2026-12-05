@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "theorems": [
+    {
+      "type_text": "∀ (a x : ℝ), x = a + 1 → x - a = 1",
+      "status": "supported",
+      "statement_text": "∀ (a x : ℝ), x = a + (1 : ℝ) → x - a = (1 : ℝ)",
+      "reason": null,
+      "name": "CSPRExamples.Module.shifted",
+      "line": 15,
+      "end_line": 17,
+      "end_column": 6,
+      "conclusion": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "sub",
+            "args": [
+              {
+                "op": "var",
+                "binder": 1
+              },
+              {
+                "op": "var",
+                "binder": 0
+              }
+            ]
+          },
+          {
+            "op": "num",
+            "num": 1,
+            "den": 1
+          }
+        ]
+      },
+      "column": 0,
+      "binders": [
+        {
+          "type_text": "ℝ",
+          "name": "a",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "ℝ",
+          "name": "x",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "x = a + 1",
+          "name": "h",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "binder": 1
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "var",
+                    "binder": 0
+                  },
+                  {
+                    "op": "num",
+                    "num": 1,
+                    "den": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "binder_info": "default"
+        }
+      ],
+      "atoms": []
+    }
+  ],
+  "lean_version": "4.36.0",
+  "format": "equireduce-cspr-extract"
+}

@@ -9,6 +9,15 @@ certificates as Lean text (:mod:`equireduce.cspr.emit`) and lets Lean judge
 them by C1-C4 (:mod:`equireduce.cspr.verify`). See ``docs/cspr/design.tex``.
 """
 
+from equireduce.cspr.benchmark import (
+    BENCHMARK_FORMAT,
+    BenchmarkRun,
+    benchmark_document,
+    reason_category,
+    render_benchmark,
+    run_benchmark,
+    write_benchmark,
+)
 from equireduce.cspr.emit import (
     LINTER_OPTIONS,
     Block,
@@ -105,6 +114,13 @@ from equireduce.cspr.verify import (
 )
 
 __all__ = [
+    "BENCHMARK_FORMAT",
+    "BenchmarkRun",
+    "benchmark_document",
+    "reason_category",
+    "render_benchmark",
+    "run_benchmark",
+    "write_benchmark",
     "OUTCOMES",
     "REPORT_FORMAT",
     "REPORT_VERSION",

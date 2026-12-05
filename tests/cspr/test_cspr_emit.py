@@ -91,6 +91,26 @@ def test_source_imports_take_the_leading_import_block():
     assert source_imports(text) == ("import Mathlib", "import Mathlib.Tactic")
 
 
+@pytest.mark.parametrize(
+    ("text", "imports"),
+    [
+        (
+            "/-\nCopyright.\n-/\nmodule\n\n"
+            "public import Mathlib\nimport Mathlib.Tactic\n"
+            "meta import Lean.Elab\n\n@[expose] public section\n",
+            ("import Mathlib", "import Mathlib.Tactic", "import Lean.Elab"),
+        ),
+        (
+            "/- a /- nested -/ comment -/\n"
+            "import Mathlib\ntheorem t : True := trivial\n",
+            ("import Mathlib",),
+        ),
+    ],
+)
+def test_source_imports_of_module_files(text, imports):
+    assert source_imports(text) == imports
+
+
 def test_linear_chain_emission():
     texts = emit_theorem(reduction("LinearChain", "chain"))
     assert texts.reduced_name == "_root_.ER.CSPRExamples.LinearChain.chain_reduced"
@@ -265,3 +285,11 @@ def test_probe_file_blocks_name_their_candidates():
     ]
     assert 'trace "ERSEL:1:0:0"' in text
     assert forbidden_constructs(text) == []
+
+
+def test_parse_axioms_reports_private_names_by_their_user_name():
+    output = (
+        "'_private._stdin.0.ER.A.b' depends on axioms: [propext]\n"
+        "'_private.Mathlib.Foo.Bar.0.A.c' does not depend on any axioms\n"
+    )
+    assert parse_axioms(output) == {"ER.A.b": ("propext",), "A.c": ()}

@@ -1,0 +1,4213 @@
+{
+  "format": "equireduce-cspr-benchmark",
+  "version": 1,
+  "generated_utc": "2026-12-05T22:27:23+00:00",
+  "lean": {
+    "toolchain_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "modes": [
+    {
+      "mode": "reduce",
+      "files": 26,
+      "theorems": 106,
+      "outcomes": {
+        "reduced": 17,
+        "shortened": 0,
+        "no-improvement": 22,
+        "unsupported": 67,
+        "limit": 0,
+        "failed": 0
+      },
+      "file_errors": 0,
+      "seconds": 272.845
+    },
+    {
+      "mode": "shorten",
+      "files": 26,
+      "theorems": 106,
+      "outcomes": {
+        "reduced": 0,
+        "shortened": 2,
+        "no-improvement": 37,
+        "unsupported": 67,
+        "limit": 0,
+        "failed": 0
+      },
+      "file_errors": 0,
+      "seconds": 230.77
+    },
+    {
+      "mode": "both",
+      "files": 26,
+      "theorems": 106,
+      "outcomes": {
+        "reduced": 16,
+        "shortened": 2,
+        "no-improvement": 21,
+        "unsupported": 67,
+        "limit": 0,
+        "failed": 0
+      },
+      "file_errors": 0,
+      "seconds": 285.204
+    }
+  ],
+  "theorems": [
+    {
+      "file": "examples/cspr/Atoms.lean",
+      "theorem": "CSPRExamples.Atoms.log_scale",
+      "mode": "reduce",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 3,
+        "hypotheses": 2,
+        "proof_lines": 1,
+        "proof_bytes": 11,
+        "heartbeats": 44
+      },
+      "after": {
+        "variables": 1,
+        "hypotheses": 0,
+        "proof_lines": 8,
+        "proof_bytes": 229,
+        "heartbeats": 267
+      }
+    },
+    {
+      "file": "examples/cspr/Atoms.lean",
+      "theorem": "CSPRExamples.Atoms.decimal",
+      "mode": "reduce",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 2,
+        "hypotheses": 1,
+        "proof_lines": 2,
+        "proof_bytes": 12,
+        "heartbeats": 207
+      },
+      "after": {
+        "variables": 1,
+        "hypotheses": 0,
+        "proof_lines": 6,
+        "proof_bytes": 168,
+        "heartbeats": 267
+      }
+    },
+    {
+      "file": "examples/cspr/Atoms.lean",
+      "theorem": "CSPRExamples.Atoms.inverse",
+      "mode": "reduce",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 2,
+        "hypotheses": 2,
+        "proof_lines": 2,
+        "proof_bytes": 34,
+        "heartbeats": 71
+      },
+      "after": {
+        "variables": 1,
+        "hypotheses": 1,
+        "proof_lines": 6,
+        "proof_bytes": 191,
+        "heartbeats": 215
+      }
+    },
+    {
+      "file": "examples/cspr/Atoms.lean",
+      "theorem": "CSPRExamples.Atoms.negation",
+      "mode": "reduce",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 2,
+        "hypotheses": 1,
+        "proof_lines": 2,
+        "proof_bytes": 12,
+        "heartbeats": 124
+      },
+      "after": {
+        "variables": 1,
+        "hypotheses": 0,
+        "proof_lines": 6,
+        "proof_bytes": 182,
+        "heartbeats": 231
+      }
+    },
+    {
+      "file": "examples/cspr/Atoms.lean",
+      "theorem": "CSPRExamples.Atoms.log_scale",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: the new proof is not shorter than the original (1 → 2 lines, 11 → 56 bytes)",
+      "before": {
+        "variables": 3,
+        "hypotheses": 2,
+        "proof_lines": 1,
+        "proof_bytes": 11,
+        "heartbeats": 44
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Atoms.lean",
+      "theorem": "CSPRExamples.Atoms.decimal",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: the new proof is not shorter than the original (2 → 2 lines, 12 → 46 bytes)",
+      "before": {
+        "variables": 2,
+        "hypotheses": 1,
+        "proof_lines": 2,
+        "proof_bytes": 12,
+        "heartbeats": 207
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Atoms.lean",
+      "theorem": "CSPRExamples.Atoms.inverse",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: no tactic proved the statement: Tactic `constructor` failed: no applicable constructor found\n\na x : ℝ\nha : a ≠ 0\nhx : x = a⁻¹\n⊢ x * a = 1",
+      "before": {
+        "variables": 2,
+        "hypotheses": 2,
+        "proof_lines": 2,
+        "proof_bytes": 34,
+        "heartbeats": 71
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Atoms.lean",
+      "theorem": "CSPRExamples.Atoms.negation",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: the new proof is not shorter than the original (2 → 2 lines, 12 → 46 bytes)",
+      "before": {
+        "variables": 2,
+        "hypotheses": 1,
+        "proof_lines": 2,
+        "proof_bytes": 12,
+        "heartbeats": 124
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Atoms.lean",
+      "theorem": "CSPRExamples.Atoms.log_scale",
+      "mode": "both",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 3,
+        "hypotheses": 2,
+        "proof_lines": 1,
+        "proof_bytes": 11,
+        "heartbeats": 44
+      },
+      "after": {
+        "variables": 1,
+        "hypotheses": 0,
+        "proof_lines": 8,
+        "proof_bytes": 229,
+        "heartbeats": 267
+      }
+    },
+    {
+      "file": "examples/cspr/Atoms.lean",
+      "theorem": "CSPRExamples.Atoms.decimal",
+      "mode": "both",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 2,
+        "hypotheses": 1,
+        "proof_lines": 2,
+        "proof_bytes": 12,
+        "heartbeats": 207
+      },
+      "after": {
+        "variables": 1,
+        "hypotheses": 0,
+        "proof_lines": 6,
+        "proof_bytes": 168,
+        "heartbeats": 267
+      }
+    },
+    {
+      "file": "examples/cspr/Atoms.lean",
+      "theorem": "CSPRExamples.Atoms.inverse",
+      "mode": "both",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 2,
+        "hypotheses": 2,
+        "proof_lines": 2,
+        "proof_bytes": 34,
+        "heartbeats": 71
+      },
+      "after": {
+        "variables": 1,
+        "hypotheses": 1,
+        "proof_lines": 6,
+        "proof_bytes": 191,
+        "heartbeats": 215
+      }
+    },
+    {
+      "file": "examples/cspr/Atoms.lean",
+      "theorem": "CSPRExamples.Atoms.negation",
+      "mode": "both",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 2,
+        "hypotheses": 1,
+        "proof_lines": 2,
+        "proof_bytes": 12,
+        "heartbeats": 124
+      },
+      "after": {
+        "variables": 1,
+        "hypotheses": 0,
+        "proof_lines": 6,
+        "proof_bytes": 182,
+        "heartbeats": 231
+      }
+    },
+    {
+      "file": "examples/cspr/Declarations.lean",
+      "theorem": "CSPRExamples.Declarations.uses_section_variable",
+      "mode": "reduce",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 2,
+        "hypotheses": 1,
+        "proof_lines": 2,
+        "proof_bytes": 12,
+        "heartbeats": 108
+      },
+      "after": {
+        "variables": 1,
+        "hypotheses": 0,
+        "proof_lines": 6,
+        "proof_bytes": 183,
+        "heartbeats": 271
+      }
+    },
+    {
+      "file": "examples/cspr/Declarations.lean",
+      "theorem": "CSPRExamples.Declarations.secret_two",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "private theorems cannot be restated in another file",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Declarations.lean",
+      "theorem": "CSPRExamples.Declarations.Point.prot",
+      "mode": "reduce",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 1,
+        "hypotheses": 1,
+        "proof_lines": 2,
+        "proof_bytes": 16,
+        "heartbeats": 58
+      },
+      "after": {
+        "variables": 0,
+        "hypotheses": 0,
+        "proof_lines": 6,
+        "proof_bytes": 164,
+        "heartbeats": 151
+      }
+    },
+    {
+      "file": "examples/cspr/Declarations.lean",
+      "theorem": "CSPRExamples.Declarations.curried",
+      "mode": "reduce",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 2,
+        "hypotheses": 2,
+        "proof_lines": 2,
+        "proof_bytes": 23,
+        "heartbeats": 27
+      },
+      "after": {
+        "variables": 0,
+        "hypotheses": 0,
+        "proof_lines": 8,
+        "proof_bytes": 212,
+        "heartbeats": 131
+      }
+    },
+    {
+      "file": "examples/cspr/Declarations.lean",
+      "theorem": "CSPRExamples.Declarations.uses_section_variable",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: the new proof is not shorter than the original (2 → 2 lines, 12 → 34 bytes)",
+      "before": {
+        "variables": 2,
+        "hypotheses": 1,
+        "proof_lines": 2,
+        "proof_bytes": 12,
+        "heartbeats": 108
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Declarations.lean",
+      "theorem": "CSPRExamples.Declarations.secret_two",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "private theorems cannot be restated in another file",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Declarations.lean",
+      "theorem": "CSPRExamples.Declarations.Point.prot",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: the new proof is not shorter than the original (2 → 2 lines, 16 → 44 bytes)",
+      "before": {
+        "variables": 1,
+        "hypotheses": 1,
+        "proof_lines": 2,
+        "proof_bytes": 16,
+        "heartbeats": 58
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Declarations.lean",
+      "theorem": "CSPRExamples.Declarations.curried",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: the new proof is not shorter than the original (2 → 2 lines, 23 → 40 bytes)",
+      "before": {
+        "variables": 2,
+        "hypotheses": 2,
+        "proof_lines": 2,
+        "proof_bytes": 23,
+        "heartbeats": 27
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Declarations.lean",
+      "theorem": "CSPRExamples.Declarations.uses_section_variable",
+      "mode": "both",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 2,
+        "hypotheses": 1,
+        "proof_lines": 2,
+        "proof_bytes": 12,
+        "heartbeats": 108
+      },
+      "after": {
+        "variables": 1,
+        "hypotheses": 0,
+        "proof_lines": 6,
+        "proof_bytes": 183,
+        "heartbeats": 271
+      }
+    },
+    {
+      "file": "examples/cspr/Declarations.lean",
+      "theorem": "CSPRExamples.Declarations.secret_two",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "private theorems cannot be restated in another file",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Declarations.lean",
+      "theorem": "CSPRExamples.Declarations.Point.prot",
+      "mode": "both",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 1,
+        "hypotheses": 1,
+        "proof_lines": 2,
+        "proof_bytes": 16,
+        "heartbeats": 58
+      },
+      "after": {
+        "variables": 0,
+        "hypotheses": 0,
+        "proof_lines": 6,
+        "proof_bytes": 164,
+        "heartbeats": 151
+      }
+    },
+    {
+      "file": "examples/cspr/Declarations.lean",
+      "theorem": "CSPRExamples.Declarations.curried",
+      "mode": "both",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 2,
+        "hypotheses": 2,
+        "proof_lines": 2,
+        "proof_bytes": 23,
+        "heartbeats": 27
+      },
+      "after": {
+        "variables": 0,
+        "hypotheses": 0,
+        "proof_lines": 8,
+        "proof_bytes": 212,
+        "heartbeats": 131
+      }
+    },
+    {
+      "file": "examples/cspr/Inequalities.lean",
+      "theorem": "CSPRExamples.Inequalities.sum_nonneg",
+      "mode": "reduce",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 3,
+        "hypotheses": 3,
+        "proof_lines": 1,
+        "proof_bytes": 8,
+        "heartbeats": 237
+      },
+      "after": {
+        "variables": 2,
+        "hypotheses": 2,
+        "proof_lines": 6,
+        "proof_bytes": 192,
+        "heartbeats": 302
+      }
+    },
+    {
+      "file": "examples/cspr/Inequalities.lean",
+      "theorem": "CSPRExamples.Inequalities.strict",
+      "mode": "reduce",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 2,
+        "hypotheses": 1,
+        "proof_lines": 2,
+        "proof_bytes": 18,
+        "heartbeats": 188
+      },
+      "after": {
+        "variables": 1,
+        "hypotheses": 0,
+        "proof_lines": 6,
+        "proof_bytes": 165,
+        "heartbeats": 637
+      }
+    },
+    {
+      "file": "examples/cspr/Inequalities.lean",
+      "theorem": "CSPRExamples.Inequalities.bounds",
+      "mode": "reduce",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 3,
+        "hypotheses": 3,
+        "proof_lines": 1,
+        "proof_bytes": 24,
+        "heartbeats": 262
+      },
+      "after": {
+        "variables": 2,
+        "hypotheses": 2,
+        "proof_lines": 6,
+        "proof_bytes": 272,
+        "heartbeats": 302
+      }
+    },
+    {
+      "file": "examples/cspr/Inequalities.lean",
+      "theorem": "CSPRExamples.Inequalities.sum_nonneg",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: the new proof is not shorter than the original (1 → 2 lines, 8 → 29 bytes)",
+      "before": {
+        "variables": 3,
+        "hypotheses": 3,
+        "proof_lines": 1,
+        "proof_bytes": 8,
+        "heartbeats": 237
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Inequalities.lean",
+      "theorem": "CSPRExamples.Inequalities.strict",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: the new proof is not shorter than the original (2 → 2 lines, 18 → 22 bytes)",
+      "before": {
+        "variables": 2,
+        "hypotheses": 1,
+        "proof_lines": 2,
+        "proof_bytes": 18,
+        "heartbeats": 188
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Inequalities.lean",
+      "theorem": "CSPRExamples.Inequalities.bounds",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: the new proof is not shorter than the original (1 → 2 lines, 24 → 113 bytes)",
+      "before": {
+        "variables": 3,
+        "hypotheses": 3,
+        "proof_lines": 1,
+        "proof_bytes": 24,
+        "heartbeats": 262
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Inequalities.lean",
+      "theorem": "CSPRExamples.Inequalities.sum_nonneg",
+      "mode": "both",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 3,
+        "hypotheses": 3,
+        "proof_lines": 1,
+        "proof_bytes": 8,
+        "heartbeats": 237
+      },
+      "after": {
+        "variables": 2,
+        "hypotheses": 2,
+        "proof_lines": 6,
+        "proof_bytes": 192,
+        "heartbeats": 302
+      }
+    },
+    {
+      "file": "examples/cspr/Inequalities.lean",
+      "theorem": "CSPRExamples.Inequalities.strict",
+      "mode": "both",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 2,
+        "hypotheses": 1,
+        "proof_lines": 2,
+        "proof_bytes": 18,
+        "heartbeats": 188
+      },
+      "after": {
+        "variables": 1,
+        "hypotheses": 0,
+        "proof_lines": 6,
+        "proof_bytes": 165,
+        "heartbeats": 637
+      }
+    },
+    {
+      "file": "examples/cspr/Inequalities.lean",
+      "theorem": "CSPRExamples.Inequalities.bounds",
+      "mode": "both",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 3,
+        "hypotheses": 3,
+        "proof_lines": 1,
+        "proof_bytes": 24,
+        "heartbeats": 262
+      },
+      "after": {
+        "variables": 2,
+        "hypotheses": 2,
+        "proof_lines": 6,
+        "proof_bytes": 272,
+        "heartbeats": 302
+      }
+    },
+    {
+      "file": "examples/cspr/LinearChain.lean",
+      "theorem": "CSPRExamples.LinearChain.chain",
+      "mode": "reduce",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 5,
+        "hypotheses": 4,
+        "proof_lines": 2,
+        "proof_bytes": 22,
+        "heartbeats": 196
+      },
+      "after": {
+        "variables": 1,
+        "hypotheses": 0,
+        "proof_lines": 12,
+        "proof_bytes": 406,
+        "heartbeats": 468
+      }
+    },
+    {
+      "file": "examples/cspr/LinearChain.lean",
+      "theorem": "CSPRExamples.LinearChain.chain",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: the new proof is not shorter than the original (2 → 2 lines, 22 → 100 bytes)",
+      "before": {
+        "variables": 5,
+        "hypotheses": 4,
+        "proof_lines": 2,
+        "proof_bytes": 22,
+        "heartbeats": 196
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/LinearChain.lean",
+      "theorem": "CSPRExamples.LinearChain.chain",
+      "mode": "both",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 5,
+        "hypotheses": 4,
+        "proof_lines": 2,
+        "proof_bytes": 22,
+        "heartbeats": 196
+      },
+      "after": {
+        "variables": 1,
+        "hypotheses": 0,
+        "proof_lines": 12,
+        "proof_bytes": 406,
+        "heartbeats": 468
+      }
+    },
+    {
+      "file": "examples/cspr/Modes.lean",
+      "theorem": "CSPRExamples.Modes.long_linear",
+      "mode": "reduce",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 3,
+        "hypotheses": 2,
+        "proof_lines": 3,
+        "proof_bytes": 20,
+        "heartbeats": 126
+      },
+      "after": {
+        "variables": 1,
+        "hypotheses": 0,
+        "proof_lines": 8,
+        "proof_bytes": 223,
+        "heartbeats": 279
+      }
+    },
+    {
+      "file": "examples/cspr/Modes.lean",
+      "theorem": "CSPRExamples.Modes.already_short",
+      "mode": "reduce",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated",
+      "before": {
+        "variables": 2,
+        "hypotheses": 2,
+        "proof_lines": 1,
+        "proof_bytes": 8,
+        "heartbeats": 162
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Modes.lean",
+      "theorem": "CSPRExamples.Modes.nothing_to_eliminate",
+      "mode": "reduce",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated",
+      "before": {
+        "variables": 2,
+        "hypotheses": 2,
+        "proof_lines": 2,
+        "proof_bytes": 31,
+        "heartbeats": 87
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Modes.lean",
+      "theorem": "CSPRExamples.Modes.long_linear",
+      "mode": "shorten",
+      "status": "shortened",
+      "candidate": "shorten",
+      "reason": null,
+      "before": {
+        "variables": 3,
+        "hypotheses": 2,
+        "proof_lines": 3,
+        "proof_bytes": 20,
+        "heartbeats": 126
+      },
+      "after": {
+        "variables": 3,
+        "hypotheses": 2,
+        "proof_lines": 2,
+        "proof_bytes": 44,
+        "heartbeats": 183
+      }
+    },
+    {
+      "file": "examples/cspr/Modes.lean",
+      "theorem": "CSPRExamples.Modes.already_short",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: the new proof is not shorter than the original (1 → 2 lines, 8 → 24 bytes)",
+      "before": {
+        "variables": 2,
+        "hypotheses": 2,
+        "proof_lines": 1,
+        "proof_bytes": 8,
+        "heartbeats": 162
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Modes.lean",
+      "theorem": "CSPRExamples.Modes.nothing_to_eliminate",
+      "mode": "shorten",
+      "status": "shortened",
+      "candidate": "shorten",
+      "reason": null,
+      "before": {
+        "variables": 2,
+        "hypotheses": 2,
+        "proof_lines": 2,
+        "proof_bytes": 31,
+        "heartbeats": 87
+      },
+      "after": {
+        "variables": 2,
+        "hypotheses": 2,
+        "proof_lines": 2,
+        "proof_bytes": 25,
+        "heartbeats": 577
+      }
+    },
+    {
+      "file": "examples/cspr/Modes.lean",
+      "theorem": "CSPRExamples.Modes.long_linear",
+      "mode": "both",
+      "status": "shortened",
+      "candidate": "shorten",
+      "reason": null,
+      "before": {
+        "variables": 3,
+        "hypotheses": 2,
+        "proof_lines": 3,
+        "proof_bytes": 20,
+        "heartbeats": 126
+      },
+      "after": {
+        "variables": 3,
+        "hypotheses": 2,
+        "proof_lines": 2,
+        "proof_bytes": 44,
+        "heartbeats": 183
+      }
+    },
+    {
+      "file": "examples/cspr/Modes.lean",
+      "theorem": "CSPRExamples.Modes.already_short",
+      "mode": "both",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated; shorten: the new proof is not shorter than the original (1 → 2 lines, 8 → 24 bytes)",
+      "before": {
+        "variables": 2,
+        "hypotheses": 2,
+        "proof_lines": 1,
+        "proof_bytes": 8,
+        "heartbeats": 162
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Modes.lean",
+      "theorem": "CSPRExamples.Modes.nothing_to_eliminate",
+      "mode": "both",
+      "status": "shortened",
+      "candidate": "shorten",
+      "reason": null,
+      "before": {
+        "variables": 2,
+        "hypotheses": 2,
+        "proof_lines": 2,
+        "proof_bytes": 31,
+        "heartbeats": 87
+      },
+      "after": {
+        "variables": 2,
+        "hypotheses": 2,
+        "proof_lines": 2,
+        "proof_bytes": 25,
+        "heartbeats": 577
+      }
+    },
+    {
+      "file": "examples/cspr/Module.lean",
+      "theorem": "CSPRExamples.Module.shifted",
+      "mode": "reduce",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 2,
+        "hypotheses": 1,
+        "proof_lines": 2,
+        "proof_bytes": 11,
+        "heartbeats": 109
+      },
+      "after": {
+        "variables": 1,
+        "hypotheses": 0,
+        "proof_lines": 6,
+        "proof_bytes": 161,
+        "heartbeats": 239
+      }
+    },
+    {
+      "file": "examples/cspr/Module.lean",
+      "theorem": "CSPRExamples.Module.shifted",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: the new proof is not shorter than the original (2 → 2 lines, 11 → 32 bytes)",
+      "before": {
+        "variables": 2,
+        "hypotheses": 1,
+        "proof_lines": 2,
+        "proof_bytes": 11,
+        "heartbeats": 109
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Module.lean",
+      "theorem": "CSPRExamples.Module.shifted",
+      "mode": "both",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 2,
+        "hypotheses": 1,
+        "proof_lines": 2,
+        "proof_bytes": 11,
+        "heartbeats": 109
+      },
+      "after": {
+        "variables": 1,
+        "hypotheses": 0,
+        "proof_lines": 6,
+        "proof_bytes": 161,
+        "heartbeats": 239
+      }
+    },
+    {
+      "file": "examples/cspr/Nonlinear.lean",
+      "theorem": "CSPRExamples.Nonlinear.quartic",
+      "mode": "reduce",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 4,
+        "hypotheses": 3,
+        "proof_lines": 2,
+        "proof_bytes": 19,
+        "heartbeats": 271
+      },
+      "after": {
+        "variables": 1,
+        "hypotheses": 0,
+        "proof_lines": 10,
+        "proof_bytes": 301,
+        "heartbeats": 544
+      }
+    },
+    {
+      "file": "examples/cspr/Nonlinear.lean",
+      "theorem": "CSPRExamples.Nonlinear.quotient",
+      "mode": "reduce",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 2,
+        "hypotheses": 2,
+        "proof_lines": 2,
+        "proof_bytes": 19,
+        "heartbeats": 113
+      },
+      "after": {
+        "variables": 1,
+        "hypotheses": 1,
+        "proof_lines": 6,
+        "proof_bytes": 180,
+        "heartbeats": 240
+      }
+    },
+    {
+      "file": "examples/cspr/Nonlinear.lean",
+      "theorem": "CSPRExamples.Nonlinear.quartic",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: the new proof is not shorter than the original (2 → 2 lines, 19 → 70 bytes)",
+      "before": {
+        "variables": 4,
+        "hypotheses": 3,
+        "proof_lines": 2,
+        "proof_bytes": 19,
+        "heartbeats": 271
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Nonlinear.lean",
+      "theorem": "CSPRExamples.Nonlinear.quotient",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: no tactic proved the statement: Tactic `constructor` failed: no applicable constructor found\n\nx y : ℝ\nhx : x ≠ 0\nhy : y = x ^ 2\n⊢ y / x = x",
+      "before": {
+        "variables": 2,
+        "hypotheses": 2,
+        "proof_lines": 2,
+        "proof_bytes": 19,
+        "heartbeats": 113
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Nonlinear.lean",
+      "theorem": "CSPRExamples.Nonlinear.quartic",
+      "mode": "both",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 4,
+        "hypotheses": 3,
+        "proof_lines": 2,
+        "proof_bytes": 19,
+        "heartbeats": 271
+      },
+      "after": {
+        "variables": 1,
+        "hypotheses": 0,
+        "proof_lines": 10,
+        "proof_bytes": 301,
+        "heartbeats": 544
+      }
+    },
+    {
+      "file": "examples/cspr/Nonlinear.lean",
+      "theorem": "CSPRExamples.Nonlinear.quotient",
+      "mode": "both",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 2,
+        "hypotheses": 2,
+        "proof_lines": 2,
+        "proof_bytes": 19,
+        "heartbeats": 113
+      },
+      "after": {
+        "variables": 1,
+        "hypotheses": 1,
+        "proof_lines": 6,
+        "proof_bytes": 180,
+        "heartbeats": 240
+      }
+    },
+    {
+      "file": "examples/cspr/Pivot.lean",
+      "theorem": "CSPRExamples.Pivot.with_condition",
+      "mode": "reduce",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 4,
+        "hypotheses": 3,
+        "proof_lines": 2,
+        "proof_bytes": 26,
+        "heartbeats": 223
+      },
+      "after": {
+        "variables": 2,
+        "hypotheses": 1,
+        "proof_lines": 8,
+        "proof_bytes": 272,
+        "heartbeats": 450
+      }
+    },
+    {
+      "file": "examples/cspr/Pivot.lean",
+      "theorem": "CSPRExamples.Pivot.without_condition",
+      "mode": "reduce",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 3,
+        "hypotheses": 1,
+        "proof_lines": 1,
+        "proof_bytes": 7,
+        "heartbeats": 45
+      },
+      "after": {
+        "variables": 2,
+        "hypotheses": 0,
+        "proof_lines": 6,
+        "proof_bytes": 181,
+        "heartbeats": 228
+      }
+    },
+    {
+      "file": "examples/cspr/Pivot.lean",
+      "theorem": "CSPRExamples.Pivot.with_condition",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: no tactic proved the statement: Tactic `constructor` failed: no applicable constructor found\n\nq r z y : ℝ\nhq : q ≠ 0\nhz : q * z = r\nhy : y = r / q\n⊢ y = z",
+      "before": {
+        "variables": 4,
+        "hypotheses": 3,
+        "proof_lines": 2,
+        "proof_bytes": 26,
+        "heartbeats": 223
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Pivot.lean",
+      "theorem": "CSPRExamples.Pivot.without_condition",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: the new proof is not shorter than the original (1 → 2 lines, 7 → 48 bytes)",
+      "before": {
+        "variables": 3,
+        "hypotheses": 1,
+        "proof_lines": 1,
+        "proof_bytes": 7,
+        "heartbeats": 45
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Pivot.lean",
+      "theorem": "CSPRExamples.Pivot.with_condition",
+      "mode": "both",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 4,
+        "hypotheses": 3,
+        "proof_lines": 2,
+        "proof_bytes": 26,
+        "heartbeats": 223
+      },
+      "after": {
+        "variables": 2,
+        "hypotheses": 1,
+        "proof_lines": 8,
+        "proof_bytes": 272,
+        "heartbeats": 450
+      }
+    },
+    {
+      "file": "examples/cspr/Pivot.lean",
+      "theorem": "CSPRExamples.Pivot.without_condition",
+      "mode": "both",
+      "status": "reduced",
+      "candidate": "reduce",
+      "reason": null,
+      "before": {
+        "variables": 3,
+        "hypotheses": 1,
+        "proof_lines": 1,
+        "proof_bytes": 7,
+        "heartbeats": 45
+      },
+      "after": {
+        "variables": 2,
+        "hypotheses": 0,
+        "proof_lines": 6,
+        "proof_bytes": 181,
+        "heartbeats": 228
+      }
+    },
+    {
+      "file": "examples/cspr/Unsupported.lean",
+      "theorem": "CSPRExamples.Unsupported.natural",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `n` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Unsupported.lean",
+      "theorem": "CSPRExamples.Unsupported.exists_root",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: existential quantifier `∃ x, x ^ 2 = a` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Unsupported.lean",
+      "theorem": "CSPRExamples.Unsupported.disjunction",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `h`: disjunction `x = 1 ∨ x = 2` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Unsupported.lean",
+      "theorem": "CSPRExamples.Unsupported.function_binder",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ → ℝ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Unsupported.lean",
+      "theorem": "CSPRExamples.Unsupported.integer_equality",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `k` has type `ℤ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Unsupported.lean",
+      "theorem": "CSPRExamples.Unsupported.natural",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `n` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Unsupported.lean",
+      "theorem": "CSPRExamples.Unsupported.exists_root",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: existential quantifier `∃ x, x ^ 2 = a` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Unsupported.lean",
+      "theorem": "CSPRExamples.Unsupported.disjunction",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `h`: disjunction `x = 1 ∨ x = 2` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Unsupported.lean",
+      "theorem": "CSPRExamples.Unsupported.function_binder",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ → ℝ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Unsupported.lean",
+      "theorem": "CSPRExamples.Unsupported.integer_equality",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `k` has type `ℤ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Unsupported.lean",
+      "theorem": "CSPRExamples.Unsupported.natural",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `n` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Unsupported.lean",
+      "theorem": "CSPRExamples.Unsupported.exists_root",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: existential quantifier `∃ x, x ^ 2 = a` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Unsupported.lean",
+      "theorem": "CSPRExamples.Unsupported.disjunction",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `h`: disjunction `x = 1 ∨ x = 2` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Unsupported.lean",
+      "theorem": "CSPRExamples.Unsupported.function_binder",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ → ℝ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/Unsupported.lean",
+      "theorem": "CSPRExamples.Unsupported.integer_equality",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `k` has type `ℤ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.isGood_iff",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `Imo1959Q2.IsGood x A ↔ √(2 * x - 1) + 1 + |√(2 * x - 1) - 1| = A * √2 ∧ 1 / 2 ≤ x` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.IsGood.one_half_le",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `h`: proposition `Imo1959Q2.IsGood x A` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.sqrt_two_mul_sub_one_le_one",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `√(2 * x - 1) ≤ 1 ↔ x ≤ 1` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.isGood_iff_eq_sqrt_two",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `hx`: proposition `x ∈ Icc (1 / 2) 1` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.isGood_iff_eq_sqrt",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `Imo1959Q2.IsGood x A ↔ A = √(4 * x - 2)` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.IsGood.sqrt_two_lt_of_one_lt",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `h`: proposition `Imo1959Q2.IsGood x A` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.IsGood.eq_sqrt_two_iff_le_one",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `h`: proposition `Imo1959Q2.IsGood x A` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.IsGood.sqrt_two_lt_iff_one_lt",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `h`: proposition `Imo1959Q2.IsGood x A` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.IsGood.sqrt_two_le",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `h`: proposition `Imo1959Q2.IsGood x A` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.isGood_iff_of_sqrt_two_lt",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `Imo1959Q2.IsGood x A ↔ x = (A / 2) ^ 2 + 1 / 2` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.isGood_sqrt2_iff",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `Imo1959Q2.IsGood x √2 ↔ x ∈ Icc (1 / 2) 1` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.not_isGood_one",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: negation `¬Imo1959Q2.IsGood x 1` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.isGood_two_iff",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `Imo1959Q2.IsGood x 2 ↔ x = 3 / 2` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.isGood_iff",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `Imo1959Q2.IsGood x A ↔ √(2 * x - 1) + 1 + |√(2 * x - 1) - 1| = A * √2 ∧ 1 / 2 ≤ x` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.IsGood.one_half_le",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `h`: proposition `Imo1959Q2.IsGood x A` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.sqrt_two_mul_sub_one_le_one",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `√(2 * x - 1) ≤ 1 ↔ x ≤ 1` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.isGood_iff_eq_sqrt_two",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `hx`: proposition `x ∈ Icc (1 / 2) 1` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.isGood_iff_eq_sqrt",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `Imo1959Q2.IsGood x A ↔ A = √(4 * x - 2)` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.IsGood.sqrt_two_lt_of_one_lt",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `h`: proposition `Imo1959Q2.IsGood x A` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.IsGood.eq_sqrt_two_iff_le_one",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `h`: proposition `Imo1959Q2.IsGood x A` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.IsGood.sqrt_two_lt_iff_one_lt",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `h`: proposition `Imo1959Q2.IsGood x A` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.IsGood.sqrt_two_le",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `h`: proposition `Imo1959Q2.IsGood x A` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.isGood_iff_of_sqrt_two_lt",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `Imo1959Q2.IsGood x A ↔ x = (A / 2) ^ 2 + 1 / 2` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.isGood_sqrt2_iff",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `Imo1959Q2.IsGood x √2 ↔ x ∈ Icc (1 / 2) 1` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.not_isGood_one",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: negation `¬Imo1959Q2.IsGood x 1` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.isGood_two_iff",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `Imo1959Q2.IsGood x 2 ↔ x = 3 / 2` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.isGood_iff",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `Imo1959Q2.IsGood x A ↔ √(2 * x - 1) + 1 + |√(2 * x - 1) - 1| = A * √2 ∧ 1 / 2 ≤ x` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.IsGood.one_half_le",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `h`: proposition `Imo1959Q2.IsGood x A` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.sqrt_two_mul_sub_one_le_one",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `√(2 * x - 1) ≤ 1 ↔ x ≤ 1` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.isGood_iff_eq_sqrt_two",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `hx`: proposition `x ∈ Icc (1 / 2) 1` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.isGood_iff_eq_sqrt",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `Imo1959Q2.IsGood x A ↔ A = √(4 * x - 2)` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.IsGood.sqrt_two_lt_of_one_lt",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `h`: proposition `Imo1959Q2.IsGood x A` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.IsGood.eq_sqrt_two_iff_le_one",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `h`: proposition `Imo1959Q2.IsGood x A` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.IsGood.sqrt_two_lt_iff_one_lt",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `h`: proposition `Imo1959Q2.IsGood x A` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.IsGood.sqrt_two_le",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `h`: proposition `Imo1959Q2.IsGood x A` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.isGood_iff_of_sqrt_two_lt",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `Imo1959Q2.IsGood x A ↔ x = (A / 2) ^ 2 + 1 / 2` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.isGood_sqrt2_iff",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `Imo1959Q2.IsGood x √2 ↔ x ∈ Icc (1 / 2) 1` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.not_isGood_one",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: negation `¬Imo1959Q2.IsGood x 1` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1959Q2.lean",
+      "theorem": "Imo1959Q2.isGood_two_iff",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `Imo1959Q2.IsGood x 2 ↔ x = 3 / 2` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1960Q2.lean",
+      "theorem": "Imo1960Q2.isGood_iff'",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `Imo1960Q2.IsGood x ↔ 4 * x ^ 2 / (1 - √(2 * x + 1)) ^ 2 < 2 * x + 9 ∧ 0 ≤ 2 * x + 1 ∧ (1 - √(2 * x + 1)) ^ 2 ≠ 0` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1960Q2.lean",
+      "theorem": "Imo1960Q2.IsGood.ineq",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `self`: proposition `Imo1960Q2.IsGood x` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1960Q2.lean",
+      "theorem": "Imo1960Q2.IsGood.sqrt_dom",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `self`: proposition `Imo1960Q2.IsGood x` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1960Q2.lean",
+      "theorem": "Imo1960Q2.IsGood.denom_dom",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `self`: proposition `Imo1960Q2.IsGood x` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1960Q2.lean",
+      "theorem": "Imo1960Q2.isGood_iff",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `Imo1960Q2.IsGood x ↔ x ∈ Ico (-1 / 2) (45 / 8) \\ {0}` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1960Q2.lean",
+      "theorem": "Imo1960Q2.isGood_iff'",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `Imo1960Q2.IsGood x ↔ 4 * x ^ 2 / (1 - √(2 * x + 1)) ^ 2 < 2 * x + 9 ∧ 0 ≤ 2 * x + 1 ∧ (1 - √(2 * x + 1)) ^ 2 ≠ 0` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1960Q2.lean",
+      "theorem": "Imo1960Q2.IsGood.ineq",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `self`: proposition `Imo1960Q2.IsGood x` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1960Q2.lean",
+      "theorem": "Imo1960Q2.IsGood.sqrt_dom",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `self`: proposition `Imo1960Q2.IsGood x` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1960Q2.lean",
+      "theorem": "Imo1960Q2.IsGood.denom_dom",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `self`: proposition `Imo1960Q2.IsGood x` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1960Q2.lean",
+      "theorem": "Imo1960Q2.isGood_iff",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `Imo1960Q2.IsGood x ↔ x ∈ Ico (-1 / 2) (45 / 8) \\ {0}` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1960Q2.lean",
+      "theorem": "Imo1960Q2.isGood_iff'",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `Imo1960Q2.IsGood x ↔ 4 * x ^ 2 / (1 - √(2 * x + 1)) ^ 2 < 2 * x + 9 ∧ 0 ≤ 2 * x + 1 ∧ (1 - √(2 * x + 1)) ^ 2 ≠ 0` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1960Q2.lean",
+      "theorem": "Imo1960Q2.IsGood.ineq",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `self`: proposition `Imo1960Q2.IsGood x` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1960Q2.lean",
+      "theorem": "Imo1960Q2.IsGood.sqrt_dom",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `self`: proposition `Imo1960Q2.IsGood x` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1960Q2.lean",
+      "theorem": "Imo1960Q2.IsGood.denom_dom",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `self`: proposition `Imo1960Q2.IsGood x` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1960Q2.lean",
+      "theorem": "Imo1960Q2.isGood_iff",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `Imo1960Q2.IsGood x ↔ x ∈ Ico (-1 / 2) (45 / 8) \\ {0}` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1962Q4.lean",
+      "theorem": "Imo1962Q4.cos_sum_equiv",
+      "mode": "reduce",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated",
+      "before": {
+        "variables": 1,
+        "hypotheses": 0,
+        "proof_lines": 2,
+        "proof_bytes": 60,
+        "heartbeats": 510
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1962Q4.lean",
+      "theorem": "Imo1962Q4.alt_equiv",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `ProblemEquation x ↔ altFormula x = 0` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1962Q4.lean",
+      "theorem": "Imo1962Q4.finding_zeros",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `altFormula x = 0 ↔ cos x ^ 2 = 1 / 2 ∨ cos (3 * x) = 0` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1962Q4.lean",
+      "theorem": "Imo1962Q4.solve_cos2_half",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `cos x ^ 2 = 1 / 2 ↔ ∃ k, x = (2 * ↑k + 1) * π / 4` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1962Q4.lean",
+      "theorem": "Imo1962Q4.solve_cos3x_0",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `cos (3 * x) = 0 ↔ ∃ k, x = (2 * ↑k + 1) * π / 6` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1962Q4.lean",
+      "theorem": "imo1962_q4",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `ProblemEquation x ↔ x ∈ solutionSet` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1962Q4.lean",
+      "theorem": "Imo1962Q4.formula",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "universe-polymorphic theorems are not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1962Q4.lean",
+      "theorem": "Imo1962Q4.solve_cos2x_0",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `cos (2 * x) = 0 ↔ ∃ k, x = (2 * ↑k + 1) * π / 4` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1962Q4.lean",
+      "theorem": "imo1962_q4'",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `ProblemEquation x ↔ x ∈ solutionSet` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1962Q4.lean",
+      "theorem": "Imo1962Q4.cos_sum_equiv",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: no tactic proved the statement: Unknown identifier `Imo1962Q4.altFormula`",
+      "before": {
+        "variables": 1,
+        "hypotheses": 0,
+        "proof_lines": 2,
+        "proof_bytes": 60,
+        "heartbeats": 510
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1962Q4.lean",
+      "theorem": "Imo1962Q4.alt_equiv",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `ProblemEquation x ↔ altFormula x = 0` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1962Q4.lean",
+      "theorem": "Imo1962Q4.finding_zeros",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `altFormula x = 0 ↔ cos x ^ 2 = 1 / 2 ∨ cos (3 * x) = 0` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1962Q4.lean",
+      "theorem": "Imo1962Q4.solve_cos2_half",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `cos x ^ 2 = 1 / 2 ↔ ∃ k, x = (2 * ↑k + 1) * π / 4` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1962Q4.lean",
+      "theorem": "Imo1962Q4.solve_cos3x_0",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `cos (3 * x) = 0 ↔ ∃ k, x = (2 * ↑k + 1) * π / 6` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1962Q4.lean",
+      "theorem": "imo1962_q4",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `ProblemEquation x ↔ x ∈ solutionSet` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1962Q4.lean",
+      "theorem": "Imo1962Q4.formula",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "universe-polymorphic theorems are not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1962Q4.lean",
+      "theorem": "Imo1962Q4.solve_cos2x_0",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `cos (2 * x) = 0 ↔ ∃ k, x = (2 * ↑k + 1) * π / 4` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1962Q4.lean",
+      "theorem": "imo1962_q4'",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `ProblemEquation x ↔ x ∈ solutionSet` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1962Q4.lean",
+      "theorem": "Imo1962Q4.cos_sum_equiv",
+      "mode": "both",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated; shorten: no tactic proved the statement: Unknown identifier `Imo1962Q4.altFormula`",
+      "before": {
+        "variables": 1,
+        "hypotheses": 0,
+        "proof_lines": 2,
+        "proof_bytes": 60,
+        "heartbeats": 510
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1962Q4.lean",
+      "theorem": "Imo1962Q4.alt_equiv",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `ProblemEquation x ↔ altFormula x = 0` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1962Q4.lean",
+      "theorem": "Imo1962Q4.finding_zeros",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `altFormula x = 0 ↔ cos x ^ 2 = 1 / 2 ∨ cos (3 * x) = 0` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1962Q4.lean",
+      "theorem": "Imo1962Q4.solve_cos2_half",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `cos x ^ 2 = 1 / 2 ↔ ∃ k, x = (2 * ↑k + 1) * π / 4` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1962Q4.lean",
+      "theorem": "Imo1962Q4.solve_cos3x_0",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `cos (3 * x) = 0 ↔ ∃ k, x = (2 * ↑k + 1) * π / 6` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1962Q4.lean",
+      "theorem": "imo1962_q4",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `ProblemEquation x ↔ x ∈ solutionSet` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1962Q4.lean",
+      "theorem": "Imo1962Q4.formula",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "universe-polymorphic theorems are not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1962Q4.lean",
+      "theorem": "Imo1962Q4.solve_cos2x_0",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `cos (2 * x) = 0 ↔ ∃ k, x = (2 * ↑k + 1) * π / 4` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1962Q4.lean",
+      "theorem": "imo1962_q4'",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `ProblemEquation x ↔ x ∈ solutionSet` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1963Q5.lean",
+      "theorem": "two_sin_pi_div_seven_ne_zero",
+      "mode": "reduce",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated",
+      "before": {
+        "variables": 0,
+        "hypotheses": 0,
+        "proof_lines": 1,
+        "proof_bytes": 90,
+        "heartbeats": 599
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1963Q5.lean",
+      "theorem": "sin_pi_mul_neg_div",
+      "mode": "reduce",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated",
+      "before": {
+        "variables": 2,
+        "hypotheses": 0,
+        "proof_lines": 2,
+        "proof_bytes": 23,
+        "heartbeats": 332
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1963Q5.lean",
+      "theorem": "imo1963_q5",
+      "mode": "reduce",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated",
+      "before": {
+        "variables": 0,
+        "hypotheses": 0,
+        "proof_lines": 5,
+        "proof_bytes": 228,
+        "heartbeats": 1160
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1963Q5.lean",
+      "theorem": "two_sin_pi_div_seven_ne_zero",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: no tactic proved the statement: Tactic `constructor` failed: target is not an inductive datatype\n\nπ : ℝ\n⊢ 2 * Real.sin (π / 7) ≠ 0",
+      "before": {
+        "variables": 0,
+        "hypotheses": 0,
+        "proof_lines": 1,
+        "proof_bytes": 90,
+        "heartbeats": 599
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1963Q5.lean",
+      "theorem": "sin_pi_mul_neg_div",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: no tactic proved the statement: Tactic `constructor` failed: no applicable constructor found\n\nπ a b : ℝ\n⊢ Real.sin (π * (-a / b)) = -Real.sin (π * (a / b))",
+      "before": {
+        "variables": 2,
+        "hypotheses": 0,
+        "proof_lines": 2,
+        "proof_bytes": 23,
+        "heartbeats": 332
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1963Q5.lean",
+      "theorem": "imo1963_q5",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: no tactic proved the statement: Tactic `constructor` failed: no applicable constructor found\n\nπ : ℝ\n⊢ Real.cos (π / 7) - Real.cos (2 * π / 7) + Real.cos (3 * π / 7) = 1 / 2",
+      "before": {
+        "variables": 0,
+        "hypotheses": 0,
+        "proof_lines": 5,
+        "proof_bytes": 228,
+        "heartbeats": 1160
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1963Q5.lean",
+      "theorem": "two_sin_pi_div_seven_ne_zero",
+      "mode": "both",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated; shorten: no tactic proved the statement: Tactic `constructor` failed: target is not an inductive datatype\n\nπ : ℝ\n⊢ 2 * Real.sin (π / 7) ≠ 0",
+      "before": {
+        "variables": 0,
+        "hypotheses": 0,
+        "proof_lines": 1,
+        "proof_bytes": 90,
+        "heartbeats": 599
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1963Q5.lean",
+      "theorem": "sin_pi_mul_neg_div",
+      "mode": "both",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated; shorten: no tactic proved the statement: Tactic `constructor` failed: no applicable constructor found\n\nπ a b : ℝ\n⊢ Real.sin (π * (-a / b)) = -Real.sin (π * (a / b))",
+      "before": {
+        "variables": 2,
+        "hypotheses": 0,
+        "proof_lines": 2,
+        "proof_bytes": 23,
+        "heartbeats": 332
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1963Q5.lean",
+      "theorem": "imo1963_q5",
+      "mode": "both",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated; shorten: no tactic proved the statement: Tactic `constructor` failed: no applicable constructor found\n\nπ : ℝ\n⊢ Real.cos (π / 7) - Real.cos (2 * π / 7) + Real.cos (3 * π / 7) = 1 / 2",
+      "before": {
+        "variables": 0,
+        "hypotheses": 0,
+        "proof_lines": 5,
+        "proof_bytes": 228,
+        "heartbeats": 1160
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1972Q5.lean",
+      "theorem": "imo1972_q5",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ → ℝ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1972Q5.lean",
+      "theorem": "imo1972_q5'",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ → ℝ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1972Q5.lean",
+      "theorem": "imo1972_q5",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ → ℝ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1972Q5.lean",
+      "theorem": "imo1972_q5'",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ → ℝ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1972Q5.lean",
+      "theorem": "imo1972_q5",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ → ℝ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1972Q5.lean",
+      "theorem": "imo1972_q5'",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ → ℝ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1982Q3.lean",
+      "theorem": "Imo1982Q3.le_avg",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `x` has type `ℕ → ℝ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1982Q3.lean",
+      "theorem": "Imo1982Q3.ineq",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `x` has type `ℕ → ℝ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1982Q3.lean",
+      "theorem": "imo1982_q3a",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `x` has type `ℕ → ℝ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1982Q3.lean",
+      "theorem": "imo1982_q3b",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: existential quantifier `∃ x, Antitone x ∧ x 0 = 1 ∧ (∀ (k : ℕ), 0 < x k) ∧ ∀ (n : ℕ), ∑ k ∈ range n, x k ^ 2 / x (k + 1) < 4` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1982Q3.lean",
+      "theorem": "Imo1982Q3.le_avg",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `x` has type `ℕ → ℝ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1982Q3.lean",
+      "theorem": "Imo1982Q3.ineq",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `x` has type `ℕ → ℝ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1982Q3.lean",
+      "theorem": "imo1982_q3a",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `x` has type `ℕ → ℝ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1982Q3.lean",
+      "theorem": "imo1982_q3b",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: existential quantifier `∃ x, Antitone x ∧ x 0 = 1 ∧ (∀ (k : ℕ), 0 < x k) ∧ ∀ (n : ℕ), ∑ k ∈ range n, x k ^ 2 / x (k + 1) < 4` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1982Q3.lean",
+      "theorem": "Imo1982Q3.le_avg",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `x` has type `ℕ → ℝ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1982Q3.lean",
+      "theorem": "Imo1982Q3.ineq",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `x` has type `ℕ → ℝ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1982Q3.lean",
+      "theorem": "imo1982_q3a",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `x` has type `ℕ → ℝ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1982Q3.lean",
+      "theorem": "imo1982_q3b",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: existential quantifier `∃ x, Antitone x ∧ x 0 = 1 ∧ (∀ (k : ℕ), 0 < x k) ∧ ∀ (n : ℕ), ∑ k ∈ range n, x k ^ 2 / x (k + 1) < 4` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1986Q5.lean",
+      "theorem": "Imo1986Q5.IsGood.map_add_rev",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ≥0 → ℝ≥0`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1986Q5.lean",
+      "theorem": "Imo1986Q5.IsGood.map_two",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ≥0 → ℝ≥0`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1986Q5.lean",
+      "theorem": "Imo1986Q5.IsGood.map_ne_zero",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ≥0 → ℝ≥0`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1986Q5.lean",
+      "theorem": "Imo1986Q5.IsGood.map_add",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ≥0 → ℝ≥0`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1986Q5.lean",
+      "theorem": "Imo1986Q5.IsGood.map_eq_zero",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ≥0 → ℝ≥0`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1986Q5.lean",
+      "theorem": "Imo1986Q5.IsGood.map_ne_zero_iff",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ≥0 → ℝ≥0`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1986Q5.lean",
+      "theorem": "Imo1986Q5.IsGood.map_of_lt_two",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ≥0 → ℝ≥0`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1986Q5.lean",
+      "theorem": "Imo1986Q5.IsGood.map_eq",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ≥0 → ℝ≥0`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1986Q5.lean",
+      "theorem": "Imo1986Q5.isGood_iff",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ≥0 → ℝ≥0`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1986Q5.lean",
+      "theorem": "Imo1986Q5.IsGood.map_add_rev",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ≥0 → ℝ≥0`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1986Q5.lean",
+      "theorem": "Imo1986Q5.IsGood.map_two",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ≥0 → ℝ≥0`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1986Q5.lean",
+      "theorem": "Imo1986Q5.IsGood.map_ne_zero",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ≥0 → ℝ≥0`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1986Q5.lean",
+      "theorem": "Imo1986Q5.IsGood.map_add",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ≥0 → ℝ≥0`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1986Q5.lean",
+      "theorem": "Imo1986Q5.IsGood.map_eq_zero",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ≥0 → ℝ≥0`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1986Q5.lean",
+      "theorem": "Imo1986Q5.IsGood.map_ne_zero_iff",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ≥0 → ℝ≥0`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1986Q5.lean",
+      "theorem": "Imo1986Q5.IsGood.map_of_lt_two",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ≥0 → ℝ≥0`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1986Q5.lean",
+      "theorem": "Imo1986Q5.IsGood.map_eq",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ≥0 → ℝ≥0`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1986Q5.lean",
+      "theorem": "Imo1986Q5.isGood_iff",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ≥0 → ℝ≥0`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1986Q5.lean",
+      "theorem": "Imo1986Q5.IsGood.map_add_rev",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ≥0 → ℝ≥0`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1986Q5.lean",
+      "theorem": "Imo1986Q5.IsGood.map_two",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ≥0 → ℝ≥0`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1986Q5.lean",
+      "theorem": "Imo1986Q5.IsGood.map_ne_zero",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ≥0 → ℝ≥0`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1986Q5.lean",
+      "theorem": "Imo1986Q5.IsGood.map_add",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ≥0 → ℝ≥0`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1986Q5.lean",
+      "theorem": "Imo1986Q5.IsGood.map_eq_zero",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ≥0 → ℝ≥0`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1986Q5.lean",
+      "theorem": "Imo1986Q5.IsGood.map_ne_zero_iff",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ≥0 → ℝ≥0`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1986Q5.lean",
+      "theorem": "Imo1986Q5.IsGood.map_of_lt_two",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ≥0 → ℝ≥0`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1986Q5.lean",
+      "theorem": "Imo1986Q5.IsGood.map_eq",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ≥0 → ℝ≥0`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1986Q5.lean",
+      "theorem": "Imo1986Q5.isGood_iff",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ≥0 → ℝ≥0`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1997Q3.lean",
+      "theorem": "Imo1997Q3.sign_eq_of_abs_sub_le",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: relation over type `SignType`, only ℝ is supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1997Q3.lean",
+      "theorem": "Imo1997Q3.lt_abs_add_of_sign_eq",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `hs`: relation over type `SignType`, only ℝ is supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1997Q3.lean",
+      "theorem": "Imo1997Q3.sign_eq_of_contra",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `n` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1997Q3.lean",
+      "theorem": "Imo1997Q3.S_one_add_S_revPerm",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `n` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1997Q3.lean",
+      "theorem": "Imo1997Q3.result",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `n` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1997Q3.lean",
+      "theorem": "Imo1997Q3.sign_eq_of_abs_sub_le",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: relation over type `SignType`, only ℝ is supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1997Q3.lean",
+      "theorem": "Imo1997Q3.lt_abs_add_of_sign_eq",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `hs`: relation over type `SignType`, only ℝ is supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1997Q3.lean",
+      "theorem": "Imo1997Q3.sign_eq_of_contra",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `n` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1997Q3.lean",
+      "theorem": "Imo1997Q3.S_one_add_S_revPerm",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `n` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1997Q3.lean",
+      "theorem": "Imo1997Q3.result",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `n` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1997Q3.lean",
+      "theorem": "Imo1997Q3.sign_eq_of_abs_sub_le",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: relation over type `SignType`, only ℝ is supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1997Q3.lean",
+      "theorem": "Imo1997Q3.lt_abs_add_of_sign_eq",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `hs`: relation over type `SignType`, only ℝ is supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1997Q3.lean",
+      "theorem": "Imo1997Q3.sign_eq_of_contra",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `n` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1997Q3.lean",
+      "theorem": "Imo1997Q3.S_one_add_S_revPerm",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `n` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo1997Q3.lean",
+      "theorem": "Imo1997Q3.result",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `n` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2000Q2.lean",
+      "theorem": "Imo2000Q2.prod_sub_add_le",
+      "mode": "reduce",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated",
+      "before": {
+        "variables": 3,
+        "hypotheses": 3,
+        "proof_lines": 26,
+        "proof_bytes": 1240,
+        "heartbeats": 3395
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2000Q2.lean",
+      "theorem": "Imo2000Q2.imo2000_q2",
+      "mode": "reduce",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated",
+      "before": {
+        "variables": 3,
+        "hypotheses": 4,
+        "proof_lines": 8,
+        "proof_bytes": 426,
+        "heartbeats": 3208
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2000Q2.lean",
+      "theorem": "Imo2000Q2.prod_sub_add_le",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: no tactic proved the statement: ring failed: not an equality",
+      "before": {
+        "variables": 3,
+        "hypotheses": 3,
+        "proof_lines": 26,
+        "proof_bytes": 1240,
+        "heartbeats": 3395
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2000Q2.lean",
+      "theorem": "Imo2000Q2.imo2000_q2",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: no tactic proved the statement: ring failed: not an equality",
+      "before": {
+        "variables": 3,
+        "hypotheses": 4,
+        "proof_lines": 8,
+        "proof_bytes": 426,
+        "heartbeats": 3208
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2000Q2.lean",
+      "theorem": "Imo2000Q2.prod_sub_add_le",
+      "mode": "both",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated; shorten: no tactic proved the statement: ring failed: not an equality",
+      "before": {
+        "variables": 3,
+        "hypotheses": 3,
+        "proof_lines": 26,
+        "proof_bytes": 1240,
+        "heartbeats": 3395
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2000Q2.lean",
+      "theorem": "Imo2000Q2.imo2000_q2",
+      "mode": "both",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated; shorten: no tactic proved the statement: ring failed: not an equality",
+      "before": {
+        "variables": 3,
+        "hypotheses": 4,
+        "proof_lines": 8,
+        "proof_bytes": 426,
+        "heartbeats": 3208
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2001Q2.lean",
+      "theorem": "Imo2001Q2.bound",
+      "mode": "reduce",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated",
+      "before": {
+        "variables": 3,
+        "hypotheses": 3,
+        "proof_lines": 12,
+        "proof_bytes": 567,
+        "heartbeats": 5702
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2001Q2.lean",
+      "theorem": "Imo2001Q2.imo2001_q2'",
+      "mode": "reduce",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated",
+      "before": {
+        "variables": 3,
+        "hypotheses": 3,
+        "proof_lines": 4,
+        "proof_bytes": 180,
+        "heartbeats": 3433
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2001Q2.lean",
+      "theorem": "imo2001_q2",
+      "mode": "reduce",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated",
+      "before": {
+        "variables": 3,
+        "hypotheses": 3,
+        "proof_lines": 5,
+        "proof_bytes": 285,
+        "heartbeats": 489
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2001Q2.lean",
+      "theorem": "Imo2001Q2.bound",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: no tactic proved the statement: ring failed: not an equality",
+      "before": {
+        "variables": 3,
+        "hypotheses": 3,
+        "proof_lines": 12,
+        "proof_bytes": 567,
+        "heartbeats": 5702
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2001Q2.lean",
+      "theorem": "Imo2001Q2.imo2001_q2'",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: no tactic proved the statement: ring failed: not an equality",
+      "before": {
+        "variables": 3,
+        "hypotheses": 3,
+        "proof_lines": 4,
+        "proof_bytes": 180,
+        "heartbeats": 3433
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2001Q2.lean",
+      "theorem": "imo2001_q2",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: no tactic proved the statement: ring failed: not an equality",
+      "before": {
+        "variables": 3,
+        "hypotheses": 3,
+        "proof_lines": 5,
+        "proof_bytes": 285,
+        "heartbeats": 489
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2001Q2.lean",
+      "theorem": "Imo2001Q2.bound",
+      "mode": "both",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated; shorten: no tactic proved the statement: ring failed: not an equality",
+      "before": {
+        "variables": 3,
+        "hypotheses": 3,
+        "proof_lines": 12,
+        "proof_bytes": 567,
+        "heartbeats": 5702
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2001Q2.lean",
+      "theorem": "Imo2001Q2.imo2001_q2'",
+      "mode": "both",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated; shorten: no tactic proved the statement: ring failed: not an equality",
+      "before": {
+        "variables": 3,
+        "hypotheses": 3,
+        "proof_lines": 4,
+        "proof_bytes": 180,
+        "heartbeats": 3433
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2001Q2.lean",
+      "theorem": "imo2001_q2",
+      "mode": "both",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated; shorten: no tactic proved the statement: ring failed: not an equality",
+      "before": {
+        "variables": 3,
+        "hypotheses": 3,
+        "proof_lines": 5,
+        "proof_bytes": 285,
+        "heartbeats": 489
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2002Q3.lean",
+      "theorem": "Imo2002Q3.natDegree_numerpol",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `m` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2002Q3.lean",
+      "theorem": "Imo2002Q3.monic_numerpol",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `m` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2002Q3.lean",
+      "theorem": "Imo2002Q3.natDegree_denompol",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `n` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2002Q3.lean",
+      "theorem": "Imo2002Q3.monic_denompol",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `n` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2002Q3.lean",
+      "theorem": "Imo2002Q3.proof_body",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `m` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2002Q3.lean",
+      "theorem": "Imo2002Q3.result",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `m` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2002Q3.lean",
+      "theorem": "Imo2002Q3.natDegree_numerpol",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `m` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2002Q3.lean",
+      "theorem": "Imo2002Q3.monic_numerpol",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `m` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2002Q3.lean",
+      "theorem": "Imo2002Q3.natDegree_denompol",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `n` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2002Q3.lean",
+      "theorem": "Imo2002Q3.monic_denompol",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `n` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2002Q3.lean",
+      "theorem": "Imo2002Q3.proof_body",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `m` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2002Q3.lean",
+      "theorem": "Imo2002Q3.result",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `m` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2002Q3.lean",
+      "theorem": "Imo2002Q3.natDegree_numerpol",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `m` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2002Q3.lean",
+      "theorem": "Imo2002Q3.monic_numerpol",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `m` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2002Q3.lean",
+      "theorem": "Imo2002Q3.natDegree_denompol",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `n` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2002Q3.lean",
+      "theorem": "Imo2002Q3.monic_denompol",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `n` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2002Q3.lean",
+      "theorem": "Imo2002Q3.proof_body",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `m` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2002Q3.lean",
+      "theorem": "Imo2002Q3.result",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `m` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2005Q3.lean",
+      "theorem": "Imo2005Q3.key_insight",
+      "mode": "reduce",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated",
+      "before": {
+        "variables": 3,
+        "hypotheses": 4,
+        "proof_lines": 13,
+        "proof_bytes": 653,
+        "heartbeats": 11587
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2005Q3.lean",
+      "theorem": "imo2005_q3",
+      "mode": "reduce",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated",
+      "before": {
+        "variables": 3,
+        "hypotheses": 4,
+        "proof_lines": 8,
+        "proof_bytes": 445,
+        "heartbeats": 9895
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2005Q3.lean",
+      "theorem": "Imo2005Q3.key_insight",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: no tactic proved the statement: ring failed: not an equality",
+      "before": {
+        "variables": 3,
+        "hypotheses": 4,
+        "proof_lines": 13,
+        "proof_bytes": 653,
+        "heartbeats": 11587
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2005Q3.lean",
+      "theorem": "imo2005_q3",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: no tactic proved the statement: ring failed: not an equality",
+      "before": {
+        "variables": 3,
+        "hypotheses": 4,
+        "proof_lines": 8,
+        "proof_bytes": 445,
+        "heartbeats": 9895
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2005Q3.lean",
+      "theorem": "Imo2005Q3.key_insight",
+      "mode": "both",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated; shorten: no tactic proved the statement: ring failed: not an equality",
+      "before": {
+        "variables": 3,
+        "hypotheses": 4,
+        "proof_lines": 13,
+        "proof_bytes": 653,
+        "heartbeats": 11587
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2005Q3.lean",
+      "theorem": "imo2005_q3",
+      "mode": "both",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated; shorten: no tactic proved the statement: ring failed: not an equality",
+      "before": {
+        "variables": 3,
+        "hypotheses": 4,
+        "proof_lines": 8,
+        "proof_bytes": 445,
+        "heartbeats": 9895
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2006Q3.lean",
+      "theorem": "Imo2006Q3.lhs_ineq",
+      "mode": "reduce",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated",
+      "before": {
+        "variables": 2,
+        "hypotheses": 1,
+        "proof_lines": 3,
+        "proof_bytes": 201,
+        "heartbeats": 1810
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2006Q3.lean",
+      "theorem": "Imo2006Q3.four_pow_four_pos",
+      "mode": "reduce",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated",
+      "before": {
+        "variables": 0,
+        "hypotheses": 0,
+        "proof_lines": 1,
+        "proof_bytes": 4,
+        "heartbeats": 105
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2006Q3.lean",
+      "theorem": "Imo2006Q3.mid_ineq",
+      "mode": "reduce",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated",
+      "before": {
+        "variables": 2,
+        "hypotheses": 0,
+        "proof_lines": 3,
+        "proof_bytes": 125,
+        "heartbeats": 752
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2006Q3.lean",
+      "theorem": "Imo2006Q3.rhs_ineq",
+      "mode": "reduce",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated",
+      "before": {
+        "variables": 2,
+        "hypotheses": 0,
+        "proof_lines": 2,
+        "proof_bytes": 50,
+        "heartbeats": 521
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2006Q3.lean",
+      "theorem": "Imo2006Q3.zero_lt_32",
+      "mode": "reduce",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated",
+      "before": {
+        "variables": 0,
+        "hypotheses": 0,
+        "proof_lines": 1,
+        "proof_bytes": 4,
+        "heartbeats": 32
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2006Q3.lean",
+      "theorem": "Imo2006Q3.subst_wlog",
+      "mode": "reduce",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated",
+      "before": {
+        "variables": 4,
+        "hypotheses": 2,
+        "proof_lines": 17,
+        "proof_bytes": 708,
+        "heartbeats": 6611
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2006Q3.lean",
+      "theorem": "Imo2006Q3.subst_proof₁",
+      "mode": "reduce",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated",
+      "before": {
+        "variables": 4,
+        "hypotheses": 1,
+        "proof_lines": 6,
+        "proof_bytes": 283,
+        "heartbeats": 2275
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2006Q3.lean",
+      "theorem": "Imo2006Q3.proof₁",
+      "mode": "reduce",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated",
+      "before": {
+        "variables": 3,
+        "hypotheses": 0,
+        "proof_lines": 4,
+        "proof_bytes": 159,
+        "heartbeats": 2057
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2006Q3.lean",
+      "theorem": "Imo2006Q3.proof₂",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `h`: implication or universal quantifier `∀ (a b c : ℝ), |a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2)| ≤ M * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2006Q3.lean",
+      "theorem": "imo2006_q3",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `(∀ (a b c : ℝ), |a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2)| ≤ M * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2) ↔ 9 * √2 / 32 ≤ M` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2006Q3.lean",
+      "theorem": "Imo2006Q3.lhs_ineq",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: no tactic proved the statement: ring failed: not an equality",
+      "before": {
+        "variables": 2,
+        "hypotheses": 1,
+        "proof_lines": 3,
+        "proof_bytes": 201,
+        "heartbeats": 1810
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2006Q3.lean",
+      "theorem": "Imo2006Q3.four_pow_four_pos",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: the new proof is not shorter than the original (1 → 1 lines, 4 → 8 bytes)",
+      "before": {
+        "variables": 0,
+        "hypotheses": 0,
+        "proof_lines": 1,
+        "proof_bytes": 4,
+        "heartbeats": 105
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2006Q3.lean",
+      "theorem": "Imo2006Q3.mid_ineq",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: no tactic proved the statement: ring failed: not an equality",
+      "before": {
+        "variables": 2,
+        "hypotheses": 0,
+        "proof_lines": 3,
+        "proof_bytes": 125,
+        "heartbeats": 752
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2006Q3.lean",
+      "theorem": "Imo2006Q3.rhs_ineq",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: no tactic proved the statement: ring failed: not an equality",
+      "before": {
+        "variables": 2,
+        "hypotheses": 0,
+        "proof_lines": 2,
+        "proof_bytes": 50,
+        "heartbeats": 521
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2006Q3.lean",
+      "theorem": "Imo2006Q3.zero_lt_32",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: the new proof is not shorter than the original (1 → 1 lines, 4 → 8 bytes)",
+      "before": {
+        "variables": 0,
+        "hypotheses": 0,
+        "proof_lines": 1,
+        "proof_bytes": 4,
+        "heartbeats": 32
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2006Q3.lean",
+      "theorem": "Imo2006Q3.subst_wlog",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: no tactic proved the statement: ring failed: not an equality",
+      "before": {
+        "variables": 4,
+        "hypotheses": 2,
+        "proof_lines": 17,
+        "proof_bytes": 708,
+        "heartbeats": 6611
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2006Q3.lean",
+      "theorem": "Imo2006Q3.subst_proof₁",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: no tactic proved the statement: ring failed: not an equality",
+      "before": {
+        "variables": 4,
+        "hypotheses": 1,
+        "proof_lines": 6,
+        "proof_bytes": 283,
+        "heartbeats": 2275
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2006Q3.lean",
+      "theorem": "Imo2006Q3.proof₁",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: no tactic proved the statement: ring failed: not an equality",
+      "before": {
+        "variables": 3,
+        "hypotheses": 0,
+        "proof_lines": 4,
+        "proof_bytes": 159,
+        "heartbeats": 2057
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2006Q3.lean",
+      "theorem": "Imo2006Q3.proof₂",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `h`: implication or universal quantifier `∀ (a b c : ℝ), |a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2)| ≤ M * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2006Q3.lean",
+      "theorem": "imo2006_q3",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `(∀ (a b c : ℝ), |a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2)| ≤ M * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2) ↔ 9 * √2 / 32 ≤ M` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2006Q3.lean",
+      "theorem": "Imo2006Q3.lhs_ineq",
+      "mode": "both",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated; shorten: no tactic proved the statement: ring failed: not an equality",
+      "before": {
+        "variables": 2,
+        "hypotheses": 1,
+        "proof_lines": 3,
+        "proof_bytes": 201,
+        "heartbeats": 1810
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2006Q3.lean",
+      "theorem": "Imo2006Q3.four_pow_four_pos",
+      "mode": "both",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated; shorten: the new proof is not shorter than the original (1 → 1 lines, 4 → 8 bytes)",
+      "before": {
+        "variables": 0,
+        "hypotheses": 0,
+        "proof_lines": 1,
+        "proof_bytes": 4,
+        "heartbeats": 105
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2006Q3.lean",
+      "theorem": "Imo2006Q3.mid_ineq",
+      "mode": "both",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated; shorten: no tactic proved the statement: ring failed: not an equality",
+      "before": {
+        "variables": 2,
+        "hypotheses": 0,
+        "proof_lines": 3,
+        "proof_bytes": 125,
+        "heartbeats": 752
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2006Q3.lean",
+      "theorem": "Imo2006Q3.rhs_ineq",
+      "mode": "both",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated; shorten: no tactic proved the statement: ring failed: not an equality",
+      "before": {
+        "variables": 2,
+        "hypotheses": 0,
+        "proof_lines": 2,
+        "proof_bytes": 50,
+        "heartbeats": 521
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2006Q3.lean",
+      "theorem": "Imo2006Q3.zero_lt_32",
+      "mode": "both",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated; shorten: the new proof is not shorter than the original (1 → 1 lines, 4 → 8 bytes)",
+      "before": {
+        "variables": 0,
+        "hypotheses": 0,
+        "proof_lines": 1,
+        "proof_bytes": 4,
+        "heartbeats": 32
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2006Q3.lean",
+      "theorem": "Imo2006Q3.subst_wlog",
+      "mode": "both",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated; shorten: no tactic proved the statement: ring failed: not an equality",
+      "before": {
+        "variables": 4,
+        "hypotheses": 2,
+        "proof_lines": 17,
+        "proof_bytes": 708,
+        "heartbeats": 6611
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2006Q3.lean",
+      "theorem": "Imo2006Q3.subst_proof₁",
+      "mode": "both",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated; shorten: no tactic proved the statement: ring failed: not an equality",
+      "before": {
+        "variables": 4,
+        "hypotheses": 1,
+        "proof_lines": 6,
+        "proof_bytes": 283,
+        "heartbeats": 2275
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2006Q3.lean",
+      "theorem": "Imo2006Q3.proof₁",
+      "mode": "both",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated; shorten: no tactic proved the statement: ring failed: not an equality",
+      "before": {
+        "variables": 3,
+        "hypotheses": 0,
+        "proof_lines": 4,
+        "proof_bytes": 159,
+        "heartbeats": 2057
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2006Q3.lean",
+      "theorem": "Imo2006Q3.proof₂",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "hypothesis `h`: implication or universal quantifier `∀ (a b c : ℝ), |a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2)| ≤ M * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2006Q3.lean",
+      "theorem": "imo2006_q3",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: logical equivalence `(∀ (a b c : ℝ), |a * b * (a ^ 2 - b ^ 2) + b * c * (b ^ 2 - c ^ 2) + c * a * (c ^ 2 - a ^ 2)| ≤ M * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2) ↔ 9 * √2 / 32 ≤ M` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2008Q2.lean",
+      "theorem": "Imo2008Q2.subst_abc",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: existential quantifier `∃ a b c, a ≠ 0 ∧ b ≠ 0 ∧ c ≠ 0 ∧ x = a / b ∧ y = b / c ∧ z = c / a` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2008Q2.lean",
+      "theorem": "Imo2008Q2.imo2008_q2a",
+      "mode": "reduce",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated",
+      "before": {
+        "variables": 3,
+        "hypotheses": 4,
+        "proof_lines": 9,
+        "proof_bytes": 557,
+        "heartbeats": 5452
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2008Q2.lean",
+      "theorem": "Imo2008Q2.imo2008_q2b",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: proposition `Imo2008Q2.rationalSolutions.Infinite` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2008Q2.lean",
+      "theorem": "Imo2008Q2.subst_abc",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: existential quantifier `∃ a b c, a ≠ 0 ∧ b ≠ 0 ∧ c ≠ 0 ∧ x = a / b ∧ y = b / c ∧ z = c / a` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2008Q2.lean",
+      "theorem": "Imo2008Q2.imo2008_q2a",
+      "mode": "shorten",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "shorten: no tactic proved the statement: ring failed: not an equality",
+      "before": {
+        "variables": 3,
+        "hypotheses": 4,
+        "proof_lines": 9,
+        "proof_bytes": 557,
+        "heartbeats": 5452
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2008Q2.lean",
+      "theorem": "Imo2008Q2.imo2008_q2b",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: proposition `Imo2008Q2.rationalSolutions.Infinite` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2008Q2.lean",
+      "theorem": "Imo2008Q2.subst_abc",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: existential quantifier `∃ a b c, a ≠ 0 ∧ b ≠ 0 ∧ c ≠ 0 ∧ x = a / b ∧ y = b / c ∧ z = c / a` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2008Q2.lean",
+      "theorem": "Imo2008Q2.imo2008_q2a",
+      "mode": "both",
+      "status": "no-improvement",
+      "candidate": null,
+      "reason": "reduce: nothing can be eliminated; shorten: no tactic proved the statement: ring failed: not an equality",
+      "before": {
+        "variables": 3,
+        "hypotheses": 4,
+        "proof_lines": 9,
+        "proof_bytes": 557,
+        "heartbeats": 5452
+      },
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2008Q2.lean",
+      "theorem": "Imo2008Q2.imo2008_q2b",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "conclusion: proposition `Imo2008Q2.rationalSolutions.Infinite` is not supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2008Q3.lean",
+      "theorem": "Imo2008Q3.p_lemma",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `p` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2008Q3.lean",
+      "theorem": "imo2008_q3",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `N` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2008Q3.lean",
+      "theorem": "Imo2008Q3.p_lemma",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `p` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2008Q3.lean",
+      "theorem": "imo2008_q3",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `N` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2008Q3.lean",
+      "theorem": "Imo2008Q3.p_lemma",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `p` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2008Q3.lean",
+      "theorem": "imo2008_q3",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `N` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2008Q4.lean",
+      "theorem": "Imo2008Q4.abs_eq_one_of_pow_eq_one",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `n` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2008Q4.lean",
+      "theorem": "imo2008_q4",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ → ℝ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2008Q4.lean",
+      "theorem": "Imo2008Q4.abs_eq_one_of_pow_eq_one",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `n` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2008Q4.lean",
+      "theorem": "imo2008_q4",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ → ℝ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2008Q4.lean",
+      "theorem": "Imo2008Q4.abs_eq_one_of_pow_eq_one",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `n` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2008Q4.lean",
+      "theorem": "imo2008_q4",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ → ℝ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2011Q3.lean",
+      "theorem": "imo2011_q3",
+      "mode": "reduce",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ → ℝ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2011Q3.lean",
+      "theorem": "imo2011_q3",
+      "mode": "shorten",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ → ℝ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    },
+    {
+      "file": "examples/cspr/external/mathlib-archive/Imo2011Q3.lean",
+      "theorem": "imo2011_q3",
+      "mode": "both",
+      "status": "unsupported",
+      "candidate": null,
+      "reason": "binder `f` has type `ℝ → ℝ`, only ℝ variables and hypotheses are supported",
+      "before": null,
+      "after": null
+    }
+  ],
+  "errors": [],
+  "unsupported_reasons": [
+    {
+      "reason": "binder `…` has type `…`, only ℝ variables and hypotheses are supported",
+      "count": 31
+    },
+    {
+      "reason": "conclusion: logical equivalence `…` is not supported",
+      "count": 16
+    },
+    {
+      "reason": "hypothesis `…`: proposition `…` is not supported",
+      "count": 9
+    },
+    {
+      "reason": "conclusion: existential quantifier `…` is not supported",
+      "count": 3
+    },
+    {
+      "reason": "conclusion: negation `…` is not supported",
+      "count": 1
+    },
+    {
+      "reason": "conclusion: proposition `…` is not supported",
+      "count": 1
+    },
+    {
+      "reason": "conclusion: relation over type `…`, only ℝ is supported",
+      "count": 1
+    },
+    {
+      "reason": "hypothesis `…`: disjunction `…` is not supported",
+      "count": 1
+    },
+    {
+      "reason": "hypothesis `…`: implication or universal quantifier `…` is not supported",
+      "count": 1
+    },
+    {
+      "reason": "hypothesis `…`: relation over type `…`, only ℝ is supported",
+      "count": 1
+    },
+    {
+      "reason": "private theorems cannot be restated in another file",
+      "count": 1
+    },
+    {
+      "reason": "universe-polymorphic theorems are not supported",
+      "count": 1
+    }
+  ]
+}

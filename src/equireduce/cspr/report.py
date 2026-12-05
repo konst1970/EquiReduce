@@ -208,10 +208,10 @@ def report_document(result: FileVerification) -> dict[str, Any]:
 
 
 _DASH = "–"
-_COLUMNS = ("variables", "hypotheses", "proof_lines", "proof_bytes", "heartbeats")
+METRIC_COLUMNS = ("variables", "hypotheses", "proof_lines", "proof_bytes", "heartbeats")
 
 
-def _cell(before: dict | None, after: dict | None, key: str) -> str:
+def metric_cell(before: dict | None, after: dict | None, key: str) -> str:
     def show(metrics: dict | None) -> str:
         value = None if metrics is None else metrics[key]
         return _DASH if value is None else str(value)
@@ -256,7 +256,7 @@ def render_markdown(document: dict[str, Any]) -> str:
     notes = []
     for entry in document["theorems"]:
         before, after = entry["before"], entry["after"]
-        cells = [_cell(before, after, key) for key in _COLUMNS]
+        cells = [metric_cell(before, after, key) for key in METRIC_COLUMNS]
         lines.append(
             f"| {entry['name']} | {entry['status']} | " + " | ".join(cells) + " |"
         )

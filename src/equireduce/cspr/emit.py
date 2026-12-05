@@ -373,15 +373,45 @@ def emit_shortened(
     )
 
 
+_IMPORT = re.compile(r"^(?:(?:public|private|meta)\s+)*import\s+(.+)$")
+
+
 def source_imports(source_text: str) -> tuple[str, ...]:
-    """The leading ``import`` lines of a Lean file (comments and blanks skipped)."""
-    imports = []
-    for line in source_text.splitlines():
-        stripped = line.strip()
-        if stripped.startswith("import "):
-            imports.append(stripped)
-        elif stripped and not stripped.startswith("--"):
-            break
+    """The modules imported in the header of a Lean file, as plain imports.
+
+    Comments, a ``module`` line and ``public``/``meta`` import modifiers of the
+    module system are accepted; the result is valid in a non-module file.
+    """
+    imports: list[str] = []
+    text = source_text
+    index = 0
+    while index < len(text):
+        if text[index].isspace():
+            index += 1
+        elif text.startswith("--", index):
+            end = text.find("\n", index)
+            index = len(text) if end < 0 else end
+        elif text.startswith("/-", index) and not text.startswith("/-!", index):
+            depth = 0
+            while index < len(text):
+                if text.startswith("/-", index):
+                    depth, index = depth + 1, index + 2
+                elif text.startswith("-/", index):
+                    depth, index = depth - 1, index + 2
+                    if depth == 0:
+                        break
+                else:
+                    index += 1
+        else:
+            end = text.find("\n", index)
+            line = text[index : len(text) if end < 0 else end].strip()
+            index = len(text) if end < 0 else end
+            if line == "module":
+                continue
+            match = _IMPORT.match(line)
+            if match is None:
+                break
+            imports.extend(f"import {module}" for module in match.group(1).split())
     return tuple(imports)
 
 
@@ -550,12 +580,20 @@ _AXIOMS = re.compile(
 _NO_AXIOMS = re.compile(r"^'(?P<name>.+?)' does not depend on any axioms", re.M)
 
 
+_PRIVATE = re.compile(r"^_private\.(?:.*?\.)?\d+\.")
+
+
+def _user_name(name: str) -> str:
+    """``_private.<module>.<n>.A.b`` -> ``A.b`` (private declarations of modules)."""
+    return _PRIVATE.sub("", name)
+
+
 def parse_axioms(output: str) -> dict[str, tuple[str, ...]]:
     found: dict[str, tuple[str, ...]] = {}
     for match in _AXIOMS.finditer(output):
-        found[match["name"]] = tuple(
+        found[_user_name(match["name"])] = tuple(
             a.strip() for a in match["axioms"].split(",") if a.strip()
         )
     for match in _NO_AXIOMS.finditer(output):
-        found[match["name"]] = ()
+        found[_user_name(match["name"])] = ()
     return found

@@ -15,7 +15,8 @@ becomes an opaque atom; every unsupported proposition or binder makes the
 theorem `unsupported` with a reason. Nothing here adds theorems or axioms.
 -/
 
-section EquiReduceCSPRExtractSection
+-- `meta`: in files of the module system the extractor may only use meta code.
+meta section EquiReduceCSPRExtractSection
 
 open Lean Meta Elab
 

@@ -8,6 +8,7 @@ from collections.abc import Sequence
 from dataclasses import replace
 from pathlib import Path
 
+from equireduce.cspr.benchmark import run_benchmark
 from equireduce.cspr.extract import DEFAULT_LEAN_TIMEOUT_SECONDS, default_lean_config
 from equireduce.cspr.reduce import DEFAULT_MAX_EXPRESSION_OPS, ReduceOptions
 from equireduce.cspr.report import OUTCOMES
@@ -52,11 +53,44 @@ def _parser() -> argparse.ArgumentParser:
     reduce.add_argument(
         "--no-metrics", action="store_true", help="skip the heartbeat measurement"
     )
+    benchmark = commands.add_parser(
+        "benchmark", help="run several files in several modes; write a summary table"
+    )
+    benchmark.add_argument("files", type=Path, nargs="+", help="Lean files")
+    benchmark.add_argument("--modes", nargs="+", choices=MODES, default=list(MODES))
+    benchmark.add_argument("--output-dir", type=Path, required=True)
+    benchmark.add_argument("--namespace", default="ER")
+    benchmark.add_argument("--project-dir", type=Path, default=Path("lean"))
+    benchmark.add_argument(
+        "--timeout",
+        type=int,
+        default=DEFAULT_LEAN_TIMEOUT_SECONDS,
+        help="seconds per Lean compilation",
+    )
     return parser
+
+
+def _benchmark(arguments) -> int:
+    config = replace(
+        default_lean_config(arguments.project_dir), timeout_seconds=arguments.timeout
+    )
+    runs = run_benchmark(
+        arguments.files,
+        config,
+        modes=arguments.modes,
+        output_root=arguments.output_dir,
+        namespace=arguments.namespace,
+    )
+    errors = sum(run.error is not None for run in runs)
+    print(f"runs: {len(runs)}, file errors: {errors}")
+    print(f"wrote {arguments.output_dir / 'benchmark.md'}")
+    return 0
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     arguments = _parser().parse_args(argv)
+    if arguments.command == "benchmark":
+        return _benchmark(arguments)
     config = replace(
         default_lean_config(arguments.project_dir), timeout_seconds=arguments.timeout
     )
