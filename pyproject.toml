@@ -24,7 +24,7 @@ docs = ["Sphinx>=8,<9", "myst-parser>=4,<5"]
 where = ["src"]
 
 [tool.setuptools.package-data]
-equireduce = ["py.typed", "resources/*"]
+equireduce = ["py.typed", "resources/*", "resources/cspr/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
