@@ -1,0 +1,365 @@
+% Build with XeLaTeX: latexmk -xelatex design.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{fontspec}
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\usepackage{booktabs,tabularx,array,booktabs,tabularx,array,enumitem,xcolor,hyperref,microtype}
+\usepackage{fancyvrb}
+\usepackage[margin=22mm]{geometry}
+\definecolor{accent}{HTML}{176A79}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist{leftmargin=*,nosep,itemsep=2pt,topsep=3pt}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\fvset{fontsize=\small,frame=single,framesep=2mm}
+
+\title{EquiReduce CSPR: Lean theorem reduction\\\large Design document, first iteration}
+\author{EquiReduce project}
+\date{5 December 2026 \quad Draft 0.1 \quad branch \code{RH1}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This document fixes the design agreed for the first iteration of CSPR
+(Certified Symbolic Proof Reduction) in EquiReduce. EquiReduce reads a Lean~4
+file, extracts its top-level theorem statements, eliminates variables and
+hypotheses where exact algebra allows it, and writes a separate Lean file
+with reduced theorems and certificates. The original file is never modified.
+Lean, not Python, decides whether the result is correct: the certificate file
+must compile and must restate every original theorem with exactly the same
+type. The document narrows the broader CSPR technical specification
+(v1.0, 5 December 2026) to this goal and lists every deviation from it.
+\end{abstract}
+
+\tableofcontents
+
+\section{Goal and scope}
+
+\subsection{Goal}
+Given a Lean file \code{Foo.lean} that compiles in a Lean project, EquiReduce
+produces
+\begin{itemize}
+\item \code{Foo\_Reduced.lean}: reduced theorems and certificates;
+\item \code{Foo\_Check.lean}: a Lean check that the certificates restate the
+  original theorems exactly;
+\item a machine-readable report and a human-readable summary.
+\end{itemize}
+A result is useful when something becomes smaller: the number of variables,
+the number of hypotheses, or the length of the proof. Every claim of
+improvement is measured; a reduction that makes the file longer is reported
+as such.
+
+\subsection{Agreed decisions}
+\begin{tabularx}{\linewidth}{@{}p{38mm}Y@{}}
+\toprule
+Topic & Decision \\
+\midrule
+What becomes smaller & Whatever is possible: variables and hypotheses, or proof length. \\
+Original theorems & Keep their names and types; certificates are drop-in replacements. \\
+Output layout & Original file unchanged; a separate file with reduced theorems and certificates. \\
+Fragment & Statements of top-level theorems and lemmas only; no \code{have} steps inside proofs. \\
+Types & Real numbers (\code{ℝ}) only. \\
+Mode & Option \code{--mode reduce|shorten|both}, default \code{reduce}. \\
+Lean environment & The pinned project in \code{lean/}: Lean 4.36.0, Mathlib \code{fc4f59e5}. \\
+Lean timeout & 240 seconds per compilation, configurable. \\
+Examples & Own synthetic set plus typical external Lean files; no RH material yet. \\
+Documentation & \LaTeX, English. \\
+Version control & Local commits on \code{RH1} after each stage; no push without authorization. \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Out of scope for this iteration}
+Proof steps inside theorem bodies; \code{ℕ}, \code{ℤ}, \code{ℚ} and casts;
+case splits on \code{q = 0}; nonnegativity-certificate search for
+inequalities; dependency-graph optimization across files; automatic patching
+of the original source; the RHMap/grh-lean pilot.
+
+\section{Input and output}
+
+\subsection{Files}
+\begin{Verbatim}
+Foo.lean            original, read only
+Foo_Reduced.lean    same imports as Foo.lean; does NOT import Foo
+                    namespace ER:
+                      ER.<name>_reduced   reduced statement, new proof
+                      ER.<name>           certificate: same type as <name>,
+                                          proved from ER.<name>_reduced
+Foo_Check.lean      imports Foo and Foo_Reduced
+                      theorem <name>_same : @<name> = @ER.<name> := rfl
+                      #print axioms ER.<name>
+report.json         per-theorem outcome, metrics, diagnostics
+report.md           readable summary
+\end{Verbatim}
+\code{Foo\_Reduced.lean} must not import \code{Foo.lean}; otherwise it could
+not replace it. Its proofs may use Mathlib tactics only, not lemmas from the
+original file. A theorem whose reduced form cannot be proved under this rule
+receives the outcome \code{no-improvement}.
+
+The namespace prefix \code{ER} is configurable. When the original theorem is
+\code{A.B.foo}, the certificate is \code{ER.A.B.foo}.
+
+\subsection{Correctness criterion}
+For each theorem reported as \code{reduced} or \code{shortened}, all of the
+following hold, each checked by Lean:
+\begin{enumerate}[label=C\arabic*.]
+\item \code{Foo\_Reduced.lean} compiles with warnings treated as errors.
+\item \code{Foo\_Check.lean} compiles. The line
+  \code{@foo = @ER.foo := rfl} type-checks only if both constants have the same
+  type; by proof irrelevance their proofs are then equal. This compares the
+  full statement: binders, implicit arguments, hypotheses and conclusion.
+\item The axioms of \code{ER.foo} are a subset of the axioms of \code{foo};
+  \code{sorryAx} is always rejected.
+\item The generated source contains no \code{sorry}, \code{admit},
+  \code{native\_decide}, new \code{axiom} or \code{set\_option} that disables
+  kernel checking.
+\end{enumerate}
+Python is outside the trust boundary. Its symbolic certificate is checked
+independently by the existing function \code{verify\_certificate}, for
+diagnostics only; the final verdict comes from C1--C4.
+
+\section{Supported fragment}
+
+A theorem is a candidate when its statement has the shape
+\[
+\forall\, (x_1 \dots x_n : \mathbb R),\; P_1 \to \dots \to P_k \to G
+\]
+where
+\begin{itemize}
+\item binders are explicit or implicit variables of type \code{ℝ}, or
+  hypotheses (\code{Prop}); instance binders and dependent types are not
+  supported;
+\item each $P_i$ and $G$ is an atomic relation \code{=}, \code{≠}, \code{≤},
+  \code{<}, \code{≥}, \code{>} between real terms, or a conjunction of such
+  relations;
+\item terms are built from variables, numerals, \code{+}, \code{-},
+  \code{*}, \code{/}, unary minus, \code{⁻¹} and \code{\^{}} with a natural
+  numeral exponent.
+\end{itemize}
+Any other real-valued subterm, for example \code{Real.log b} or a structure
+projection \code{D.m}, is an \emph{opaque atom}: it behaves as a fresh
+parameter that cannot be eliminated. An atom that contains an eliminable
+variable makes that variable non-eliminable. Anything else (existentials,
+disjunctions, \code{∀} inside the conclusion, other types) yields
+\code{unsupported} with a reason.
+
+\section{Pipeline}
+
+\subsection{Stage E: extraction (Lean)}
+A Lean metaprogram, run as \code{lake env lean} on a generated driver file,
+imports the target module and visits every theorem declared in it. For each
+declaration it emits JSON: name, source range, universe parameters, binders
+with binder info, and the statement as an expression tree over the supported
+fragment, with opaque atoms printed as Lean source and identified by a stable
+hash of the elaborated term. Extraction works on elaborated expressions, never
+on regular expressions over source text. The JSON format is versioned and has
+a schema; unknown operators are reported, not guessed.
+
+\subsection{Stage R: reduction (Python)}
+\begin{enumerate}
+\item Parse the JSON into SymPy: variables become real symbols, atoms become
+  parameters, equality hypotheses become residuals, all other hypotheses become
+  side conditions.
+\item Choose eliminable variables: a variable is eliminable when some equality
+  hypothesis is affine in it with a coefficient $q$ that is a nonzero numeral or
+  whose nonvanishing appears literally among the hypotheses (\code{q ≠ 0},
+  \code{0 < q}, \code{q > 0}). Variables of the conclusion may be eliminated
+  when they have an exact reconstruction.
+\item Call the existing \code{reduce\_system}. Record the trace, the
+  reconstruction $z = R(y)$ and the certificate. Run
+  \code{verify\_certificate}; a failure aborts this theorem.
+\item Transport by substitution: every remaining hypothesis and the conclusion
+  become $P_i[z := R]$ and $G[z := R]$. Hypotheses that become trivially true
+  are dropped; the eliminating equalities disappear.
+\end{enumerate}
+
+\subsection{Stage P: proof synthesis}
+The reduced statement needs a new proof. Tactics are tried in a fixed order;
+the first that Lean accepts is kept:
+\begin{enumerate}
+\item \code{linear\_combination} with exact coefficients derived from the
+  reduction trace (equalities; inequalities where Mathlib supports them);
+\item \code{ring1}; \code{field\_simp} followed by \code{ring1};
+\item \code{linarith}, \code{nlinarith}, \code{positivity}, \code{norm\_num}.
+\end{enumerate}
+If none succeeds within the limits, the theorem keeps its original proof and
+the outcome is \code{no-improvement}.
+
+\subsection{Stage C: certificate}
+The certificate \code{ER.foo} has the original binders and type. Its proof
+\begin{enumerate}
+\item derives $z = R(y)$ for each eliminated variable from the original
+  hypotheses, using coefficients from the reduction trace;
+\item substitutes these equations;
+\item proves each reduced hypothesis from the corresponding original one
+  (equal up to ring normalization), and applies \code{ER.foo\_reduced}.
+\end{enumerate}
+The first implementation reuses the forward direction of the existing Lean
+exporter (\code{\_lean\_export.py}); a compact emitter follows once tests pin
+the behaviour. Step~3 is the most fragile part and is settled by tests in
+stage S3 (Section~\ref{sec:plan}).
+
+\subsection{Stage V: verification}
+Compile \code{Foo\_Reduced.lean} and \code{Foo\_Check.lean} in the pinned
+project with the configured timeout, parse diagnostics and \code{\#print axioms}
+output, and evaluate C1--C4. The existing compile harness in \code{lean.py}
+(temporary directories, environment audit, axiom parsing) is reused.
+
+\subsection{Example}
+\begin{Verbatim}
+-- Foo.lean
+theorem foo (a x y z w : ℝ) (h1 : x = a + 1) (h2 : y = 2 * x)
+    (h3 : z = y + 3) (h4 : w = 3 * z - 4) : w = 6 * a + 11 := by
+  subst h1 h2 h3 h4; ring
+
+-- Foo_Reduced.lean
+theorem ER.foo_reduced (a : ℝ) : 3 * (2 * (a + 1) + 3) - 4 = 6 * a + 11 := by
+  ring1
+theorem ER.foo (a x y z w : ℝ) (h1 : x = a + 1) (h2 : y = 2 * x)
+    (h3 : z = y + 3) (h4 : w = 3 * z - 4) : w = 6 * a + 11 := by
+  subst h1 h2 h3 h4; exact ER.foo_reduced a
+
+-- Foo_Check.lean
+theorem foo_same : @foo = @ER.foo := rfl
+\end{Verbatim}
+Here five variables and four hypotheses reduce to one variable and none. The
+example also shows the limit of the method: Lean already proves \code{foo} in
+one line, so proof length does not improve. Such cases are reported honestly.
+
+\section{Modes, outcomes and metrics}
+
+\subsection{Modes}
+\begin{description}
+\item[\code{reduce}] (default) Eliminate variables and hypotheses as above.
+\item[\code{shorten}] Do not change the statement; try to replace the proof
+  of the original statement by a shorter one from the tactic list of stage P,
+  using coefficients from EquiReduce where available. The output then contains
+  only \code{ER.foo}.
+\item[\code{both}] Run both and keep the better candidate under the cost order
+  below.
+\end{description}
+
+\subsection{Outcomes}
+\begin{tabularx}{\linewidth}{@{}p{30mm}Y@{}}
+\toprule
+Outcome & Meaning \\
+\midrule
+\code{reduced} & C1--C4 pass and the reduced statement has fewer variables or hypotheses. \\
+\code{shortened} & C1--C4 pass and the proof is shorter; the statement is unchanged. \\
+\code{no-improvement} & Supported, but nothing smaller was found or proved. \\
+\code{unsupported} & Outside the fragment; the reason is recorded. \\
+\code{limit} & Timeout or expression-size limit reached. \\
+\code{failed} & Internal error or a Lean rejection of generated code; full diagnostics kept. \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Metrics}
+Per theorem, before and after: number of real variables, number of
+hypotheses, net proof lines (non-blank, non-comment lines of the proof body),
+proof bytes, compilation time. For \code{reduced}, the after-values count the
+reduced theorem \emph{and} its certificate, so that the overhead of the
+certificate is visible. A theorem can therefore be \code{reduced} (fewer
+variables) and longer at the same time; the report shows both numbers.
+
+Candidate order in \code{both} mode: fewer net proof lines, then fewer
+variables plus hypotheses, then fewer bytes, then a stable candidate
+identifier.
+
+\section{Configuration and limits}
+\begin{tabularx}{\linewidth}{@{}p{42mm}p{28mm}Y@{}}
+\toprule
+Option & Default & Meaning \\
+\midrule
+\code{mode} & \code{reduce} & \code{reduce}, \code{shorten} or \code{both}. \\
+\code{lean\_timeout} & 240 s & Per compilation of a generated file. \\
+\code{max\_expression\_ops} & to be set in S2 & Cap on operation count after substitution. \\
+\code{namespace} & \code{ER} & Prefix of generated declarations. \\
+\code{theorems} & all & Optional list of theorem names to process. \\
+\code{project\_dir} & \code{lean/} & Lean project used for compilation. \\
+\bottomrule
+\end{tabularx}
+
+\section{Package layout and interface}
+\begin{Verbatim}
+src/equireduce/cspr/
+  __init__.py        public API: reduce_lean_file(...)
+  __main__.py        CLI: python -m equireduce.cspr reduce Foo.lean ...
+  extract.py         run the Lean extractor, validate JSON
+  ir.py              typed statement representation, JSON schema
+  translate.py       IR <-> SymPy, opaque atoms
+  reduce.py          choice of eliminable variables, call to reduce_system
+  synthesize.py      tactic candidates for reduced statements
+  emit.py            Foo_Reduced.lean and Foo_Check.lean
+  verify.py          compilation, C1-C4
+  report.py          report.json, report.md, metrics
+src/equireduce/resources/cspr/Extract.lean   Lean extractor
+docs/cspr/design.tex                         this document
+tests/cspr/                                  unit and Lean tests
+examples/cspr/                               example Lean files
+\end{Verbatim}
+The core API of EquiReduce stays unchanged. Tests that need Lean carry the
+existing \code{lean} marker, so the non-Lean CI job keeps working.
+
+\section{Examples}
+\subsection{Synthetic set}
+Each category has positive and negative files:
+linear chains; nonlinear substitution; elimination with a coefficient
+$q$ and \code{q ≠ 0} present or absent; rational expressions; inequalities
+with equality hypotheses; conclusions that mention eliminated variables;
+statements with opaque atoms (\code{Real.log}, \code{Real.exp}); theorems with
+nothing to eliminate; unsupported statements (\code{ℕ} subtraction, casts,
+existentials).
+
+\subsection{External files}
+Candidate sources: the Lean~4 port of miniF2F (algebra problems over
+\code{ℝ}), Mathlib's \code{Archive/} and Compfiles. Only files whose theorems
+are fully proved are used, since the criterion requires that Lean proves both
+versions. Copies are adapted to the pinned Lean/Mathlib and recorded with
+source, revision and license in \code{PROVENANCE.md}. The list of files and
+licenses is presented for approval before anything is copied.
+
+\section{Work plan}\label{sec:plan}
+Every stage follows TDD: failing test first, minimal implementation, green
+tests, refactoring. A stage ends with green tests and a local commit.
+
+\begin{tabularx}{\linewidth}{@{}p{8mm}Y Y@{}}
+\toprule
+Stage & Work & Exit criterion \\
+\midrule
+S0 & This document; baseline run of the existing test suite including Lean tests. & Document approved; baseline recorded. \\
+S1 & Lean extractor and JSON schema; synthetic example files. & Extraction round-trips all synthetic statements; unsupported ones are rejected with reasons. \\
+S2 & Translation to SymPy, choice of eliminable variables, reduction and transport. & Expected reduced statements for the synthetic set; \code{q ≠ 0} discipline tested. \\
+S3 & Emission of reduced theorems, certificates and check file; proof synthesis. & C1--C4 pass in Lean for the positive synthetic set; negative cases fail as expected. \\
+S4 & Mode \code{shorten} and \code{both}; metrics and reports. & Reports match hand counts; no-improvement cases reported correctly. \\
+S5 & External example files and a summary benchmark. & A results table with all outcomes, failures included. \\
+\bottomrule
+\end{tabularx}
+
+\section{Deviations from the CSPR specification v1.0}
+\begin{itemize}
+\item The specification starts from user-written manifests and postpones Lean
+  extraction to Phase~2. This iteration extracts theorem statements from Lean
+  directly, but only top-level statements over \code{ℝ}.
+\item The specification allows patching the original source after
+  authorization. Here the original is never modified; replacements live in a
+  separate file.
+\item Inequality certificates (nonnegative combinations, slack variables) are
+  not synthesized; inequalities are only transported, and their proofs come from
+  standard tactics.
+\item The RHMap pilot (C03) and the companion research protocol are deferred.
+\item The primary metric is not a single number; outcomes \code{reduced} and
+  \code{shortened} are reported separately with all metrics.
+\end{itemize}
+
+\section{Open points}
+\begin{itemize}
+\item The exact tactic for transporting a hypothesis in stage C when the
+  reduced form is ring-equal but not syntactically equal to the substituted
+  original. To be settled by tests in S3.
+\item The expression-size cap; to be calibrated on the synthetic set in S2.
+\item Support of \code{linear\_combination} for inequalities in the pinned
+  Mathlib revision; to be checked in S3.
+\end{itemize}
+
+\end{document}
