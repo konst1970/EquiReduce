@@ -25,5 +25,3 @@ docs/**/*.synctex.gz
 docs/**/*.toc
 docs/**/*.xdv
 
-# Local agent instructions
-AGENTS.md
