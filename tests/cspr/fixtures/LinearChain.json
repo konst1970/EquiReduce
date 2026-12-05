@@ -1,173 +1,13 @@
 {
-  "format": "equireduce-cspr-extract",
   "version": 1,
-  "lean_version": "4.36.0",
   "theorems": [
     {
+      "type_text": "∀ (a x y z w : ℝ), x = a + 1 → y = 2 * x → z = y + 3 → w = 3 * z - 4 → w = 6 * a + 11",
+      "status": "supported",
+      "reason": null,
       "name": "CSPRExamples.LinearChain.chain",
       "line": 7,
       "end_line": 10,
-      "status": "supported",
-      "reason": null,
-      "type_text": "∀ (a x y z w : ℝ), x = a + 1 → y = 2 * x → z = y + 3 → w = 3 * z - 4 → w = 6 * a + 11",
-      "binders": [
-        {
-          "name": "a",
-          "binder_info": "default",
-          "kind": "real",
-          "type_text": "ℝ"
-        },
-        {
-          "name": "x",
-          "binder_info": "default",
-          "kind": "real",
-          "type_text": "ℝ"
-        },
-        {
-          "name": "y",
-          "binder_info": "default",
-          "kind": "real",
-          "type_text": "ℝ"
-        },
-        {
-          "name": "z",
-          "binder_info": "default",
-          "kind": "real",
-          "type_text": "ℝ"
-        },
-        {
-          "name": "w",
-          "binder_info": "default",
-          "kind": "real",
-          "type_text": "ℝ"
-        },
-        {
-          "name": "h1",
-          "binder_info": "default",
-          "kind": "hypothesis",
-          "type_text": "x = a + 1",
-          "formula": {
-            "op": "eq",
-            "args": [
-              {
-                "op": "var",
-                "binder": 1
-              },
-              {
-                "op": "add",
-                "args": [
-                  {
-                    "op": "var",
-                    "binder": 0
-                  },
-                  {
-                    "op": "num",
-                    "num": 1,
-                    "den": 1
-                  }
-                ]
-              }
-            ]
-          }
-        },
-        {
-          "name": "h2",
-          "binder_info": "default",
-          "kind": "hypothesis",
-          "type_text": "y = 2 * x",
-          "formula": {
-            "op": "eq",
-            "args": [
-              {
-                "op": "var",
-                "binder": 2
-              },
-              {
-                "op": "mul",
-                "args": [
-                  {
-                    "op": "num",
-                    "num": 2,
-                    "den": 1
-                  },
-                  {
-                    "op": "var",
-                    "binder": 1
-                  }
-                ]
-              }
-            ]
-          }
-        },
-        {
-          "name": "h3",
-          "binder_info": "default",
-          "kind": "hypothesis",
-          "type_text": "z = y + 3",
-          "formula": {
-            "op": "eq",
-            "args": [
-              {
-                "op": "var",
-                "binder": 3
-              },
-              {
-                "op": "add",
-                "args": [
-                  {
-                    "op": "var",
-                    "binder": 2
-                  },
-                  {
-                    "op": "num",
-                    "num": 3,
-                    "den": 1
-                  }
-                ]
-              }
-            ]
-          }
-        },
-        {
-          "name": "h4",
-          "binder_info": "default",
-          "kind": "hypothesis",
-          "type_text": "w = 3 * z - 4",
-          "formula": {
-            "op": "eq",
-            "args": [
-              {
-                "op": "var",
-                "binder": 4
-              },
-              {
-                "op": "sub",
-                "args": [
-                  {
-                    "op": "mul",
-                    "args": [
-                      {
-                        "op": "num",
-                        "num": 3,
-                        "den": 1
-                      },
-                      {
-                        "op": "var",
-                        "binder": 3
-                      }
-                    ]
-                  },
-                  {
-                    "op": "num",
-                    "num": 4,
-                    "den": 1
-                  }
-                ]
-              }
-            ]
-          }
-        }
-      ],
       "conclusion": {
         "op": "eq",
         "args": [
@@ -201,7 +41,167 @@
           }
         ]
       },
+      "binders": [
+        {
+          "type_text": "ℝ",
+          "name": "a",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "ℝ",
+          "name": "x",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "ℝ",
+          "name": "y",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "ℝ",
+          "name": "z",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "ℝ",
+          "name": "w",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "x = a + 1",
+          "name": "h1",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "binder": 1
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "var",
+                    "binder": 0
+                  },
+                  {
+                    "op": "num",
+                    "num": 1,
+                    "den": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "binder_info": "default"
+        },
+        {
+          "type_text": "y = 2 * x",
+          "name": "h2",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "binder": 2
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "num",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "binder": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "binder_info": "default"
+        },
+        {
+          "type_text": "z = y + 3",
+          "name": "h3",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "binder": 3
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "var",
+                    "binder": 2
+                  },
+                  {
+                    "op": "num",
+                    "num": 3,
+                    "den": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "binder_info": "default"
+        },
+        {
+          "type_text": "w = 3 * z - 4",
+          "name": "h4",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "binder": 4
+              },
+              {
+                "op": "sub",
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "num",
+                        "num": 3,
+                        "den": 1
+                      },
+                      {
+                        "op": "var",
+                        "binder": 3
+                      }
+                    ]
+                  },
+                  {
+                    "op": "num",
+                    "num": 4,
+                    "den": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "binder_info": "default"
+        }
+      ],
       "atoms": []
     }
-  ]
+  ],
+  "lean_version": "4.36.0",
+  "format": "equireduce-cspr-extract"
 }

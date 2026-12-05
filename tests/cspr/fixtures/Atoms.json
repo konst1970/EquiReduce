@@ -1,0 +1,380 @@
+{
+  "version": 1,
+  "theorems": [
+    {
+      "type_text": "∀ {b : ℝ} (L x : ℝ), L = Real.log b → x = 2 * L → x = 2 * Real.log b",
+      "status": "supported",
+      "reason": null,
+      "name": "CSPRExamples.Atoms.log_scale",
+      "line": 7,
+      "end_line": 9,
+      "conclusion": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "binder": 2
+          },
+          {
+            "op": "mul",
+            "args": [
+              {
+                "op": "num",
+                "num": 2,
+                "den": 1
+              },
+              {
+                "op": "atom",
+                "id": 0
+              }
+            ]
+          }
+        ]
+      },
+      "binders": [
+        {
+          "type_text": "ℝ",
+          "name": "b",
+          "kind": "real",
+          "binder_info": "implicit"
+        },
+        {
+          "type_text": "ℝ",
+          "name": "L",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "ℝ",
+          "name": "x",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "L = Real.log b",
+          "name": "hL",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "binder": 1
+              },
+              {
+                "op": "atom",
+                "id": 0
+              }
+            ]
+          },
+          "binder_info": "default"
+        },
+        {
+          "type_text": "x = 2 * L",
+          "name": "hx",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "binder": 2
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "num",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "binder": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "binder_info": "default"
+        }
+      ],
+      "atoms": [
+        {
+          "text": "Real.log b",
+          "id": 0,
+          "depends_on": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type_text": "∀ (a x : ℝ), x = 1.5 * a → 2 * x = 3 * a",
+      "status": "supported",
+      "reason": null,
+      "name": "CSPRExamples.Atoms.decimal",
+      "line": 11,
+      "end_line": 13,
+      "conclusion": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "mul",
+            "args": [
+              {
+                "op": "num",
+                "num": 2,
+                "den": 1
+              },
+              {
+                "op": "var",
+                "binder": 1
+              }
+            ]
+          },
+          {
+            "op": "mul",
+            "args": [
+              {
+                "op": "num",
+                "num": 3,
+                "den": 1
+              },
+              {
+                "op": "var",
+                "binder": 0
+              }
+            ]
+          }
+        ]
+      },
+      "binders": [
+        {
+          "type_text": "ℝ",
+          "name": "a",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "ℝ",
+          "name": "x",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "x = 1.5 * a",
+          "name": "hx",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "binder": 1
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "num",
+                    "num": 3,
+                    "den": 2
+                  },
+                  {
+                    "op": "var",
+                    "binder": 0
+                  }
+                ]
+              }
+            ]
+          },
+          "binder_info": "default"
+        }
+      ],
+      "atoms": []
+    },
+    {
+      "type_text": "∀ (a x : ℝ), a ≠ 0 → x = a⁻¹ → x * a = 1",
+      "status": "supported",
+      "reason": null,
+      "name": "CSPRExamples.Atoms.inverse",
+      "line": 15,
+      "end_line": 17,
+      "conclusion": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "mul",
+            "args": [
+              {
+                "op": "var",
+                "binder": 1
+              },
+              {
+                "op": "var",
+                "binder": 0
+              }
+            ]
+          },
+          {
+            "op": "num",
+            "num": 1,
+            "den": 1
+          }
+        ]
+      },
+      "binders": [
+        {
+          "type_text": "ℝ",
+          "name": "a",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "ℝ",
+          "name": "x",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "a ≠ 0",
+          "name": "ha",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "ne",
+            "args": [
+              {
+                "op": "var",
+                "binder": 0
+              },
+              {
+                "op": "num",
+                "num": 0,
+                "den": 1
+              }
+            ]
+          },
+          "binder_info": "default"
+        },
+        {
+          "type_text": "x = a⁻¹",
+          "name": "hx",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "binder": 1
+              },
+              {
+                "op": "inv",
+                "args": [
+                  {
+                    "op": "var",
+                    "binder": 0
+                  }
+                ]
+              }
+            ]
+          },
+          "binder_info": "default"
+        }
+      ],
+      "atoms": []
+    },
+    {
+      "type_text": "∀ (a x : ℝ), x = -a / 2 → 2 * x + a = 0",
+      "status": "supported",
+      "reason": null,
+      "name": "CSPRExamples.Atoms.negation",
+      "line": 19,
+      "end_line": 21,
+      "conclusion": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "num",
+                    "num": 2,
+                    "den": 1
+                  },
+                  {
+                    "op": "var",
+                    "binder": 1
+                  }
+                ]
+              },
+              {
+                "op": "var",
+                "binder": 0
+              }
+            ]
+          },
+          {
+            "op": "num",
+            "num": 0,
+            "den": 1
+          }
+        ]
+      },
+      "binders": [
+        {
+          "type_text": "ℝ",
+          "name": "a",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "ℝ",
+          "name": "x",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "x = -a / 2",
+          "name": "hx",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "binder": 1
+              },
+              {
+                "op": "div",
+                "args": [
+                  {
+                    "op": "neg",
+                    "args": [
+                      {
+                        "op": "var",
+                        "binder": 0
+                      }
+                    ]
+                  },
+                  {
+                    "op": "num",
+                    "num": 2,
+                    "den": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "binder_info": "default"
+        }
+      ],
+      "atoms": []
+    }
+  ],
+  "lean_version": "4.36.0",
+  "format": "equireduce-cspr-extract"
+}

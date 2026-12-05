@@ -116,7 +116,7 @@ def test_linear_chain_matches_golden_fixture(lean_project):
     assert source.read_bytes() == before
     assert extraction.source_sha256 == hashlib.sha256(before).hexdigest()
     assert extraction.source_path == source.resolve()
-    expected = json.loads((FIXTURES / "linear_chain.json").read_text(encoding="utf-8"))
+    expected = json.loads((FIXTURES / "LinearChain.json").read_text(encoding="utf-8"))
     assert _strip_text(extraction.document) == _strip_text(expected)
     (theorem,) = extraction.theorems
     assert theorem.type_text.endswith("w = 6 * a + 11")
@@ -257,3 +257,14 @@ def test_declaration_forms(lean_project):
         "hypothesis",
     ]
     assert all("_hyg" not in b.name and "@" not in b.name for b in curried.binders)
+
+
+@pytest.mark.lean
+@pytest.mark.parametrize("example", sorted(p.stem for p in EXAMPLES.glob("*.lean")))
+def test_example_extractions_match_recorded_fixtures(lean_project, example):
+    """The recorded fixtures feed the Lean-free tests of later stages."""
+    extraction = extract_theorems(
+        EXAMPLES / f"{example}.lean", default_lean_config(lean_project)
+    )
+    recorded = json.loads((FIXTURES / f"{example}.json").read_text(encoding="utf-8"))
+    assert extraction.document == recorded

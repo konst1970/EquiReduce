@@ -1,0 +1,258 @@
+{
+  "version": 1,
+  "theorems": [
+    {
+      "type_text": "∀ (x u v w : ℝ), u = x ^ 2 → v = u ^ 2 + 1 → w = v + x → w = x ^ 4 + x + 1",
+      "status": "supported",
+      "reason": null,
+      "name": "CSPRExamples.Nonlinear.quartic",
+      "line": 7,
+      "end_line": 10,
+      "conclusion": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "binder": 3
+          },
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "pow",
+                    "exponent": 4,
+                    "args": [
+                      {
+                        "op": "var",
+                        "binder": 0
+                      }
+                    ]
+                  },
+                  {
+                    "op": "var",
+                    "binder": 0
+                  }
+                ]
+              },
+              {
+                "op": "num",
+                "num": 1,
+                "den": 1
+              }
+            ]
+          }
+        ]
+      },
+      "binders": [
+        {
+          "type_text": "ℝ",
+          "name": "x",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "ℝ",
+          "name": "u",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "ℝ",
+          "name": "v",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "ℝ",
+          "name": "w",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "u = x ^ 2",
+          "name": "hu",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "binder": 1
+              },
+              {
+                "op": "pow",
+                "exponent": 2,
+                "args": [
+                  {
+                    "op": "var",
+                    "binder": 0
+                  }
+                ]
+              }
+            ]
+          },
+          "binder_info": "default"
+        },
+        {
+          "type_text": "v = u ^ 2 + 1",
+          "name": "hv",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "binder": 2
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "pow",
+                    "exponent": 2,
+                    "args": [
+                      {
+                        "op": "var",
+                        "binder": 1
+                      }
+                    ]
+                  },
+                  {
+                    "op": "num",
+                    "num": 1,
+                    "den": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "binder_info": "default"
+        },
+        {
+          "type_text": "w = v + x",
+          "name": "hw",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "binder": 3
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "var",
+                    "binder": 2
+                  },
+                  {
+                    "op": "var",
+                    "binder": 0
+                  }
+                ]
+              }
+            ]
+          },
+          "binder_info": "default"
+        }
+      ],
+      "atoms": []
+    },
+    {
+      "type_text": "∀ (x y : ℝ), x ≠ 0 → y = x ^ 2 → y / x = x",
+      "status": "supported",
+      "reason": null,
+      "name": "CSPRExamples.Nonlinear.quotient",
+      "line": 12,
+      "end_line": 15,
+      "conclusion": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "div",
+            "args": [
+              {
+                "op": "var",
+                "binder": 1
+              },
+              {
+                "op": "var",
+                "binder": 0
+              }
+            ]
+          },
+          {
+            "op": "var",
+            "binder": 0
+          }
+        ]
+      },
+      "binders": [
+        {
+          "type_text": "ℝ",
+          "name": "x",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "ℝ",
+          "name": "y",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "x ≠ 0",
+          "name": "hx",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "ne",
+            "args": [
+              {
+                "op": "var",
+                "binder": 0
+              },
+              {
+                "op": "num",
+                "num": 0,
+                "den": 1
+              }
+            ]
+          },
+          "binder_info": "default"
+        },
+        {
+          "type_text": "y = x ^ 2",
+          "name": "hy",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "binder": 1
+              },
+              {
+                "op": "pow",
+                "exponent": 2,
+                "args": [
+                  {
+                    "op": "var",
+                    "binder": 0
+                  }
+                ]
+              }
+            ]
+          },
+          "binder_info": "default"
+        }
+      ],
+      "atoms": []
+    }
+  ],
+  "lean_version": "4.36.0",
+  "format": "equireduce-cspr-extract"
+}

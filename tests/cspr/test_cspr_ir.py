@@ -26,7 +26,7 @@ FIXTURES = Path(__file__).parent / "fixtures"
 
 @pytest.fixture
 def chain_document():
-    return json.loads((FIXTURES / "linear_chain.json").read_text(encoding="utf-8"))
+    return json.loads((FIXTURES / "LinearChain.json").read_text(encoding="utf-8"))
 
 
 def test_linear_chain_fixture_parses_into_typed_statement(chain_document):

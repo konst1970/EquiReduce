@@ -1,0 +1,319 @@
+{
+  "version": 1,
+  "theorems": [
+    {
+      "type_text": "∀ (a b c : ℝ), c = a + b → 0 ≤ a → 0 ≤ b → 0 ≤ c",
+      "status": "supported",
+      "reason": null,
+      "name": "CSPRExamples.Inequalities.sum_nonneg",
+      "line": 7,
+      "end_line": 9,
+      "conclusion": {
+        "op": "le",
+        "args": [
+          {
+            "op": "num",
+            "num": 0,
+            "den": 1
+          },
+          {
+            "op": "var",
+            "binder": 2
+          }
+        ]
+      },
+      "binders": [
+        {
+          "type_text": "ℝ",
+          "name": "a",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "ℝ",
+          "name": "b",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "ℝ",
+          "name": "c",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "c = a + b",
+          "name": "hc",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "binder": 2
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "var",
+                    "binder": 0
+                  },
+                  {
+                    "op": "var",
+                    "binder": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "binder_info": "default"
+        },
+        {
+          "type_text": "0 ≤ a",
+          "name": "ha",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "le",
+            "args": [
+              {
+                "op": "num",
+                "num": 0,
+                "den": 1
+              },
+              {
+                "op": "var",
+                "binder": 0
+              }
+            ]
+          },
+          "binder_info": "default"
+        },
+        {
+          "type_text": "0 ≤ b",
+          "name": "hb",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "le",
+            "args": [
+              {
+                "op": "num",
+                "num": 0,
+                "den": 1
+              },
+              {
+                "op": "var",
+                "binder": 1
+              }
+            ]
+          },
+          "binder_info": "default"
+        }
+      ],
+      "atoms": []
+    },
+    {
+      "type_text": "∀ (a c : ℝ), c = a ^ 2 + 1 → c > 0",
+      "status": "supported",
+      "reason": null,
+      "name": "CSPRExamples.Inequalities.strict",
+      "line": 11,
+      "end_line": 13,
+      "conclusion": {
+        "op": "gt",
+        "args": [
+          {
+            "op": "var",
+            "binder": 1
+          },
+          {
+            "op": "num",
+            "num": 0,
+            "den": 1
+          }
+        ]
+      },
+      "binders": [
+        {
+          "type_text": "ℝ",
+          "name": "a",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "ℝ",
+          "name": "c",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "c = a ^ 2 + 1",
+          "name": "hc",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "binder": 1
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "pow",
+                    "exponent": 2,
+                    "args": [
+                      {
+                        "op": "var",
+                        "binder": 0
+                      }
+                    ]
+                  },
+                  {
+                    "op": "num",
+                    "num": 1,
+                    "den": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "binder_info": "default"
+        }
+      ],
+      "atoms": []
+    },
+    {
+      "type_text": "∀ (a b c : ℝ), c = a + b → a ≥ 0 → 0 < b → 0 < c ∧ c ≥ b",
+      "status": "supported",
+      "reason": null,
+      "name": "CSPRExamples.Inequalities.bounds",
+      "line": 15,
+      "end_line": 17,
+      "conclusion": {
+        "op": "and",
+        "args": [
+          {
+            "op": "lt",
+            "args": [
+              {
+                "op": "num",
+                "num": 0,
+                "den": 1
+              },
+              {
+                "op": "var",
+                "binder": 2
+              }
+            ]
+          },
+          {
+            "op": "ge",
+            "args": [
+              {
+                "op": "var",
+                "binder": 2
+              },
+              {
+                "op": "var",
+                "binder": 1
+              }
+            ]
+          }
+        ]
+      },
+      "binders": [
+        {
+          "type_text": "ℝ",
+          "name": "a",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "ℝ",
+          "name": "b",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "ℝ",
+          "name": "c",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "c = a + b",
+          "name": "hc",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "binder": 2
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "var",
+                    "binder": 0
+                  },
+                  {
+                    "op": "var",
+                    "binder": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "binder_info": "default"
+        },
+        {
+          "type_text": "a ≥ 0",
+          "name": "ha",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "ge",
+            "args": [
+              {
+                "op": "var",
+                "binder": 0
+              },
+              {
+                "op": "num",
+                "num": 0,
+                "den": 1
+              }
+            ]
+          },
+          "binder_info": "default"
+        },
+        {
+          "type_text": "0 < b",
+          "name": "hb",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "lt",
+            "args": [
+              {
+                "op": "num",
+                "num": 0,
+                "den": 1
+              },
+              {
+                "op": "var",
+                "binder": 1
+              }
+            ]
+          },
+          "binder_info": "default"
+        }
+      ],
+      "atoms": []
+    }
+  ],
+  "lean_version": "4.36.0",
+  "format": "equireduce-cspr-extract"
+}

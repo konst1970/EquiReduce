@@ -1,0 +1,200 @@
+{
+  "version": 1,
+  "theorems": [
+    {
+      "type_text": "∀ (n m : ℕ), m = n + 1 → m - n = 1",
+      "status": "unsupported",
+      "reason": "binder `n` has type `ℕ`, only ℝ variables and hypotheses are supported",
+      "name": "CSPRExamples.Unsupported.natural",
+      "line": 7,
+      "end_line": 8,
+      "conclusion": null,
+      "binders": [
+        {
+          "type_text": "ℕ",
+          "name": "n",
+          "kind": "other",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "ℕ",
+          "name": "m",
+          "kind": "other",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "m = n + 1",
+          "name": "h",
+          "kind": "hypothesis",
+          "binder_info": "default"
+        }
+      ],
+      "atoms": []
+    },
+    {
+      "type_text": "∀ (a : ℝ), 0 ≤ a → ∃ x, x ^ 2 = a",
+      "status": "unsupported",
+      "reason": "conclusion: existential quantifier `∃ x, x ^ 2 = a` is not supported",
+      "name": "CSPRExamples.Unsupported.exists_root",
+      "line": 10,
+      "end_line": 11,
+      "conclusion": null,
+      "binders": [
+        {
+          "type_text": "ℝ",
+          "name": "a",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "0 ≤ a",
+          "name": "ha",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "le",
+            "args": [
+              {
+                "op": "num",
+                "num": 0,
+                "den": 1
+              },
+              {
+                "op": "var",
+                "binder": 0
+              }
+            ]
+          },
+          "binder_info": "default"
+        }
+      ],
+      "atoms": []
+    },
+    {
+      "type_text": "∀ (x : ℝ), x = 1 ∨ x = 2 → x ≤ 2",
+      "status": "unsupported",
+      "reason": "hypothesis `h`: disjunction `x = 1 ∨ x = 2` is not supported",
+      "name": "CSPRExamples.Unsupported.disjunction",
+      "line": 13,
+      "end_line": 14,
+      "conclusion": null,
+      "binders": [
+        {
+          "type_text": "ℝ",
+          "name": "x",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "x = 1 ∨ x = 2",
+          "name": "h",
+          "kind": "hypothesis",
+          "binder_info": "default"
+        }
+      ],
+      "atoms": []
+    },
+    {
+      "type_text": "∀ (f : ℝ → ℝ) (x : ℝ), f x = 0 → f x ≤ 0",
+      "status": "unsupported",
+      "reason": "binder `f` has type `ℝ → ℝ`, only ℝ variables and hypotheses are supported",
+      "name": "CSPRExamples.Unsupported.function_binder",
+      "line": 16,
+      "end_line": 17,
+      "conclusion": null,
+      "binders": [
+        {
+          "type_text": "ℝ → ℝ",
+          "name": "f",
+          "kind": "other",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "ℝ",
+          "name": "x",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "f x = 0",
+          "name": "h",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "eq",
+            "args": [
+              {
+                "op": "atom",
+                "id": 0
+              },
+              {
+                "op": "num",
+                "num": 0,
+                "den": 1
+              }
+            ]
+          },
+          "binder_info": "default"
+        }
+      ],
+      "atoms": [
+        {
+          "text": "f x",
+          "id": 0,
+          "depends_on": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "type_text": "∀ (k : ℤ) (x : ℝ), x = ↑k → x = ↑k",
+      "status": "unsupported",
+      "reason": "binder `k` has type `ℤ`, only ℝ variables and hypotheses are supported",
+      "name": "CSPRExamples.Unsupported.integer_equality",
+      "line": 19,
+      "end_line": 19,
+      "conclusion": null,
+      "binders": [
+        {
+          "type_text": "ℤ",
+          "name": "k",
+          "kind": "other",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "ℝ",
+          "name": "x",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "x = ↑k",
+          "name": "h",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "binder": 1
+              },
+              {
+                "op": "atom",
+                "id": 0
+              }
+            ]
+          },
+          "binder_info": "default"
+        }
+      ],
+      "atoms": [
+        {
+          "text": "↑k",
+          "id": 0,
+          "depends_on": []
+        }
+      ]
+    }
+  ],
+  "lean_version": "4.36.0",
+  "format": "equireduce-cspr-extract"
+}

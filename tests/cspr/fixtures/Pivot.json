@@ -1,0 +1,230 @@
+{
+  "version": 1,
+  "theorems": [
+    {
+      "type_text": "∀ (q r z y : ℝ), q ≠ 0 → q * z = r → y = r / q → y = z",
+      "status": "supported",
+      "reason": null,
+      "name": "CSPRExamples.Pivot.with_condition",
+      "line": 7,
+      "end_line": 10,
+      "conclusion": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "binder": 3
+          },
+          {
+            "op": "var",
+            "binder": 2
+          }
+        ]
+      },
+      "binders": [
+        {
+          "type_text": "ℝ",
+          "name": "q",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "ℝ",
+          "name": "r",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "ℝ",
+          "name": "z",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "ℝ",
+          "name": "y",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "q ≠ 0",
+          "name": "hq",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "ne",
+            "args": [
+              {
+                "op": "var",
+                "binder": 0
+              },
+              {
+                "op": "num",
+                "num": 0,
+                "den": 1
+              }
+            ]
+          },
+          "binder_info": "default"
+        },
+        {
+          "type_text": "q * z = r",
+          "name": "hz",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "eq",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "binder": 0
+                  },
+                  {
+                    "op": "var",
+                    "binder": 2
+                  }
+                ]
+              },
+              {
+                "op": "var",
+                "binder": 1
+              }
+            ]
+          },
+          "binder_info": "default"
+        },
+        {
+          "type_text": "y = r / q",
+          "name": "hy",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "binder": 3
+              },
+              {
+                "op": "div",
+                "args": [
+                  {
+                    "op": "var",
+                    "binder": 1
+                  },
+                  {
+                    "op": "var",
+                    "binder": 0
+                  }
+                ]
+              }
+            ]
+          },
+          "binder_info": "default"
+        }
+      ],
+      "atoms": []
+    },
+    {
+      "type_text": "∀ (q r z : ℝ), q * z = r → 2 * (q * z) = 2 * r",
+      "status": "supported",
+      "reason": null,
+      "name": "CSPRExamples.Pivot.without_condition",
+      "line": 12,
+      "end_line": 13,
+      "conclusion": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "mul",
+            "args": [
+              {
+                "op": "num",
+                "num": 2,
+                "den": 1
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "binder": 0
+                  },
+                  {
+                    "op": "var",
+                    "binder": 2
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "mul",
+            "args": [
+              {
+                "op": "num",
+                "num": 2,
+                "den": 1
+              },
+              {
+                "op": "var",
+                "binder": 1
+              }
+            ]
+          }
+        ]
+      },
+      "binders": [
+        {
+          "type_text": "ℝ",
+          "name": "q",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "ℝ",
+          "name": "r",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "ℝ",
+          "name": "z",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "q * z = r",
+          "name": "hz",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "eq",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "binder": 0
+                  },
+                  {
+                    "op": "var",
+                    "binder": 2
+                  }
+                ]
+              },
+              {
+                "op": "var",
+                "binder": 1
+              }
+            ]
+          },
+          "binder_info": "default"
+        }
+      ],
+      "atoms": []
+    }
+  ],
+  "lean_version": "4.36.0",
+  "format": "equireduce-cspr-extract"
+}
