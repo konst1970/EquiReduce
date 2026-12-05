@@ -8,7 +8,7 @@ import re
 import shutil
 import subprocess
 import tempfile
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 from pathlib import Path
 from time import perf_counter
@@ -206,41 +206,30 @@ def generate_lean(
         raise UnsupportedExpressionError(str(exc)) from exc
 
 
-def compile_source(
-    source: str,
-    *,
-    config: LeanConfig | None,
-    theorem_name: str = "reduction_equivalence",
-) -> FormalCheck:
-    """Compile a theorem; this function alone does not associate it with an input."""
-    _validate_theorem_name(theorem_name)
-    digest = hashlib.sha256(source.encode()).hexdigest()
-    started = perf_counter()
-    command = ()
-    actual_version = None
-    revision = None
+@dataclass(frozen=True)
+class LeanEnvironment:
+    """Outcome of auditing a Lean project before running the compiler.
 
-    def outcome(status, output, **kwargs):
-        return FormalCheck(
-            status,
-            source=source,
-            output=output,
-            source_sha256=digest,
-            command=command,
-            seconds=perf_counter() - started,
-            checked_at_utc=datetime.now(UTC).isoformat(),
-            toolchain_version=actual_version,
-            mathlib_revision=revision,
-            **kwargs,
-        )
+    ``status`` is ``None`` when the project, its dependencies and the
+    executable match an allowed Lean/Mathlib pair.
+    """
 
-    if re.search(r"\b(sorry|admit|axiom|unsafe)\b", source):
-        return outcome(ProofStatus.FAILED, "forbidden proof placeholder or declaration")
+    status: ProofStatus | None
+    message: str = ""
+    directory: Path | None = None
+    toolchain_version: str | None = None
+    mathlib_revision: str | None = None
+
+
+def audit_lean_environment(config: LeanConfig | None) -> LeanEnvironment:
+    """Check the pinned project, dependency checkouts and executable version."""
     if config is None or shutil.which(config.command[0]) is None:
-        return outcome(
+        return LeanEnvironment(
             ProofStatus.UNAVAILABLE, "Lean executable/configuration is unavailable"
         )
     directory = Path(config.project_dir).resolve()
+    revision = None
+    actual_version = None
     try:
         manifest = json.loads((directory / "lake-manifest.json").read_text())
         toolchain = (directory / "lean-toolchain").read_text().strip()
@@ -248,7 +237,13 @@ def compile_source(
             p["rev"] for p in manifest["packages"] if p["name"] == "mathlib"
         )
     except (OSError, ValueError, KeyError, StopIteration) as exc:
-        return outcome(ProofStatus.UNAVAILABLE, f"unprepared Lean project: {exc}")
+        return LeanEnvironment(
+            ProofStatus.UNAVAILABLE, f"unprepared Lean project: {exc}", directory
+        )
+
+    def failure(status, message):
+        return LeanEnvironment(status, message, directory, actual_version, revision)
+
     expected_version = next(
         (
             lean_version
@@ -259,7 +254,7 @@ def compile_source(
         None,
     )
     if expected_version is None:
-        return outcome(
+        return failure(
             ProofStatus.UNSUPPORTED,
             f"Lean/Mathlib pair is not allowed: {toolchain}, {revision}",
         )
@@ -283,7 +278,7 @@ def compile_source(
                 check=True,
             ).stdout.strip()
             if head != package["rev"] or changed:
-                return outcome(
+                return failure(
                     ProofStatus.FAILED,
                     f"dependency revision/content mismatch: {package['name']}",
                 )
@@ -294,37 +289,79 @@ def compile_source(
             text=True,
             timeout=config.timeout_seconds,
         )
-        actual_version = version.stdout.strip()
-        if version.returncode:
-            return outcome(ProofStatus.UNAVAILABLE, version.stdout + version.stderr)
-        reported_version = re.search(r"\bLean \(version ([^,\s()]+),", version.stdout)
-        if reported_version is None:
-            return outcome(
-                ProofStatus.UNAVAILABLE,
-                "cannot parse Lean executable version: "
-                + version.stdout
-                + version.stderr,
-            )
-        if reported_version[1] != expected_version:
-            return outcome(
-                ProofStatus.UNSUPPORTED,
-                f"Lean executable version {reported_version[1]} does not match "
-                f"project toolchain {expected_version}",
-            )
+    except subprocess.TimeoutExpired as exc:
+        return failure(ProofStatus.TIMEOUT, str(exc))
+    except (OSError, subprocess.CalledProcessError) as exc:
+        return failure(ProofStatus.UNAVAILABLE, str(exc))
+    actual_version = version.stdout.strip()
+    if version.returncode:
+        return failure(ProofStatus.UNAVAILABLE, version.stdout + version.stderr)
+    reported_version = re.search(r"\bLean \(version ([^,\s()]+),", version.stdout)
+    if reported_version is None:
+        return failure(
+            ProofStatus.UNAVAILABLE,
+            "cannot parse Lean executable version: " + version.stdout + version.stderr,
+        )
+    if reported_version[1] != expected_version:
+        return failure(
+            ProofStatus.UNSUPPORTED,
+            f"Lean executable version {reported_version[1]} does not match "
+            f"project toolchain {expected_version}",
+        )
+    return LeanEnvironment(None, "", directory, actual_version, revision)
+
+
+def compile_source(
+    source: str,
+    *,
+    config: LeanConfig | None,
+    theorem_name: str = "reduction_equivalence",
+) -> FormalCheck:
+    """Compile a theorem; this function alone does not associate it with an input."""
+    _validate_theorem_name(theorem_name)
+    digest = hashlib.sha256(source.encode()).hexdigest()
+    started = perf_counter()
+    command: tuple = ()
+    actual_version = None
+    revision = None
+
+    def outcome(status, output, **kwargs):
+        return FormalCheck(
+            status,
+            source=source,
+            output=output,
+            source_sha256=digest,
+            command=command,
+            seconds=perf_counter() - started,
+            checked_at_utc=datetime.now(UTC).isoformat(),
+            toolchain_version=actual_version,
+            mathlib_revision=revision,
+            **kwargs,
+        )
+
+    if re.search(r"\b(sorry|admit|axiom|unsafe)\b", source):
+        return outcome(ProofStatus.FAILED, "forbidden proof placeholder or declaration")
+    environment = audit_lean_environment(config)
+    actual_version = environment.toolchain_version
+    revision = environment.mathlib_revision
+    if environment.status is not None:
+        return outcome(environment.status, environment.message)
+    assert config is not None and environment.directory is not None
+    try:
         with tempfile.TemporaryDirectory(prefix="equireduce_") as temp:
             proof = Path(temp) / "Proof.lean"
             proof.write_text(source, encoding="utf-8")
             command = (*config.command, "-DwarningAsError=true", str(proof))
             compiled = subprocess.run(
                 command,
-                cwd=directory,
+                cwd=environment.directory,
                 capture_output=True,
                 text=True,
                 timeout=config.timeout_seconds,
             )
     except subprocess.TimeoutExpired as exc:
         return outcome(ProofStatus.TIMEOUT, str(exc))
-    except (OSError, subprocess.CalledProcessError) as exc:
+    except OSError as exc:
         return outcome(ProofStatus.UNAVAILABLE, str(exc))
     output = compiled.stdout + compiled.stderr
     matches = re.findall(

@@ -120,6 +120,10 @@ def test_linear_chain_matches_golden_fixture(lean_project):
     assert _strip_text(extraction.document) == _strip_text(expected)
     (theorem,) = extraction.theorems
     assert theorem.type_text.endswith("w = 6 * a + 11")
+    assert theorem.statement_text == (
+        "∀ (a x y z w : ℝ), x = a + (1 : ℝ) → y = (2 : ℝ) * x → z = y + (3 : ℝ) → "
+        "w = (3 : ℝ) * z - (4 : ℝ) → w = (6 : ℝ) * a + (11 : ℝ)"
+    )
 
 
 @pytest.mark.lean
@@ -177,6 +181,8 @@ def test_atoms_decimals_implicit_binders_and_inverses(lean_project):
         extract_theorems(EXAMPLES / "Atoms.lean", default_lean_config(lean_project))
     )
     log_scale = theorems["log_scale"]
+    assert log_scale.statement_text.startswith("∀ {b : ℝ} (L x : ℝ), L = Real.log b → ")
+    assert "1.5" in theorems["decimal"].statement_text
     assert log_scale.binders[0].name == "b"
     assert log_scale.binders[0].binder_info == "implicit"
     (atom,) = log_scale.atoms

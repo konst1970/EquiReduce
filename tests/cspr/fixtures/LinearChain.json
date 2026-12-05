@@ -4,6 +4,7 @@
     {
       "type_text": "∀ (a x y z w : ℝ), x = a + 1 → y = 2 * x → z = y + 3 → w = 3 * z - 4 → w = 6 * a + 11",
       "status": "supported",
+      "statement_text": "∀ (a x y z w : ℝ), x = a + (1 : ℝ) → y = (2 : ℝ) * x → z = y + (3 : ℝ) → w = (3 : ℝ) * z - (4 : ℝ) → w = (6 : ℝ) * a + (11 : ℝ)",
       "reason": null,
       "name": "CSPRExamples.LinearChain.chain",
       "line": 7,

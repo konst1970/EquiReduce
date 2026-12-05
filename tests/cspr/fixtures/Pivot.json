@@ -4,6 +4,7 @@
     {
       "type_text": "∀ (q r z y : ℝ), q ≠ 0 → q * z = r → y = r / q → y = z",
       "status": "supported",
+      "statement_text": "∀ (q r z y : ℝ), q ≠ (0 : ℝ) → q * z = r → y = r / q → y = z",
       "reason": null,
       "name": "CSPRExamples.Pivot.with_condition",
       "line": 7,
@@ -128,6 +129,7 @@
     {
       "type_text": "∀ (q r z : ℝ), q * z = r → 2 * (q * z) = 2 * r",
       "status": "supported",
+      "statement_text": "∀ (q r z : ℝ), q * z = r → (2 : ℝ) * (q * z) = (2 : ℝ) * r",
       "reason": null,
       "name": "CSPRExamples.Pivot.without_condition",
       "line": 12,

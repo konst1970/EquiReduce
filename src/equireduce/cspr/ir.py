@@ -107,6 +107,8 @@ class TheoremStatement:
     status: str
     reason: str | None
     type_text: str
+    statement_text: str
+    """The type as Lean text that re-elaborates outside the original file."""
     binders: tuple[Binder, ...]
     conclusion: Formula | None
     atoms: tuple[AtomInfo, ...]
@@ -233,6 +235,7 @@ class _TheoremParser:
 
 def _parse_theorem(value, where: str) -> TheoremStatement:
     keys = {"name", "line", "end_line", "status", "reason", "type_text"}
+    keys |= {"statement_text"}
     keys |= {"binders", "conclusion", "atoms"}
     value = _object(value, where, keys)
     name = _string(value["name"], where)
@@ -248,6 +251,9 @@ def _parse_theorem(value, where: str) -> TheoremStatement:
     if status == "unsupported":
         reason = _string(reason, where)
     type_text = _string(value["type_text"], where, allow_empty=True)
+    statement_text = _string(
+        value["statement_text"], where, allow_empty=status == "unsupported"
+    )
 
     raw_binders = _array(value["binders"], where)
     kinds = []
@@ -314,6 +320,7 @@ def _parse_theorem(value, where: str) -> TheoremStatement:
         status,
         reason,
         type_text,
+        statement_text,
         tuple(binders),
         conclusion,
         tuple(atoms),

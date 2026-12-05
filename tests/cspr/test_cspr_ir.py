@@ -49,6 +49,7 @@ def test_linear_chain_fixture_parses_into_typed_statement(chain_document):
         ),
     )
     assert theorem.atoms == ()
+    assert theorem.statement_text.startswith("∀ (a x y z w : ℝ), x = a + (1 : ℝ)")
 
 
 def test_fixture_matches_published_json_schema(chain_document):
@@ -161,6 +162,8 @@ _C = (*_T, "conclusion")
         ),
         _mutate((*_C,), None),
         _mutate((*_T, "reason"), "should be null"),
+        _mutate((*_T, "statement_text"), _DELETE),
+        _mutate((*_T, "statement_text"), ""),
         _mutate((*_T, "binders", 0, "kind"), "matrix"),
         _mutate((*_T, "binders", 5, "formula"), _DELETE),
         _mutate((*_T, "atoms"), [{"id": 1, "text": "Real.log a", "depends_on": []}]),

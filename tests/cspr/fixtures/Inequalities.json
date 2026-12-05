@@ -4,6 +4,7 @@
     {
       "type_text": "∀ (a b c : ℝ), c = a + b → 0 ≤ a → 0 ≤ b → 0 ≤ c",
       "status": "supported",
+      "statement_text": "∀ (a b c : ℝ), c = a + b → (0 : ℝ) ≤ a → (0 : ℝ) ≤ b → (0 : ℝ) ≤ c",
       "reason": null,
       "name": "CSPRExamples.Inequalities.sum_nonneg",
       "line": 7,
@@ -115,6 +116,7 @@
     {
       "type_text": "∀ (a c : ℝ), c = a ^ 2 + 1 → c > 0",
       "status": "supported",
+      "statement_text": "∀ (a c : ℝ), c = a ^ (2 : ℕ) + (1 : ℝ) → c > (0 : ℝ)",
       "reason": null,
       "name": "CSPRExamples.Inequalities.strict",
       "line": 11,
@@ -187,6 +189,7 @@
     {
       "type_text": "∀ (a b c : ℝ), c = a + b → a ≥ 0 → 0 < b → 0 < c ∧ c ≥ b",
       "status": "supported",
+      "statement_text": "∀ (a b c : ℝ), c = a + b → a ≥ (0 : ℝ) → (0 : ℝ) < b → (0 : ℝ) < c ∧ c ≥ b",
       "reason": null,
       "name": "CSPRExamples.Inequalities.bounds",
       "line": 15,

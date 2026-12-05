@@ -130,7 +130,7 @@ def _ops(expressions) -> int:
     return max((sp.count_ops(e) for e in expressions), default=0)
 
 
-def _steps(result: ReductionResult) -> tuple[ReductionStep, ...]:
+def singleton_steps(result: ReductionResult) -> tuple[ReductionStep, ...]:
     """Singleton steps of a core result (blocks are disabled for CSPR)."""
     certificate = result.certificate
     assert isinstance(certificate, Certificate)
@@ -219,7 +219,7 @@ def reduce_statement(
                 row_binder[step.equation_index],
                 best.reconstruction[step.variable],
             )
-            for step in _steps(best)
+            for step in singleton_steps(best)
         )
     eliminated = {e.variable for e in eliminations}
     kept_variables = tuple(i for i in translation.symbols if i not in eliminated)
@@ -256,7 +256,7 @@ def _transport(
     """Substitute the reconstruction into every hypothesis that was not consumed."""
     substitution = dict(result.reconstruction) if result is not None else {}
     consumed = (
-        {row_binder[step.equation_index] for step in _steps(result)}
+        {row_binder[step.equation_index] for step in singleton_steps(result)}
         if result is not None
         else set()
     )

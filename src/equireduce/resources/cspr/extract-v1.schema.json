@@ -292,6 +292,7 @@
         "status",
         "reason",
         "type_text",
+        "statement_text",
         "binders",
         "conclusion",
         "atoms"
@@ -345,6 +346,9 @@
           "items": {
             "$ref": "#/$defs/atom_info"
           }
+        },
+        "statement_text": {
+          "type": "string"
         }
       },
       "allOf": [
@@ -363,6 +367,10 @@
               },
               "conclusion": {
                 "$ref": "#/$defs/formula"
+              },
+              "statement_text": {
+                "type": "string",
+                "minLength": 1
               }
             }
           },

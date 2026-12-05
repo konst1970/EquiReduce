@@ -4,6 +4,7 @@
     {
       "type_text": "∀ (a x : ℝ), x = a + 1 → x - a = 1",
       "status": "supported",
+      "statement_text": "∀ (a x : ℝ), x = a + (1 : ℝ) → x - a = (1 : ℝ)",
       "reason": null,
       "name": "CSPRExamples.Declarations.uses_section_variable",
       "line": 10,
@@ -79,6 +80,7 @@
     {
       "type_text": "",
       "status": "unsupported",
+      "statement_text": "",
       "reason": "private theorems cannot be restated in another file",
       "name": "CSPRExamples.Declarations.secret_two",
       "line": 16,
@@ -90,6 +92,7 @@
     {
       "type_text": "∀ (x : ℝ), x = 2 → x * 2 = 4",
       "status": "supported",
+      "statement_text": "∀ (x : ℝ), x = (2 : ℝ) → x * (2 : ℝ) = (4 : ℝ)",
       "reason": null,
       "name": "CSPRExamples.Declarations.Point.prot",
       "line": 20,
@@ -151,6 +154,7 @@
     {
       "type_text": "∀ (x : ℝ), x = 1 → ∀ (y : ℝ), y = x → y = 1",
       "status": "supported",
+      "statement_text": "∀ (x : ℝ), x = (1 : ℝ) → ∀ (y : ℝ), y = x → y = (1 : ℝ)",
       "reason": null,
       "name": "CSPRExamples.Declarations.curried",
       "line": 24,

@@ -61,6 +61,7 @@ def statement(binders, conclusion):
         status="supported",
         reason=None,
         type_text="",
+        statement_text="∀ …",
         binders=tuple(
             Binder(name, "default", kind, "ℝ" if kind == "real" else "…", formula)
             for name, kind, formula in binders

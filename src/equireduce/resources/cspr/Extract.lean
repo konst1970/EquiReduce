@@ -45,6 +45,13 @@ def rawNat? (e : Expr) : Option Nat :=
 def pretty (e : Expr) : MetaM String := do
   return (← ppExpr e).pretty 1000000
 
+/-- Text that re-elaborates to the same term outside the original file:
+full constant names and explicit numeral types. -/
+def restatable (e : Expr) : MetaM String := do
+  let f ← withOptions (fun o => (o.setBool `pp.fullNames true).setBool `pp.numericTypes true)
+    (ppExpr e)
+  return f.pretty 1000000
+
 def mkNum (num : Int) (den : Nat) : Json :=
   let g := Nat.gcd num.natAbs den
   Json.mkObj [("op", "num"), ("num", toJson (num / (g : Int))), ("den", toJson (den / g))]
@@ -66,7 +73,7 @@ def erAtom (e : Expr) : ExtractM Json := do
     if e.containsFVar v then some b else none
   let k := st.atoms.size
   let entry := Json.mkObj
-    [("id", toJson k), ("text", toJson (← pretty e)), ("depends_on", toJson deps)]
+    [("id", toJson k), ("text", toJson (← restatable e)), ("depends_on", toJson deps)]
   set { st with atoms := st.atoms.push e, atomJson := st.atomJson.push entry }
   return Json.mkObj [("op", "atom"), ("id", toJson k)]
 
@@ -137,6 +144,7 @@ partial def erFormula (e : Expr) : ExtractM Json := do
 
 def erTheorem (type : Expr) : MetaM (List (String × Json)) := do
   let typeText ← pretty type
+  let statementText ← restatable type
   forallTelescope type fun xs body => do
     let mut st : ExtractState := {}
     let mut kinds : Array String := #[]
@@ -181,7 +189,8 @@ def erTheorem (type : Expr) : MetaM (List (String × Json)) := do
       conclusion := Json.null
     let status := if reason.isNone then "supported" else "unsupported"
     return [("status", toJson status), ("reason", toJson reason),
-            ("type_text", toJson typeText), ("binders", Json.arr binders),
+            ("type_text", toJson typeText), ("statement_text", toJson statementText),
+            ("binders", Json.arr binders),
             ("conclusion", conclusion), ("atoms", Json.arr st.atomJson)]
 
 def run (output : String) (lastLine : Nat) : Command.CommandElabM Unit := do
@@ -198,7 +207,7 @@ def run (output : String) (lastLine : Nat) : Command.CommandElabM Unit := do
     if line > lastLine then continue
     let unsupported (why : String) : List (String × Json) :=
       [("status", toJson "unsupported"), ("reason", toJson why),
-       ("type_text", toJson ""), ("binders", Json.arr #[]),
+       ("type_text", toJson ""), ("statement_text", toJson ""), ("binders", Json.arr #[]),
        ("conclusion", Json.null), ("atoms", Json.arr #[])]
     let fields ← if isPrivate then
         pure (unsupported "private theorems cannot be restated in another file")
