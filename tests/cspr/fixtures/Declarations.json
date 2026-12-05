@@ -9,6 +9,7 @@
       "name": "CSPRExamples.Declarations.uses_section_variable",
       "line": 10,
       "end_line": 12,
+      "end_column": 6,
       "conclusion": {
         "op": "eq",
         "args": [
@@ -32,6 +33,7 @@
           }
         ]
       },
+      "column": 0,
       "binders": [
         {
           "type_text": "ℝ",
@@ -85,7 +87,9 @@
       "name": "CSPRExamples.Declarations.secret_two",
       "line": 16,
       "end_line": 18,
+      "end_column": 10,
       "conclusion": null,
+      "column": 0,
       "binders": [],
       "atoms": []
     },
@@ -97,6 +101,7 @@
       "name": "CSPRExamples.Declarations.Point.prot",
       "line": 20,
       "end_line": 22,
+      "end_column": 10,
       "conclusion": {
         "op": "eq",
         "args": [
@@ -121,6 +126,7 @@
           }
         ]
       },
+      "column": 0,
       "binders": [
         {
           "type_text": "ℝ",
@@ -159,6 +165,7 @@
       "name": "CSPRExamples.Declarations.curried",
       "line": 24,
       "end_line": 26,
+      "end_column": 12,
       "conclusion": {
         "op": "eq",
         "args": [
@@ -173,6 +180,7 @@
           }
         ]
       },
+      "column": 0,
       "binders": [
         {
           "type_text": "ℝ",

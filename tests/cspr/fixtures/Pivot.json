@@ -9,6 +9,7 @@
       "name": "CSPRExamples.Pivot.with_condition",
       "line": 7,
       "end_line": 10,
+      "end_column": 12,
       "conclusion": {
         "op": "eq",
         "args": [
@@ -22,6 +23,7 @@
           }
         ]
       },
+      "column": 0,
       "binders": [
         {
           "type_text": "ℝ",
@@ -134,6 +136,7 @@
       "name": "CSPRExamples.Pivot.without_condition",
       "line": 12,
       "end_line": 13,
+      "end_column": 9,
       "conclusion": {
         "op": "eq",
         "args": [
@@ -176,6 +179,7 @@
           }
         ]
       },
+      "column": 0,
       "binders": [
         {
           "type_text": "ℝ",

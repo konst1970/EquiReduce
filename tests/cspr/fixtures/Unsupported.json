@@ -9,7 +9,9 @@
       "name": "CSPRExamples.Unsupported.natural",
       "line": 7,
       "end_line": 8,
+      "end_column": 7,
       "conclusion": null,
+      "column": 0,
       "binders": [
         {
           "type_text": "ℕ",
@@ -40,7 +42,9 @@
       "name": "CSPRExamples.Unsupported.exists_root",
       "line": 10,
       "end_line": 11,
+      "end_column": 32,
       "conclusion": null,
+      "column": 0,
       "binders": [
         {
           "type_text": "ℝ",
@@ -79,7 +83,9 @@
       "name": "CSPRExamples.Unsupported.disjunction",
       "line": 13,
       "end_line": 14,
+      "end_column": 34,
       "conclusion": null,
+      "column": 0,
       "binders": [
         {
           "type_text": "ℝ",
@@ -104,7 +110,9 @@
       "name": "CSPRExamples.Unsupported.function_binder",
       "line": 16,
       "end_line": 17,
+      "end_column": 10,
       "conclusion": null,
+      "column": 0,
       "binders": [
         {
           "type_text": "ℝ → ℝ",
@@ -157,7 +165,9 @@
       "name": "CSPRExamples.Unsupported.integer_equality",
       "line": 19,
       "end_line": 19,
+      "end_column": 71,
       "conclusion": null,
+      "column": 0,
       "binders": [
         {
           "type_text": "ℤ",

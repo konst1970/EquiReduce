@@ -18,13 +18,30 @@ from __future__ import annotations
 
 import re
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field, replace
 
 import sympy as sp
 
 from equireduce._lean_export import _LEAN_KEYWORDS
+from equireduce.cspr.ir import TheoremStatement
 from equireduce.cspr.reduce import StatementReduction, singleton_steps
-from equireduce.cspr.translate import LeanInv, SymConjunction, SymFormula, SymRelation
+from equireduce.cspr.synthesize import (
+    GOAL_TACTICS,
+    Choice,
+    Line,
+    Part,
+    choice_sites,
+    linear_combination_hint,
+    render_lines,
+)
+from equireduce.cspr.translate import (
+    LeanInv,
+    SymConjunction,
+    SymFormula,
+    SymRelation,
+    Translation,
+    translate_statement,
+)
 from equireduce.errors import EquiReduceError
 
 LINTER_OPTIONS = (
@@ -36,13 +53,6 @@ LINTER_OPTIONS = (
 _RESERVED = _LEAN_KEYWORDS | {"λ", "Π", "Σ", "_", "at", "from", "in", "then"}
 _RELATIONS = {"eq": "=", "ne": "≠", "le": "≤", "lt": "<", "ge": "≥", "gt": ">"}
 _IDENTIFIER_TAIL = set("_'!?")
-
-REDUCED_TACTIC = (
-    "first | ring1 | (field_simp <;> ring1) | linarith | nlinarith | positivity"
-    " | (norm_num; done)"
-    " | (constructor <;> first | ring1 | linarith | nlinarith | positivity"
-    " | (field_simp <;> ring1))"
-)
 
 
 class EmitError(EquiReduceError):
@@ -120,33 +130,66 @@ def lean_formula(formula: SymFormula, names: Mapping[sp.Basic, str]) -> str:
 
 @dataclass(frozen=True)
 class TheoremTexts:
+    """Generated declarations of one candidate, with their tactic choices.
+
+    ``reduce`` candidates have a reduced theorem and a certificate;
+    ``shorten`` candidates only a new proof of the original statement.
+    Choice sites are numbered over the reduced lines and then the certificate.
+    """
+
     theorem: str
-    reduced_name: str
+    candidate: str
+    reduced_name: str | None
     certificate_name: str
     check_name: str
-    reduced: str
-    certificate: str
+    reduced_lines: tuple[Line, ...] | None
+    certificate_statement: str
+    certificate_lines: tuple[Line, ...]
+    selection: Mapping[int, int] = field(default_factory=dict)
+
+    def render(self, probe: int | None = None) -> tuple[str | None, str]:
+        selection = {} if probe is not None else self.selection
+        reduced = None
+        offset = 0
+        if self.reduced_lines is not None:
+            reduced = render_lines(self.reduced_lines, probe=probe, selection=selection)
+            offset = choice_sites(self.reduced_lines)
+        header = f"theorem {self.certificate_name} : {self.certificate_statement} := by"
+        body = render_lines(
+            self.certificate_lines, probe=probe, selection=selection, first_site=offset
+        )
+        return reduced, header + "\n" + body
+
+    @property
+    def reduced(self) -> str | None:
+        return self.render()[0]
+
+    @property
+    def certificate(self) -> str:
+        return self.render()[1]
+
+    def with_selection(self, selection: Mapping[int, int]) -> TheoremTexts:
+        return replace(self, selection=dict(selection))
+
+    def renamed(self, certificate_name: str) -> TheoremTexts:
+        return replace(self, certificate_name=certificate_name)
 
 
-def _bridge(hypothesis: str) -> str:
-    return (
-        f"first | exact {hypothesis} | linear_combination {hypothesis}"
-        f" | (convert {hypothesis} using 2 <;> ring1)"
-        f" | (convert {hypothesis} using 3 <;> ring1)"
-        f" | linarith [{hypothesis}] | nlinarith [{hypothesis}]"
+def _bridge(hypothesis: str) -> Choice:
+    return Choice(
+        (
+            f"exact {hypothesis}",
+            f"linear_combination {hypothesis}",
+            f"convert {hypothesis} using 2 <;> ring1",
+            f"convert {hypothesis} using 3 <;> ring1",
+            f"linarith [{hypothesis}]",
+            f"nlinarith [{hypothesis}]",
+        )
     )
 
 
-def emit_theorem(reduction: StatementReduction, namespace: str = "ER") -> TheoremTexts:
-    """Lean text of the reduced theorem and its certificate."""
-    if reduction.status != "reduced" or reduction.translation is None:
-        raise EmitError(f"{reduction.theorem.name} has no reduction to emit")
-    assert reduction.conclusion is not None
-    theorem = reduction.theorem
-    translation = reduction.translation
-    if not theorem.statement_text:
-        raise EmitError(f"{theorem.name} has no restatable statement text")
-
+def _names(theorem: TheoremStatement, translation: Translation):
+    """Lean names of the binders, and the printing map of symbols and atoms."""
     taken: set[str] = set()
     binder_names: dict[int, str] = {}
     for index, binder in enumerate(theorem.binders):
@@ -163,6 +206,52 @@ def emit_theorem(reduction: StatementReduction, namespace: str = "ER") -> Theore
     }
     for atom in theorem.atoms:
         names[translation.atoms[atom.id]] = f"({atom.text})"
+    return binder_names, names
+
+
+def _combination(hint: Sequence[tuple[sp.Expr, str]], names) -> str:
+    terms = []
+    for coefficient, hypothesis in hint:
+        if coefficient == 1:
+            terms.append(hypothesis)
+        else:
+            terms.append(f"{lean_expr(coefficient, names)} * {hypothesis}")
+    return " + ".join(terms)
+
+
+def _goal_choice(goal, hypotheses, order, names) -> Choice:
+    """Stage P: ``linear_combination`` with exact coefficients, then the list."""
+    try:
+        hint = linear_combination_hint(goal, hypotheses, order)
+        prefix = (f"linear_combination {_combination(hint, names)}",) if hint else ()
+    except EmitError:
+        prefix = ()
+    return Choice((*prefix, *GOAL_TACTICS))
+
+
+def _intro(
+    theorem: TheoremStatement, binder_names: Mapping[int, str]
+) -> tuple[Line, ...]:
+    if not theorem.binders:
+        return ()
+    names = " ".join(binder_names[i] for i in range(len(theorem.binders)))
+    return ((f"  intro {names}",),)
+
+
+def _restatable(theorem: TheoremStatement) -> None:
+    if not theorem.statement_text:
+        raise EmitError(f"{theorem.name} has no restatable statement text")
+
+
+def emit_theorem(reduction: StatementReduction, namespace: str = "ER") -> TheoremTexts:
+    """Lean text of the reduced theorem and its certificate."""
+    if reduction.status != "reduced" or reduction.translation is None:
+        raise EmitError(f"{reduction.theorem.name} has no reduction to emit")
+    assert reduction.conclusion is not None
+    theorem = reduction.theorem
+    translation = reduction.translation
+    _restatable(theorem)
+    binder_names, names = _names(theorem, translation)
 
     base = f"_root_.{namespace}.{theorem.name}"
     reduced_name, certificate_name = f"{base}_reduced", base
@@ -173,19 +262,15 @@ def emit_theorem(reduction: StatementReduction, namespace: str = "ER") -> Theore
         f"({binder_names[i]} : {lean_formula(f, names)})"
         for i, f in reduction.kept_hypotheses
     ]
-    reduced = "\n".join(
-        [
-            " ".join([f"theorem {reduced_name}", *binders, ":"]),
-            f"    {lean_formula(reduction.conclusion, names)} := by",
-            f"  {REDUCED_TACTIC}",
-        ]
+    kept = [(binder_names[i], f) for i, f in reduction.kept_hypotheses]
+    reduced_lines: tuple[Line, ...] = (
+        (" ".join([f"theorem {reduced_name}", *binders, ":"]),),
+        (f"    {lean_formula(reduction.conclusion, names)} := by",),
+        ("  ", _goal_choice(reduction.conclusion, kept, [], names)),
     )
 
     # Certificate.
-    lines = [
-        f"theorem {certificate_name} : {theorem.statement_text} := by",
-        "  intro " + " ".join(binder_names[i] for i in range(len(theorem.binders))),
-    ]
+    lines: list[Line] = list(_intro(theorem, binder_names))
     steps = singleton_steps(reduction.core) if reduction.core is not None else ()
     if len(steps) != len(reduction.eliminations):
         raise EmitError(f"{theorem.name}: eliminations do not match the core trace")
@@ -204,37 +289,87 @@ def emit_theorem(reduction: StatementReduction, namespace: str = "ER") -> Theore
                 else f"{lean_expr(sp.Rational(scale), names)} * {hypothesis}"
             )
             lines.append(
-                f"  have e{number} : {variable} = {value} := by"
-                f" linear_combination {combination}"
+                (
+                    f"  have e{number} : {variable} = {value} := by"
+                    f" linear_combination {combination}",
+                )
             )
         else:
             nonzero = _strip(lean_expr(coefficient, names))
             lines.append(
-                f"  have n{number} : {nonzero} ≠ 0 := by first | assumption"
-                " | exact ne_of_gt (by assumption) | exact ne_of_lt (by assumption)"
-                " | positivity"
+                (
+                    f"  have n{number} : {nonzero} ≠ 0 := by ",
+                    Choice(
+                        (
+                            "assumption",
+                            "exact ne_of_gt (by assumption)",
+                            "exact ne_of_lt (by assumption)",
+                            "positivity",
+                        )
+                    ),
+                )
             )
             lines.append(
-                f"  have e{number} : {variable} = {value} := by"
-                f" first | (field_simp; linear_combination {hypothesis})"
-                f" | (field_simp; linear_combination -{hypothesis})"
-                f" | linear_combination ({nonzero})⁻¹ * {hypothesis}"
-                f" | (field_simp; linarith) | (field_simp; nlinarith)"
+                (
+                    f"  have e{number} : {variable} = {value} := by ",
+                    Choice(
+                        (
+                            f"field_simp; linear_combination {hypothesis}",
+                            f"field_simp; linear_combination -{hypothesis}",
+                            f"linear_combination ({nonzero})⁻¹ * {hypothesis}",
+                            "field_simp; linarith",
+                            "field_simp; nlinarith",
+                        )
+                    ),
+                )
             )
-        lines.append(f"  subst e{number}")
-    arguments = [binder_names[i] for i in reduction.kept_variables]
-    arguments += [
-        f"(by {_bridge(binder_names[i])})" for i, _ in reduction.kept_hypotheses
+        lines.append((f"  subst e{number}",))
+    application: list[Part] = [
+        "  have hg := "
+        + " ".join([reduced_name, *(binder_names[i] for i in reduction.kept_variables)])
     ]
-    lines.append("  have hg := " + " ".join([reduced_name, *arguments]))
-    lines.append(f"  {_bridge('hg')}")
+    for i, _ in reduction.kept_hypotheses:
+        application += [" (by ", _bridge(binder_names[i]), ")"]
+    lines.append(tuple(application))
+    lines.append(("  ", _bridge("hg")))
     return TheoremTexts(
         theorem.name,
+        "reduce",
         reduced_name,
         certificate_name,
         f"{base}_check",
-        reduced,
-        "\n".join(lines),
+        reduced_lines,
+        theorem.statement_text,
+        tuple(lines),
+    )
+
+
+def emit_shortened(
+    reduction: StatementReduction, namespace: str = "ER"
+) -> TheoremTexts:
+    """A new proof of the unchanged statement (mode ``shorten``)."""
+    theorem = reduction.theorem
+    if not theorem.supported:
+        raise EmitError(f"{theorem.name} is not supported: {theorem.reason}")
+    _restatable(theorem)
+    translation = reduction.translation or translate_statement(theorem)
+    binder_names, names = _names(theorem, translation)
+    hypotheses = [(binder_names[i], f) for i, f in translation.hypotheses.items()]
+    order = [translation.symbols[e.variable] for e in reduction.eliminations]
+    base = f"_root_.{namespace}.{theorem.name}"
+    lines = (
+        *_intro(theorem, binder_names),
+        ("  ", _goal_choice(translation.conclusion, hypotheses, order, names)),
+    )
+    return TheoremTexts(
+        theorem.name,
+        "shorten",
+        None,
+        base,
+        f"{base}_check",
+        None,
+        theorem.statement_text,
+        lines,
     )
 
 
@@ -257,6 +392,8 @@ class Block:
     """``original``, ``reduced``, ``certificate`` or ``check``."""
     start: int
     end: int
+    candidate: int | None = None
+    """Index of the candidate in a probe file."""
 
 
 class _Writer:
@@ -264,11 +401,19 @@ class _Writer:
         self.lines: list[str] = []
         self.blocks: list[Block] = []
 
-    def add(self, text: str, theorem: str | None = None, kind: str | None = None):
+    def add(
+        self,
+        text: str,
+        theorem: str | None = None,
+        kind: str | None = None,
+        candidate: int | None = None,
+    ):
         start = len(self.lines) + 1
         self.lines.extend(text.split("\n"))
         if kind is not None:
-            self.blocks.append(Block(theorem or "", kind, start, len(self.lines)))
+            self.blocks.append(
+                Block(theorem or "", kind, start, len(self.lines), candidate)
+            )
 
     def text(self) -> str:
         return "\n".join(self.lines) + "\n"
@@ -278,12 +423,24 @@ def _options() -> str:
     return "\n".join(f"set_option {option} false" for option in LINTER_OPTIONS)
 
 
-def _body(writer: _Writer, items: Sequence[TheoremTexts]) -> None:
-    for item in items:
+def _body(writer: _Writer, items: Sequence[TheoremTexts], probe: bool = False) -> None:
+    for index, item in enumerate(items):
+        reduced, certificate = item.render(probe=index if probe else None)
+        candidate = index if probe else None
+        if reduced is not None:
+            writer.add("")
+            writer.add(reduced, item.theorem, "reduced", candidate)
         writer.add("")
-        writer.add(item.reduced, item.theorem, "reduced")
-        writer.add("")
-        writer.add(item.certificate, item.theorem, "certificate")
+        writer.add(certificate, item.theorem, "certificate", candidate)
+
+
+def _header(writer: _Writer, source_text: str, comment: str) -> None:
+    for line in source_imports(source_text):
+        writer.add(line)
+    writer.add("")
+    writer.add(comment)
+    writer.add("")
+    writer.add(_options())
 
 
 def render_reduced_file(
@@ -291,14 +448,25 @@ def render_reduced_file(
 ) -> tuple[str, list[Block]]:
     """Standalone file: the original imports, reduced theorems, certificates."""
     writer = _Writer()
-    for line in source_imports(source_text):
-        writer.add(line)
-    writer.add("")
-    writer.add("/-! Reduced theorems and certificates generated by EquiReduce CSPR")
-    writer.add(f"from {source_name}. It does not import the original file. -/")
-    writer.add("")
-    writer.add(_options())
+    _header(
+        writer,
+        source_text,
+        "/-! Reduced theorems and certificates generated by EquiReduce CSPR\n"
+        f"from {source_name}. It does not import the original file. -/",
+    )
     _body(writer, items)
+    return writer.text(), writer.blocks
+
+
+def render_probe_file(
+    source_text: str, items: Sequence[TheoremTexts]
+) -> tuple[str, list[Block]]:
+    """All candidates with tagged alternatives; block ``candidate`` = list index."""
+    writer = _Writer()
+    _header(
+        writer, source_text, "-- EquiReduce CSPR probe: which tactic closes each goal."
+    )
+    _body(writer, items, probe=True)
     return writer.text(), writer.blocks
 
 

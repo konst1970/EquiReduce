@@ -35,6 +35,7 @@ def test_linear_chain_fixture_parses_into_typed_statement(chain_document):
     (theorem,) = extraction.theorems
     assert theorem.name == "CSPRExamples.LinearChain.chain"
     assert (theorem.line, theorem.end_line) == (7, 10)
+    assert (theorem.column, theorem.end_column) == (0, 6)
     assert theorem.supported and theorem.reason is None
     assert [b.name for b in theorem.variables] == ["a", "x", "y", "z", "w"]
     assert [b.name for b in theorem.hypotheses] == ["h1", "h2", "h3", "h4"]
@@ -132,6 +133,8 @@ _C = (*_T, "conclusion")
         _mutate((*_T, "status"), "maybe"),
         _mutate((*_T, "name"), ""),
         _mutate((*_T, "line"), True),
+        _mutate((*_T, "column"), -1),
+        _mutate((*_T, "end_column"), _DELETE),
         _mutate((*_C, "op"), "approx"),
         _mutate((*_C, "args", 0), {"op": "var", "binder": 5}),
         _mutate((*_C, "args", 0), {"op": "var", "binder": 99}),

@@ -1,0 +1,298 @@
+{
+  "version": 1,
+  "theorems": [
+    {
+      "type_text": "∀ (a b c : ℝ), b = a + 1 → c = b + 1 → c = a + 2",
+      "status": "supported",
+      "statement_text": "∀ (a b c : ℝ), b = a + (1 : ℝ) → c = b + (1 : ℝ) → c = a + (2 : ℝ)",
+      "reason": null,
+      "name": "CSPRExamples.Modes.long_linear",
+      "line": 8,
+      "end_line": 11,
+      "end_column": 6,
+      "conclusion": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "binder": 2
+          },
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "var",
+                "binder": 0
+              },
+              {
+                "op": "num",
+                "num": 2,
+                "den": 1
+              }
+            ]
+          }
+        ]
+      },
+      "column": 0,
+      "binders": [
+        {
+          "type_text": "ℝ",
+          "name": "a",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "ℝ",
+          "name": "b",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "ℝ",
+          "name": "c",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "b = a + 1",
+          "name": "h1",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "binder": 1
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "var",
+                    "binder": 0
+                  },
+                  {
+                    "op": "num",
+                    "num": 1,
+                    "den": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "binder_info": "default"
+        },
+        {
+          "type_text": "c = b + 1",
+          "name": "h2",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "binder": 2
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "var",
+                    "binder": 1
+                  },
+                  {
+                    "op": "num",
+                    "num": 1,
+                    "den": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "binder_info": "default"
+        }
+      ],
+      "atoms": []
+    },
+    {
+      "type_text": "∀ (a b : ℝ), 0 ≤ a → 0 ≤ b → 0 ≤ a + b",
+      "status": "supported",
+      "statement_text": "∀ (a b : ℝ), (0 : ℝ) ≤ a → (0 : ℝ) ≤ b → (0 : ℝ) ≤ a + b",
+      "reason": null,
+      "name": "CSPRExamples.Modes.already_short",
+      "line": 13,
+      "end_line": 14,
+      "end_column": 10,
+      "conclusion": {
+        "op": "le",
+        "args": [
+          {
+            "op": "num",
+            "num": 0,
+            "den": 1
+          },
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "var",
+                "binder": 0
+              },
+              {
+                "op": "var",
+                "binder": 1
+              }
+            ]
+          }
+        ]
+      },
+      "column": 0,
+      "binders": [
+        {
+          "type_text": "ℝ",
+          "name": "a",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "ℝ",
+          "name": "b",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "0 ≤ a",
+          "name": "ha",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "le",
+            "args": [
+              {
+                "op": "num",
+                "num": 0,
+                "den": 1
+              },
+              {
+                "op": "var",
+                "binder": 0
+              }
+            ]
+          },
+          "binder_info": "default"
+        },
+        {
+          "type_text": "0 ≤ b",
+          "name": "hb",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "le",
+            "args": [
+              {
+                "op": "num",
+                "num": 0,
+                "den": 1
+              },
+              {
+                "op": "var",
+                "binder": 1
+              }
+            ]
+          },
+          "binder_info": "default"
+        }
+      ],
+      "atoms": []
+    },
+    {
+      "type_text": "∀ (a b : ℝ), 0 < a → 0 < b → 0 < a * b",
+      "status": "supported",
+      "statement_text": "∀ (a b : ℝ), (0 : ℝ) < a → (0 : ℝ) < b → (0 : ℝ) < a * b",
+      "reason": null,
+      "name": "CSPRExamples.Modes.nothing_to_eliminate",
+      "line": 16,
+      "end_line": 18,
+      "end_column": 9,
+      "conclusion": {
+        "op": "lt",
+        "args": [
+          {
+            "op": "num",
+            "num": 0,
+            "den": 1
+          },
+          {
+            "op": "mul",
+            "args": [
+              {
+                "op": "var",
+                "binder": 0
+              },
+              {
+                "op": "var",
+                "binder": 1
+              }
+            ]
+          }
+        ]
+      },
+      "column": 0,
+      "binders": [
+        {
+          "type_text": "ℝ",
+          "name": "a",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "ℝ",
+          "name": "b",
+          "kind": "real",
+          "binder_info": "default"
+        },
+        {
+          "type_text": "0 < a",
+          "name": "ha",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "lt",
+            "args": [
+              {
+                "op": "num",
+                "num": 0,
+                "den": 1
+              },
+              {
+                "op": "var",
+                "binder": 0
+              }
+            ]
+          },
+          "binder_info": "default"
+        },
+        {
+          "type_text": "0 < b",
+          "name": "hb",
+          "kind": "hypothesis",
+          "formula": {
+            "op": "lt",
+            "args": [
+              {
+                "op": "num",
+                "num": 0,
+                "den": 1
+              },
+              {
+                "op": "var",
+                "binder": 1
+              }
+            ]
+          },
+          "binder_info": "default"
+        }
+      ],
+      "atoms": []
+    }
+  ],
+  "lean_version": "4.36.0",
+  "format": "equireduce-cspr-extract"
+}

@@ -288,7 +288,9 @@
       "required": [
         "name",
         "line",
+        "column",
         "end_line",
+        "end_column",
         "status",
         "reason",
         "type_text",
@@ -349,6 +351,14 @@
         },
         "statement_text": {
           "type": "string"
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_column": {
+          "type": "integer",
+          "minimum": 0
         }
       },
       "allOf": [

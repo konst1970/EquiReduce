@@ -9,6 +9,7 @@
       "name": "CSPRExamples.Inequalities.sum_nonneg",
       "line": 7,
       "end_line": 9,
+      "end_column": 10,
       "conclusion": {
         "op": "le",
         "args": [
@@ -23,6 +24,7 @@
           }
         ]
       },
+      "column": 0,
       "binders": [
         {
           "type_text": "ℝ",
@@ -121,6 +123,7 @@
       "name": "CSPRExamples.Inequalities.strict",
       "line": 11,
       "end_line": 13,
+      "end_column": 12,
       "conclusion": {
         "op": "gt",
         "args": [
@@ -135,6 +138,7 @@
           }
         ]
       },
+      "column": 0,
       "binders": [
         {
           "type_text": "ℝ",
@@ -194,6 +198,7 @@
       "name": "CSPRExamples.Inequalities.bounds",
       "line": 15,
       "end_line": 17,
+      "end_column": 26,
       "conclusion": {
         "op": "and",
         "args": [
@@ -226,6 +231,7 @@
           }
         ]
       },
+      "column": 0,
       "binders": [
         {
           "type_text": "ℝ",

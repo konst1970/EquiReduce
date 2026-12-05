@@ -9,6 +9,7 @@
       "name": "CSPRExamples.Atoms.log_scale",
       "line": 7,
       "end_line": 9,
+      "end_column": 13,
       "conclusion": {
         "op": "eq",
         "args": [
@@ -32,6 +33,7 @@
           }
         ]
       },
+      "column": 0,
       "binders": [
         {
           "type_text": "ℝ",
@@ -118,6 +120,7 @@
       "name": "CSPRExamples.Atoms.decimal",
       "line": 11,
       "end_line": 13,
+      "end_column": 6,
       "conclusion": {
         "op": "eq",
         "args": [
@@ -151,6 +154,7 @@
           }
         ]
       },
+      "column": 0,
       "binders": [
         {
           "type_text": "ℝ",
@@ -204,6 +208,7 @@
       "name": "CSPRExamples.Atoms.inverse",
       "line": 15,
       "end_line": 17,
+      "end_column": 26,
       "conclusion": {
         "op": "eq",
         "args": [
@@ -227,6 +232,7 @@
           }
         ]
       },
+      "column": 0,
       "binders": [
         {
           "type_text": "ℝ",
@@ -295,6 +301,7 @@
       "name": "CSPRExamples.Atoms.negation",
       "line": 19,
       "end_line": 21,
+      "end_column": 6,
       "conclusion": {
         "op": "eq",
         "args": [
@@ -328,6 +335,7 @@
           }
         ]
       },
+      "column": 0,
       "binders": [
         {
           "type_text": "ℝ",

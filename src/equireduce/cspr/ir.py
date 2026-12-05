@@ -112,6 +112,10 @@ class TheoremStatement:
     binders: tuple[Binder, ...]
     conclusion: Formula | None
     atoms: tuple[AtomInfo, ...]
+    column: int = 0
+    """Codepoint column where the declaration (with its modifiers) starts."""
+    end_column: int = 0
+    """Codepoint column where the declaration ends on ``end_line``."""
 
     @property
     def supported(self) -> bool:
@@ -234,7 +238,8 @@ class _TheoremParser:
 
 
 def _parse_theorem(value, where: str) -> TheoremStatement:
-    keys = {"name", "line", "end_line", "status", "reason", "type_text"}
+    keys = {"name", "line", "column", "end_line", "end_column", "status"}
+    keys |= {"reason", "type_text"}
     keys |= {"statement_text"}
     keys |= {"binders", "conclusion", "atoms"}
     value = _object(value, where, keys)
@@ -242,6 +247,8 @@ def _parse_theorem(value, where: str) -> TheoremStatement:
     where = f"{where} ({name})"
     line = _integer(value["line"], where, minimum=1)
     end_line = _integer(value["end_line"], where, minimum=line)
+    column = _integer(value["column"], where, minimum=0)
+    end_column = _integer(value["end_column"], where, minimum=0)
     status = value["status"]
     if status not in ("supported", "unsupported"):
         raise _fail(where, f"unknown status {status!r}")
@@ -324,6 +331,8 @@ def _parse_theorem(value, where: str) -> TheoremStatement:
         tuple(binders),
         conclusion,
         tuple(atoms),
+        column=column,
+        end_column=end_column,
     )
 
 

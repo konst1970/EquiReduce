@@ -217,7 +217,9 @@ def run (output : String) (lastLine : Nat) : Command.CommandElabM Unit := do
         Command.liftTermElabM (erTheorem thm.type)
     let entry := Json.mkObj <|
       [("name", toJson userName.toString), ("line", toJson line),
-       ("end_line", toJson ranges.range.endPos.line)] ++ fields
+       ("column", toJson ranges.range.pos.column),
+       ("end_line", toJson ranges.range.endPos.line),
+       ("end_column", toJson ranges.range.endPos.column)] ++ fields
     items := items.push (line, userName.toString, entry)
   let sorted := items.qsort fun a b => a.1 < b.1 || (a.1 == b.1 && a.2.1 < b.2.1)
   let document := Json.mkObj

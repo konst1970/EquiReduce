@@ -10,6 +10,7 @@ from equireduce.cspr import (
     EmitError,
     LeanInv,
     ReduceOptions,
+    choice_sites,
     emit_theorem,
     forbidden_constructs,
     lean_expr,
@@ -214,3 +215,53 @@ def test_generated_declarations_are_separated_by_blank_lines():
         for block in blocks:
             if block.kind != "original":
                 assert lines[block.start - 2] == "", block
+
+
+def test_shortened_proof_restates_the_original_with_one_choice():
+    from equireduce.cspr import emit_shortened
+
+    chain = reduction("LinearChain", "chain")
+    texts = emit_shortened(chain)
+    assert texts.candidate == "shorten"
+    assert texts.reduced is None and texts.reduced_name is None
+    lines = texts.certificate.splitlines()
+    assert lines[0] == (
+        "theorem _root_.ER.CSPRExamples.LinearChain.chain : "
+        + chain.theorem.statement_text
+        + " := by"
+    )
+    assert lines[1] == "  intro a x y z w h1 h2 h3 h4"
+    # The first alternative is linear_combination with exact coefficients.
+    assert lines[2].startswith("  first | (linear_combination ")
+    assert "h4" in lines[2] and "(ring1)" in lines[2] and "(linarith)" in lines[2]
+
+
+def test_selection_and_renaming_of_texts():
+    texts = emit_theorem(reduction("LinearChain", "chain"))
+    probe_reduced, probe_certificate = texts.render(probe=4)
+    assert 'trace "ERSEL:4:0:' in probe_reduced
+    assert "ERSEL:4:" in probe_certificate
+    # Sites are numbered across the reduced theorem and then the certificate.
+    sites = choice_sites(texts.reduced_lines) + choice_sites(texts.certificate_lines)
+    assert f"ERSEL:4:{sites - 1}:" in probe_certificate
+    chosen = texts.with_selection(dict.fromkeys(range(sites), 0))
+    assert "first |" not in chosen.reduced + chosen.certificate
+    assert "trace" not in chosen.reduced + chosen.certificate
+    renamed = texts.renamed("_root_.ER.X.y")
+    assert renamed.certificate.startswith("theorem _root_.ER.X.y : ")
+
+
+def test_probe_file_blocks_name_their_candidates():
+    from equireduce.cspr import emit_shortened, render_probe_file
+
+    source = (EXAMPLES / "LinearChain.lean").read_text(encoding="utf-8")
+    chain = reduction("LinearChain", "chain")
+    items = [emit_theorem(chain), emit_shortened(chain).renamed("_root_.ER.probe")]
+    text, blocks = render_probe_file(source, items)
+    assert [(b.kind, b.candidate) for b in blocks] == [
+        ("reduced", 0),
+        ("certificate", 0),
+        ("certificate", 1),
+    ]
+    assert 'trace "ERSEL:1:0:0"' in text
+    assert forbidden_constructs(text) == []

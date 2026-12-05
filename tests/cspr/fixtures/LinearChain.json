@@ -9,6 +9,7 @@
       "name": "CSPRExamples.LinearChain.chain",
       "line": 7,
       "end_line": 10,
+      "end_column": 6,
       "conclusion": {
         "op": "eq",
         "args": [
@@ -42,6 +43,7 @@
           }
         ]
       },
+      "column": 0,
       "binders": [
         {
           "type_text": "ℝ",
