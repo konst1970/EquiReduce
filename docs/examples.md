@@ -81,6 +81,16 @@ proof normalizes the argument $x-y$ to $u$ before using exponential identities
 (see [Lean](lean.md)). The test `tests/test_lean_function_arguments.py`
 reproduces the reduction and compiles the generated proof.
 
+The example is `examples/ex1_exponential.py`:
+
+```bash
+.venv/bin/python examples/ex1_exponential.py
+.venv/bin/python -m examples.run_formal ex1_exponential
+```
+
+The second command runs the search with `proof="require"` and writes the
+verified artifact to `examples/output/ex1_exponential`.
+
 ## Affine block
 
 $$u+v-a=0,\qquad u-v-b=0,\qquad u^2+v-c=0.$$

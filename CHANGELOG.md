@@ -9,6 +9,9 @@
   produced a proof that Lean rejected (`ring failed`, `sorryAx` in the audit);
   its generated certificate now compiles unchanged. Regression tests in
   `tests/test_lean_function_arguments.py`.
+- Add the example `examples/ex1_exponential.py` (coordinate search finds
+  `u = x - y`, 2 → 1 unknowns) and `python -m examples.run_formal
+  ex1_exponential`, which proves the reduction in Lean and exports the artifact.
 
 ## Unreleased — CSPR (branch RH1)
 

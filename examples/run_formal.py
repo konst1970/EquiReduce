@@ -3,15 +3,29 @@
 import argparse
 from pathlib import Path
 
-from equireduce import LeanConfig, export_artifact, reduce_in_coordinates, reduce_system
+from equireduce import (
+    LeanConfig,
+    export_artifact,
+    reduce_in_coordinates,
+    reduce_system,
+    search_coordinates,
+)
 
-from . import bjt14, bjt43, flow_balance, kinematic
+from . import bjt14, bjt43, ex1_exponential, flow_balance, kinematic
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "example", choices=("bjt14", "bjt43", "bjt143", "flow_balance", "kinematic")
+        "example",
+        choices=(
+            "bjt14",
+            "bjt43",
+            "bjt143",
+            "ex1_exponential",
+            "flow_balance",
+            "kinematic",
+        ),
     )
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
@@ -20,7 +34,10 @@ def main():
         "proof": "require",
         "lean": LeanConfig(str(root / "lean"), timeout_seconds=180),
     }
-    if args.example in ("bjt43", "bjt143"):
+    if args.example == "ex1_exponential":
+        system, options = ex1_exponential.make_system()
+        result = search_coordinates(system, options=options, **proof_options)
+    elif args.example in ("bjt43", "bjt143"):
         system, transform, candidates = (
             bjt43.make_full_system()
             if args.example == "bjt143"

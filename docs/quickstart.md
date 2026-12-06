@@ -134,11 +134,13 @@ To write only JSON, pass a path with the `.json` suffix.
 ```bash
 .venv/bin/python examples/flow_balance.py
 .venv/bin/python examples/kinematic.py
+.venv/bin/python examples/ex1_exponential.py
 .venv/bin/python -m examples.run_formal flow_balance
 .venv/bin/python -m examples.run_formal kinematic
 .venv/bin/python -m examples.run_formal bjt14
 .venv/bin/python -m examples.run_formal bjt43
 .venv/bin/python -m examples.run_formal bjt143
+.venv/bin/python -m examples.run_formal ex1_exponential
 .venv/bin/python -m examples.dae_first_order
 .venv/bin/python -m examples.coordinate_benchmark
 ```
@@ -148,6 +150,8 @@ The formal examples create verified bundles in `examples/output/`.
 variables; the old Dnipro Lean file is not used as its proof.
 `bjt143` additionally specifies dependence on voltage differences and proves
 the full transition from 14 source equations to three coordinates.
+`ex1_exponential` lets `search_coordinates` find the coordinate $u=x-y$ of a
+system with exponentials and proves the 2 → 1 reduction in Lean.
 
 ## Checks
 

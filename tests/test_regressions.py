@@ -74,3 +74,56 @@ def test_lean_rejects_mathematically_wrong_target_not_just_missing_import():
     assert failed.status.value == "failed"
     assert failed.returncode != 0
     assert "error:" in failed.output
+
+
+def _load_example(name):
+    spec = importlib.util.spec_from_file_location(
+        name, ROOT / "examples" / f"{name}.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_ex1_example_finds_the_hidden_coordinate():
+    from equireduce import search_coordinates
+
+    module = _load_example("ex1_exponential")
+    system, options = module.make_system()
+    result = search_coordinates(system, options=options)
+    assert len(system.unknowns) == 2
+    assert len(result.remaining_unknowns) == 1
+    assert result.coverage == "complete"
+    assert result.symbolic_check.status.value == "verified"
+    (u,) = result.remaining_unknowns
+    x, y = system.unknowns
+    assert sp.simplify(result.reconstruction[x] - result.reconstruction[y] - u) == 0
+
+
+def test_run_formal_offers_the_ex1_example():
+    import subprocess
+    import sys
+
+    completed = subprocess.run(
+        [sys.executable, "-m", "examples.run_formal", "--help"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert completed.returncode == 0
+    assert "ex1_exponential" in completed.stdout
+
+
+@pytest.mark.lean
+def test_ex1_example_has_a_real_formal_proof():
+    from equireduce import search_coordinates
+
+    module = _load_example("ex1_exponential")
+    system, options = module.make_system()
+    result = search_coordinates(
+        system, options=options, proof="require", lean=LeanConfig(str(ROOT / "lean"))
+    )
+    assert result.formal_check.status.value == "verified"
+    assert "sorryAx" not in result.formal_check.axioms
+    assert len(result.remaining_unknowns) == 1
