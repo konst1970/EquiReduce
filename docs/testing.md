@@ -49,6 +49,7 @@ use an existing Lean/Mathlib project:
 ```bash
 EQUIREDUCE_LEAN_PROJECT=/path/to/prepared/project EQUIREDUCE_REQUIRE_LEAN=1 \
   python -m pytest tests/test_lean_reconstruction.py tests/test_lean_tactics.py \
+    tests/test_lean_function_arguments.py \
     tests/test_lean.py::test_real_runner_checks_the_requested_theorem -q
 ```
 

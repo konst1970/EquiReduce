@@ -226,7 +226,12 @@ Reverse reconstruction tries `ring1` immediately after the explicit recovery
 substitutions, then denominator clearing with `ring1`, followed by general
 simplification as a fallback. The generated proof-closing steps use `ring1`
 so that `first` can backtrack on failure. Needed intermediate `ring_nf`
-normalizations remain. Time-coordinate domain transport retains an explicitly
+normalizations remain. For an eliminated source equation with exponentials,
+the proof first tries `ring1` and `ring_nf` (which normalizes arguments inside
+function applications) before rewriting with `Real.exp_add/sub/neg`: splitting
+`exp(x - y)` before its argument is reduced to the new coordinate leaves
+factors such as `exp(u) * exp(-u/2)` and `exp(u/2)` that `ring1` cannot match
+(regression ER-EX1-LEAN-001, `tests/test_lean_function_arguments.py`). Time-coordinate domain transport retains an explicitly
 typed conjunction before `convert`, including when multiple conditions hold.
 
 The trusted boundary includes Lean/kernel, imported Mathlib, correctness of

@@ -1,6 +1,30 @@
 # Plan progress and TDD log
 
-Current validation: 2026-12-03. Package version: `0.1.1`.
+Current validation: 2026-12-06. Package version: `0.1.1`.
+
+## Lean exporter fix ER-EX1-LEAN-001 — 2026-12-06 (branch RH1)
+
+The generated reverse proof for experiment EX1 (coordinate reduction of
+`x + y + exp(x - y) = 0, 2x + 2y + exp((x - y)^2) - 3 = 0`) failed in Lean with
+`ring failed` and depended on `sorryAx`: exponentials were split with
+`Real.exp_add/sub/neg` before the argument `x - y` was normalized. The
+obligation of an eliminated source equation now tries `ring1` and
+`ring_nf` first. Red: three of four new tests in
+`tests/test_lean_function_arguments.py` failed for this reason. Green and
+regression:
+
+```text
+.venv/bin/python -m pytest -m 'not lean' -q
+424 passed, 8 skipped, 129 deselected
+
+EQUIREDUCE_REQUIRE_LEAN=1 .venv/bin/python -m pytest -m lean -q
+129 passed, 432 deselected in 914.44s
+```
+
+Ruff, the formatter check and mypy passed. The general approach of the EX1
+report (explicit argument lemmas, nested functions, exponential identities
+only as a fallback) is not implemented; the retained-equation branch still
+applies exponential identities first, with no known failing case.
 
 ## CSPR stages S0–S5 — 2026-12-06 (branch RH1)
 
