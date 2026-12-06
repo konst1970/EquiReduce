@@ -1,0 +1,34 @@
+\chapter{Glossary}\label{app:glossary}
+
+\begin{description}[style=nextline,leftmargin=0pt]
+\item[Atom] A real-valued subterm outside the arithmetic fragment, treated as
+  an opaque parameter; protects the variables it contains from elimination.
+\item[Binder] An argument of the theorem type: a real variable or a
+  hypothesis (or, outside the fragment, anything else).
+\item[Block] A range of lines of a generated file that belongs to one
+  theorem and one kind (original, reduced, certificate, check).
+\item[Bridge] A choice site that turns one Lean hypothesis into the form
+  another declaration expects, up to ring normalisation.
+\item[Candidate] One way of improving a theorem: \code{reduce} (reduced
+  theorem and certificate) or \code{shorten} (new proof).
+\item[Certificate] \code{ER.N}: a proof of the original statement of
+  \code{N}, obtained from the reduced theorem.
+\item[Choice site] A place in a generated proof with alternative tactics;
+  resolved by the probe.
+\item[C1--C4] The four acceptance criteria (\cref{sec:criteria}).
+\item[Coverage] \code{complete} if an elimination needs no condition beyond
+  the input conditions; CSPR accepts only complete eliminations.
+\item[Eligible variable] A real variable that occurs in no atom.
+\item[Heartbeats] Lean's deterministic measure of elaboration work.
+\item[\code{LeanInv}] The opaque SymPy function for Lean's total inverse.
+\item[Probe] One non-strict Lean compilation of all candidates with tagged
+  alternatives, used to select tactics.
+\item[Reconstruction] The values $z = R(y)$ of the eliminated variables in
+  terms of the kept variables and atoms.
+\item[Reduced theorem] \code{ER.N\_reduced}: the statement after
+  elimination and transport.
+\item[Restatable text] Lean's printing of a type with full names, typed
+  numerals and no notation, so that it means the same in another file.
+\item[Transport] Substitution of the reconstruction into the remaining
+  hypotheses and the conclusion.
+\end{description}

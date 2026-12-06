@@ -1,0 +1,144 @@
+\chapter{Annotated examples}\label{app:examples}
+
+Each example shows the original theorem, the generated reduced theorem and
+the certificate exactly as produced (mode \code{reduce}), with the reasoning
+of each step.
+
+\section{An opaque atom: \texttt{Atoms.log\_scale}}
+
+\begin{leancode}[Original]
+theorem log_scale {b : ℝ} (L x : ℝ) (hL : L = Real.log b) (hx : x = 2 * L) :
+    x = 2 * Real.log b := by
+  rw [hx, hL]
+\end{leancode}
+\code{Real.log b} is atom 0 and depends on $b$, which therefore stays.
+$L$ is eliminated through \code{hL}, then $x$ through \code{hx}:
+$x = 2L = 2\,\mathrm{atom}_0$. The conclusion becomes an identity.
+\begin{leancode}[Generated]
+theorem _root_.ER.CSPRExamples.Atoms.log_scale_reduced (b : ℝ) :
+    (2 : ℝ) * (Real.log b) = (2 : ℝ) * (Real.log b) := by
+  ring1
+
+theorem _root_.ER.CSPRExamples.Atoms.log_scale : ∀ {b : Real} (L x : Real), Eq L (Real.log b) → Eq x (HMul.hMul (2 : Real) L) → Eq x (HMul.hMul (2 : Real) (Real.log b)) := by
+  intro b L x hL hx
+  have e0 : L = Real.log b := by linear_combination hL
+  subst e0
+  have e1 : x = (2 : ℝ) * (Real.log b) := by linear_combination hx
+  subst e1
+  have hg := _root_.ER.CSPRExamples.Atoms.log_scale_reduced b
+  exact hg
+\end{leancode}
+The certificate keeps the implicit binder \code{\{b : Real\}}; the reduced
+theorem takes $b$ explicitly. \code{intro b} also introduces implicit
+binders.
+
+\section{A decimal: \texttt{Atoms.decimal}}
+
+\begin{leancode}[Original]
+theorem decimal (a x : ℝ) (hx : x = 1.5 * a) : 2 * x = 3 * a := by
+  rw [hx]
+  ring
+\end{leancode}
+The literal \code{1.5} is \code{OfScientific.ofScientific 15 true 1} and
+becomes the exact rational $3/2$. Elimination: $x = \tfrac32 a$; conclusion
+$2\cdot\tfrac32 a = 3a$, i.e.\ $3a = 3a$.
+\begin{leancode}[Generated]
+theorem _root_.ER.CSPRExamples.Atoms.decimal_reduced (a : ℝ) :
+    (3 : ℝ) * a = (3 : ℝ) * a := by
+  ring1
+
+theorem _root_.ER.CSPRExamples.Atoms.decimal : ∀ (a x : Real), Eq x (HMul.hMul 1.5 a) → Eq (HMul.hMul (2 : Real) x) (HMul.hMul (3 : Real) a) := by
+  intro a x hx
+  have e0 : x = ((3 : ℝ) / 2) * a := by linear_combination hx
+  subst e0
+  have hg := _root_.ER.CSPRExamples.Atoms.decimal_reduced a
+  linear_combination hg
+\end{leancode}
+The final bridge needs \code{linear\_combination}: after \code{subst} the goal
+is $2\cdot(\tfrac32 a) = 3a$, which is ring-equal but not syntactically equal
+to \code{hg : 3 * a = 3 * a}.
+
+\section{Lean's inverse: \texttt{Atoms.inverse}}
+
+\begin{leancode}[Original]
+theorem inverse (a x : ℝ) (ha : a ≠ 0) (hx : x = a⁻¹) : x * a = 1 := by
+  rw [hx]
+  exact inv_mul_cancel₀ ha
+\end{leancode}
+$x = \linv(a)$; the conclusion becomes $a\,\linv(a) = 1$, which SymPy does
+\emph{not} simplify. The reduced theorem keeps \code{ha} and Lean proves it
+with \code{field\_simp}, which uses \code{ha}:
+\begin{leancode}[Generated]
+theorem _root_.ER.CSPRExamples.Atoms.inverse_reduced (a : ℝ) (ha : a ≠ (0 : ℝ)) :
+    a * (a)⁻¹ = (1 : ℝ) := by
+  (field_simp <;> ring1)
+
+theorem _root_.ER.CSPRExamples.Atoms.inverse : ∀ (a x : Real), Ne a (0 : Real) → Eq x (Inv.inv a) → Eq (HMul.hMul x a) (1 : Real) := by
+  intro a x ha hx
+  have e0 : x = (a)⁻¹ := by linear_combination hx
+  subst e0
+  have hg := _root_.ER.CSPRExamples.Atoms.inverse_reduced a (by exact ha)
+  linear_combination hg
+\end{leancode}
+
+\section{Inequalities: \texttt{Inequalities.bounds}}
+
+\begin{leancode}[Original]
+theorem bounds (a b c : ℝ) (hc : c = a + b) (ha : a ≥ 0) (hb : 0 < b) :
+    0 < c ∧ c ≥ b := by
+  constructor <;> linarith
+\end{leancode}
+$c = a + b$ is eliminated; the inequalities are transported with their
+direction; the conjunction is proved by the conjunction alternative of the
+tactic list.
+\begin{leancode}[Generated]
+theorem _root_.ER.CSPRExamples.Inequalities.bounds_reduced (a : ℝ) (b : ℝ) (ha : a ≥ (0 : ℝ)) (hb : (0 : ℝ) < b) :
+    ((0 : ℝ) < a + b) ∧ (a + b ≥ b) := by
+  (constructor <;> first | ring1 | linarith | nlinarith | positivity | (field_simp <;> ring1))
+
+theorem _root_.ER.CSPRExamples.Inequalities.bounds : ∀ (a b c : Real), Eq c (HAdd.hAdd a b) → GE.ge a (0 : Real) → LT.lt (0 : Real) b → And (LT.lt (0 : Real) c) (GE.ge c b) := by
+  intro a b c hc ha hb
+  have e0 : c = a + b := by linear_combination hc
+  subst e0
+  have hg := _root_.ER.CSPRExamples.Inequalities.bounds_reduced a b (by exact ha) (by exact hb)
+  exact hg
+\end{leancode}
+
+\section{A quotient with a condition: \texttt{Nonlinear.quotient}}
+
+\begin{leancode}[Original]
+lemma quotient (x y : ℝ) (hx : x ≠ 0) (hy : y = x ^ 2) : y / x = x := by
+  subst hy
+  field_simp
+\end{leancode}
+\begin{leancode}[Generated]
+theorem _root_.ER.CSPRExamples.Nonlinear.quotient_reduced (x : ℝ) (hx : x ≠ (0 : ℝ)) :
+    (x ^ 2) * (x)⁻¹ = x := by
+  (field_simp <;> ring1)
+
+theorem _root_.ER.CSPRExamples.Nonlinear.quotient : ∀ (x y : Real), Ne x (0 : Real) → Eq y (HPow.hPow x (2 : Nat)) → Eq (HDiv.hDiv y x) x := by
+  intro x y hx hy
+  have e0 : y = x ^ 2 := by linear_combination hy
+  subst e0
+  have hg := _root_.ER.CSPRExamples.Nonlinear.quotient_reduced x (by exact hx)
+  exact hg
+\end{leancode}
+A \code{lemma} is a theorem for CSPR. The division $y/x$ stays a Lean
+division, $x^2\,\linv(x)$, and is not cancelled to $x$. The reduced statement
+happens to be true even at $x = 0$ ($0^2 \cdot 0^{-1} = 0$), but CSPR does not
+reason about this; \code{hx} is kept because it is a hypothesis of the
+original, and \code{field\_simp} uses it to clear the inverse.
+
+\section{An unsupported file}
+
+\file{examples/cspr/Unsupported.lean} contains a theorem over \code{ℕ}, an
+existential conclusion, a disjunctive hypothesis, a function binder and an
+integer binder. Each is reported with its reason, for example
+\begin{codebox}{grey}
+\begin{Verbatim}
+CSPRExamples.Unsupported.natural (unsupported): binder `n` has type `ℕ`, only ℝ variables and hypotheses are supported
+CSPRExamples.Unsupported.disjunction (unsupported): hypothesis `h`: disjunction `x = 1 ∨ x = 2` is not supported
+\end{Verbatim}
+\end{codebox}
+The definition \code{double} and the \code{example} are not theorems and do
+not appear in the report.

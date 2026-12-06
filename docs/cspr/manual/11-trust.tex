@@ -1,0 +1,103 @@
+\chapter{Trust model and soundness}\label{ch:trust}
+
+\section{What a \texttt{reduced} outcome guarantees}
+
+\begin{theorem}[Guarantee of a verified outcome]\label{thm:guarantee}
+If CSPR reports \code{N} as \code{reduced} or \code{shortened}, then, assuming
+the Lean kernel, the pinned Mathlib and the four criteria checks are
+correct:
+\begin{enumerate}
+\item the file \file{Foo\_Reduced.lean}, which imports only the imports of
+  \file{Foo.lean}, compiles with warnings as errors (C1);
+\item in the check file, the generated text of \code{ER.N}, elaborated after
+  the original text, has a type definitionally equal to the type of \code{N},
+  and its proof depends on no axiom outside those of \code{N} and not on
+  \code{sorryAx} (C2, C3);
+\item the generated text contains no construct of \cref{sec:c4} (C4).
+\end{enumerate}
+\end{theorem}
+
+Python code is outside this guarantee in the following precise sense. The
+extraction, the translation, the reduction, the coefficients, the tactic
+choices and the emitted text can all be wrong without making a false report
+possible: any error leads to a Lean rejection and hence to \code{failed} or
+\code{no-improvement}. What Python must get right for the guarantee itself is
+small:
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}L{48mm}Y@{}}
+\toprule
+Python component & Why it matters, and why it is safe \\
+\midrule
+acceptance only in an error-free round & A theorem is accepted only after a round in which both files compiled with exit status $0$ and no error at all; mis-attributing an error to the wrong theorem can only remove theorems. \\
+\code{parse\_axioms} and the subset test & A missing or unparsable report rejects the theorem; the test is a plain set inclusion. \\
+\code{forbidden\_constructs} & A word-level scan of text that CSPR generates itself from a small vocabulary (\cref{sec:c4}). \\
+writing the outputs & The files written are exactly the texts that were compiled in the accepting round. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Threats and mitigations}
+
+\begin{longtable}{@{}p{45mm}p{100mm}@{}}
+\toprule
+Threat & Mitigation \\
+\midrule
+\endhead
+SymPy cancels $x/x$ or simplifies under its partial division & \code{LeanInv} is opaque except where Lean agrees (\cref{sec:semantics}). Even without it Lean would reject the certificate. \\
+Division by a coefficient that may be zero & The core accepts a step only with complete coverage; the certificate proves $c \neq 0$ from the context. \\
+Restated statement means something else outside the file (notation, short names) & Printing with \code{pp.fullNames}, \code{pp.numericTypes}, \code{pp.notation false} (\cref{sec:restatable}); C2 compares types. \\
+Unknown name silently becomes a variable (\code{autoImplicit}) & Every generated part sets \code{autoImplicit false}. \\
+Generated name lands inside an open namespace of the original & All generated names start with \code{\_root\_}. \\
+A certificate proves a weaker statement & C2: \code{@N = @ER.N} type-checks only for definitionally equal types. \\
+A proof uses \code{sorry} or new axioms & C3 (axiom subset, \code{sorryAx} rejected) and C4. \\
+A tactic that trusts the compiler (\code{native\_decide}) or disables checking & C4 scanner; only the five generated options are allowed. \\
+Wrong Lean or Mathlib version & Environment audit of the core; toolchain and revision are recorded in every report. \\
+The reduced file secretly depends on the original & It does not import the original, and C1 compiles it alone. \\
+The original is modified & It is only read; outputs never overwrite it (checked). \\
+\bottomrule
+\end{longtable}
+
+\section{Residual risks}\label{sec:residual}
+
+Two properties that one may expect of a certificate are \emph{not} fully
+established by C1--C4. Neither has been observed in the examples or the
+benchmark; both are recorded here so that the guarantee is not overstated.
+
+\paragraph{1. Binder information and names.} As shown in \cref{sec:rfl},
+definitional equality ignores whether a binder is explicit or implicit, and
+its name. C2 therefore does not prove that \code{ER.N} can replace \code{N}
+at call sites that rely on the binder information. CSPR's restated text
+preserves binder information because it is Lean's own printing of the type;
+an additional structural comparison would make this a checked property.
+
+\paragraph{2. Two elaborations of the same text.} The approved design
+specifies a check file that \emph{imports} \file{Foo} and
+\file{Foo\_Reduced}. The implementation instead builds a self-contained check
+file: the original text followed by the generated text (the temporary files
+are not modules of the Lean project, so they cannot be imported without
+building them). Consequently the certificate is elaborated twice: in
+\file{Foo\_Reduced.lean} (C1) and in the check file after the original (C2,
+C3). C2 is evaluated on the second elaboration. The two agree whenever the
+original file does not change how the generated text elaborates. Full names,
+disabled notation, \code{autoImplicit false} and \code{\_root\_} remove the
+known ways in which it could. A remaining theoretical way is a type-class
+instance declared by the original file (globally or locally) that would be
+found for the generated text in the check file but not in the reduced file;
+instance arguments are not printed in the restated text. Making the check
+import the compiled reduced file, or extracting the type of \code{ER.N} from
+the reduced file and comparing it with the type of \code{N}, would close this
+gap. The deviation from the design and the proposed fix are listed as open
+points in \cref{sec:limitations}.
+
+\section{What CSPR does not claim}
+
+\begin{itemize}
+\item That a reduced proof is shorter, faster or nicer: the metrics show the
+  opposite in most cases (\cref{ch:results}).
+\item That \code{no-improvement} means no improvement exists: the tactic list
+  and the greedy choice of eliminations are incomplete.
+\item That the original theorem is correct: CSPR assumes the original file
+  compiles and only relates the generated text to it.
+\item Anything about theorems outside the fragment.
+\end{itemize}

@@ -1,0 +1,158 @@
+\chapter{Measured results and limitations}\label{ch:results}
+
+\section{Benchmark}
+
+The committed benchmark (\file{examples/cspr/benchmark/benchmark.md})
+covers 27 files with 108 theorems: the 10 synthetic example files of
+\file{examples/cspr/} (27 theorems) and 17 files of Mathlib's
+\file{Archive/Imo} (81 theorems), copied unchanged from the pinned Mathlib
+revision under the Apache-2.0 licence (provenance in
+\file{examples/cspr/external/PROVENANCE.md}). Every file was run in every
+mode: 81 runs, no file errors, about 13 minutes in total.
+
+\begin{table}[ht]
+\centering
+\caption{Outcomes by mode (27 files, 108 theorems per mode).}\label{tab:bench}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Mode & reduced & shortened & no-improvement & unsupported & limit & failed & seconds \\
+\midrule
+reduce  & 19 & 0 & 22 & 67 & 0 & 0 & 273 \\
+shorten &  0 & 2 & 39 & 67 & 0 & 0 & 223 \\
+both    & 18 & 2 & 21 & 67 & 0 & 0 & 286 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.15mm,y=8mm]
+  \def\bar#1#2#3#4#5#6{% y, reduced, shortened, noimp, unsupported, label
+    \fill[good!70] (0,#1) rectangle ++(#2,0.6);
+    \fill[accent!60] (#2,#1) rectangle ++(#3,0.6);
+    \fill[grey!35] ({#2+#3},#1) rectangle ++(#4,0.6);
+    \fill[bad!35] ({#2+#3+#4},#1) rectangle ++(#5,0.6);
+    \node[anchor=east,font=\sffamily\small] at (-1,#1+0.3) {#6};}
+  \bar{2}{19}{0}{22}{67}{reduce}
+  \bar{1}{0}{2}{39}{67}{shorten}
+  \bar{0}{18}{2}{21}{67}{both}
+  \foreach \x in {0,20,...,100} {\draw[grey] (\x,-0.1) -- ++(0,-0.15) node[below,font=\sffamily\scriptsize]{\x};}
+  \draw[grey] (0,-0.1) -- (108,-0.1);
+  \node[font=\sffamily\scriptsize,anchor=north] at (54,-0.75) {theorems};
+  \matrix[anchor=west,column sep=3mm,font=\sffamily\scriptsize] at (0,3.3) {
+    \fill[good!70] (0,0) rectangle (3mm,2mm); & \node{reduced}; &
+    \fill[accent!60] (0,0) rectangle (3mm,2mm); & \node{shortened}; &
+    \fill[grey!35] (0,0) rectangle (3mm,2mm); & \node{no-improvement}; &
+    \fill[bad!35] (0,0) rectangle (3mm,2mm); & \node{unsupported}; \\
+  };
+\end{tikzpicture}
+\caption{Outcomes per mode; limit and failed are zero.}
+\label{fig:bench}
+\end{figure}
+
+\subsection{What became smaller, and what larger}
+
+Summed over the verified theorems of each mode:
+
+\begin{table}[ht]
+\centering
+\caption{Totals before $\to$ after over the verified theorems.}\label{tab:totals}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Mode & theorems & variables & hypotheses & proof lines & proof bytes & heartbeats \\
+\midrule
+reduce  & 19 & $48 \to 19$ & $36 \to 7$  & $35 \to 134$ & $321 \to 4144$ & $2645 \to 5611$ \\
+shorten &  2 & $5 \to 5$   & $4 \to 4$   & $5 \to 4$    & $51 \to 69$    & $213 \to 755$ \\
+both    & 20 & $50 \to 23$ & $38 \to 11$ & $37 \to 130$ & $352 \to 3990$ & $2732 \to 6093$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The reductions remove 60\,\% of the variables and 81\,\% of the hypotheses
+of the theorems they apply to, and the statements become correspondingly
+simpler. The proofs do not: the reduced theorem plus its certificate is about
+four times as long in lines and about thirteen times in bytes, and Lean
+spends about twice the heartbeats. Of the 41 verified improvements over all
+modes, 37 have a longer proof than the original. This is the expected cost of
+a certificate that replays every elimination step, and of restating the
+original statement without notation. The value of a \code{reduced} outcome
+is the smaller statement, not a smaller proof.
+
+\subsection{External files}
+
+None of the 81 theorems of the 17 Archive files was improved: 61 are
+unsupported and 20 are supported but have nothing to eliminate (no equation
+hypothesis defines a variable) and no shorter proof was found. The
+unsupported reasons, counted once per theorem over all 108 theorems:
+
+\begin{center}
+\begin{tabular}{@{}rl@{}}
+\toprule
+Theorems & Reason \\
+\midrule
+31 & binder of a type other than \code{ℝ} (functions, \code{ℕ}, \code{ℤ}, \ldots) \\
+16 & conclusion is a logical equivalence \code{↔} \\
+ 9 & hypothesis is another proposition (membership, user predicates, \ldots) \\
+ 3 & conclusion is an existential quantifier \\
+ 1 each & negation; other proposition; relation over another type (conclusion); \\
+        & disjunction; implication; relation over another type (hypothesis); \\
+        & private theorem; universe-polymorphic theorem \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Competition problems are typically stated with functions, natural numbers and
+equivalences; this benchmark therefore mainly measures the boundary of the
+fragment.
+
+\section{Limitations}\label{sec:limitations}
+
+\subsection{Of the method}
+
+\begin{itemize}
+\item Only top-level statements over \code{ℝ}; no analysis inside proofs.
+\item Greedy, singleton eliminations in a fixed order; no search over
+  elimination orders, no simultaneous (block) eliminations, no case splits on
+  degenerate coefficients.
+\item A nonzero condition must occur literally (or follow from a strict
+  inequality in its literal form); no reasoning such as $q^2+1 \neq 0$.
+\item Inequalities are transported, never combined; no synthesis of
+  nonnegativity certificates.
+\item The goal tactic list is fixed; \code{no-improvement} is not a proof that
+  no improvement exists.
+\item Statements that mention definitions of the original file cannot be
+  restated without importing it; Lean rejects the restatement
+  (``Unknown identifier'') and the theorem is \code{no-improvement} or
+  \code{failed}.
+\item Certificates are long (\cref{tab:totals}); restated statements are
+  printed without notation and are hard to read.
+\end{itemize}
+
+\subsection{Open points}
+
+\begin{enumerate}
+\item \textbf{C2 and binder information} (\cref{sec:rfl,sec:residual}).
+  The design states that C2 compares implicit arguments; definitional
+  equality does not. Proposed: compare the binder information of
+  \code{N} and \code{ER.N} explicitly (for example in the extractor run on the
+  check file), or document C2 as a comparison of propositions only.
+\item \textbf{Self-contained check file} (\cref{sec:residual}). The design
+  specifies a check file importing \file{Foo} and \file{Foo\_Reduced}; the
+  implementation elaborates the generated text a second time after the
+  original. Proposed: compare the elaborated type of \code{ER.N} in the
+  reduced file with the type of \code{N}, or build both as modules and import
+  them.
+\item \textbf{Fragment extensions} with the largest effect on the benchmark:
+  non-real binders kept unchanged with their applications as atoms (31
+  theorems), \code{↔} conclusions (16), opaque hypotheses carried over
+  unchanged (9).
+\end{enumerate}
+
+\section{Validation record}
+
+On 5--6 December 2026, at the revision of this manual: 422 Python tests
+passed and 8 optional adapter tests were skipped
+(\code{pytest -m 'not lean'}); 127 Lean tests passed in 987\,s
+(\code{EQUIREDUCE\_REQUIRE\_LEAN=1 pytest -m lean}); Ruff, the formatter
+check, mypy and the Sphinx build passed. Detailed logs are kept locally in
+\file{logs/} (not part of the repository).

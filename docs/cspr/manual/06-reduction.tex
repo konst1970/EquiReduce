@@ -1,0 +1,158 @@
+\chapter{Stage R: translation and reduction}\label{ch:reduction}
+
+\section{Translation to SymPy}
+
+\code{translate\_statement} (\file{translate.py}) maps a supported
+\code{TheoremStatement} to a \code{Translation}:
+\begin{itemize}
+\item every real binder becomes a SymPy symbol with \code{real=True}, named
+  after the binder; duplicate names (shadowing) get the suffix
+  \code{\_<index>}, and primes are added until the name is unique;
+\item every atom becomes a real symbol \code{atom<id>} (made unique the same
+  way);
+\item every hypothesis becomes a \code{SymFormula}: a \code{SymRelation}
+  (operator, left, right) or a \code{SymConjunction};
+\item terms are translated as in \cref{sec:semantics}: $+,-,\cdot$, unary
+  minus and natural powers directly; division and inverse through
+  \code{LeanInv}.
+\end{itemize}
+Unsupported statements are not translated (\code{ValueError}).
+
+\section{Building the system}
+
+\code{reduce\_statement(theorem, options)} (\file{reduce.py}) prepares the
+input of the core:
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}L{32mm}Y@{}}
+\toprule
+Core input & Built from \\
+\midrule
+residuals & $l - r$ for every hypothesis that is a single equation $l = r$, named after the hypothesis binder. Equations inside a conjunction are \emph{not} residuals; they are treated as conditions. \\
+unknowns & eligible variables (not occurring in any atom) \\
+parameters & the other variables and all atom symbols \\
+conditions & every non-equation relation of the hypotheses (also parts of conjunctions) as SymPy \code{Ne}, \code{Le}, \code{Lt}, \code{Ge}, \code{Gt}, unless SymPy decides it to \code{true}/\code{false}; plus the derived conditions $\pm(a-b) \neq 0$ from strict inequalities \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+If the core rejects the system itself (for example an ill-formed condition),
+the note ``core rejected the system: \ldots'' is recorded and no variable is
+eliminated.
+
+\section{Choosing what to eliminate}
+
+\subsection{Candidate order}
+
+\begin{algo}{Candidate order}\label{alg:order}
+\item $L \gets [\,]$, $R \gets [\,]$
+\item \kw{for} each hypothesis that is a single equation $l = r$, in binder order:
+\item \ind \kw{if} $l$ is an eligible variable symbol \kw{then} append it to $L$
+\item \ind \kw{if} $r$ is an eligible variable symbol \kw{then} append it to $R$
+\item $O \gets$ the eligible variables not in $L \cup R$, in \emph{reverse} binder order
+\item \kw{return} $L \cdot R \cdot O$ with duplicates removed (first occurrence wins)
+\end{algo}
+
+The order encodes a simple preference: an equation that \emph{defines} a
+variable ($x = \ldots$) is the cheapest and most natural elimination, so such
+variables come first; later-bound variables are usually defined in terms of
+earlier ones, hence the reverse order for the rest.
+
+\subsection{Greedy acceptance}
+
+\begin{algo}{Reduction of one statement}\label{alg:reduce}
+\item $\mathit{accepted} \gets [\,]$; $\mathit{best} \gets$ none
+\item \kw{for} each candidate $v$ in the order of \cref{alg:order}:
+\item \ind $\mathit{trial} \gets \mathit{accepted} \cdot [v]$
+\item \ind $\mathit{res} \gets$ \code{reduce\_system}(system, candidates $=\mathit{trial}$, blocks disabled)
+\item \ind \kw{if} the core raised an error \kw{then} note it; \kw{continue}
+\item \ind \kw{if} not all of $\mathit{trial}$ are in $\mathit{res}$.reconstruction \kw{then continue}
+\item \ind \kw{if} $\mathit{res}$.coverage $\neq$ \code{complete} \kw{then} note ``$v$: elimination needs \ldots''; \kw{continue}
+\item \ind transport with $\mathit{res}$ (\cref{sec:transport}); measure the largest \code{count\_ops} of the reconstruction, transported hypotheses and conclusion
+\item \ind \kw{if} it exceeds \code{max\_expression\_ops} (default 500) \kw{then} note the limit; mark \emph{limited}; \kw{continue}
+\item \ind $\mathit{accepted} \gets \mathit{trial}$; $\mathit{best} \gets \mathit{res}$
+\item transport with $\mathit{best}$; read the eliminations from the singleton steps of $\mathit{best}$
+\item \kw{if} some variable was eliminated or some hypothesis dropped \kw{then} status $\gets$ \code{reduced}
+\item \kw{else if} limited \kw{then} status $\gets$ \code{limit} \kw{else} status $\gets$ \code{no-reduction}
+\end{algo}
+
+Each trial reruns the core on the whole set, so a candidate is accepted only
+if the \emph{combination} is still exact and unconditional. Blocks
+(simultaneous elimination of several variables through a linear subsystem)
+are disabled: every elimination is a singleton step with one residual and one
+coefficient, which is what the certificate (\cref{ch:emission}) can replay
+step by step.
+
+The result is a \code{StatementReduction} holding the eliminations
+(variable, hypothesis used, value), the kept variables, the kept and dropped
+hypotheses, the transported conclusion, the derived conditions, the core
+result, notes, and simple counts.
+
+\subsection{What the core checks}
+
+For every trial the core (\code{reduce\_system}) performs the elimination,
+replays its own certificate with \code{verify\_certificate} and raises an
+error if the replay fails, and computes the additional conditions: guards
+$c_j \neq 0$ (and denominator guards) that are not among the input
+conditions after substitution. Coverage is \code{complete} exactly when no
+additional condition is needed. This is the discipline ``divide only under a
+nonzero condition present among the hypotheses''.
+
+\begin{example}[The nonzero discipline]
+For the statement \code{(q z : ℝ) (h : q * z = 3) : q * z = 3} (built directly
+as IR in the tests) both trials are rejected, and the reduction records
+\begin{Verbatim}
+status: no-reduction
+notes:  z: elimination needs Ne(q, 0)
+        q: elimination needs Ne(z, 0)
+\end{Verbatim}
+Adding a hypothesis \code{q ≠ 0}, \code{0 < q} or \code{q > 0} makes the
+elimination $z = 3/q$ complete; \code{0 ≤ q} does not (test
+\code{test\_strict\_inequalities\_and\_ne\_justify\_a\_pivot}). In
+\code{Pivot.without\_condition (hz : q * z = r)} the variable $r$ is
+eliminated instead, with coefficient $-1$, which needs no condition.
+\end{example}
+
+\begin{remark}[Inverses in reconstructions]
+A reconstruction $-\rho/c$ with a symbolic coefficient $c$ is computed by the
+core with SymPy's own division, e.g.\ $z = 3\,q^{-1}$. This is the genuine
+inverse, valid because $c \neq 0$ is a hypothesis; Lean's \code{q⁻¹} agrees
+with it there. Divisions written in the \emph{statement} remain
+\code{LeanInv} and are never cancelled.
+\end{remark}
+
+\section{Transport and the numeric test}
+
+Transport substitutes the reconstruction into every hypothesis that was not
+used by a step and into the conclusion (\code{xreplace}, simultaneous). A
+transported hypothesis that is a single relation is dropped when
+$\operatorname{expand}(l - r)$ is a rational number for which the relation is
+true. Conjunctions are never dropped. A numerically false hypothesis is kept.
+
+\section{Limits}
+
+\begin{description}
+\item[\code{max\_expression\_ops}] (default 500) The largest
+  \code{sympy.count\_ops} of any reconstruction value or any side of a
+  transported formula. A trial above the limit is skipped; if this prevented
+  every reduction the status is \code{limit}. The default was calibrated on
+  the synthetic set in stage S2; no example comes close to it.
+\item[Lean timeout] (default 240\,s) Applies to every Lean run
+  (extraction, probe, reduced, check, metrics). A timeout aborts the file
+  with an error.
+\end{description}
+
+\section{Outcomes of this stage}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}L{44mm}Y@{}}
+\toprule
+\code{StatementReduction.status} & Meaning and final outcome \\
+\midrule
+\code{reduced} & at least one variable eliminated or hypothesis dropped; continues to emission \\
+\code{no-reduction} & nothing could be eliminated; outcome \code{no-improvement} in mode \code{reduce} (reason ``nothing can be eliminated'') \\
+\code{limit} & every possible elimination exceeded the size limit; outcome \code{limit} \\
+\code{unsupported} & outside the fragment; outcome \code{unsupported} with the extractor's reason \\
+\bottomrule
+\end{tabularx}
+\end{center}

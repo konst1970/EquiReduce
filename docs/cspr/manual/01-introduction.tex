@@ -1,0 +1,122 @@
+\chapter{Introduction}\label{ch:intro}
+
+\section{What CSPR does}
+
+Mathematical statements in formal libraries often carry auxiliary variables
+that are fixed by equations among the hypotheses:
+\[
+  \forall\,a\,x\,y\,z\,w : \R,\quad x = a+1 \to y = 2x \to z = y+3 \to
+  w = 3z-4 \to w = 6a+11 .
+\]
+Four of the five variables are determined by $a$; the theorem says no more
+than $\forall a : \R,\ 3(2(a+1)+3)-4 = 6a+11$. CSPR (\emph{Certified Symbolic
+Proof Reduction}) finds such redundancy automatically, states the smaller
+theorem in Lean, proves it, and proves the original theorem from it. Lean
+checks all of it.
+
+Given a Lean file \file{Foo.lean} that compiles in the pinned Lean project,
+CSPR produces:
+
+\begin{description}[style=nextline,leftmargin=3.2cm,labelwidth=3cm]
+\item[\file{Foo\_Reduced.lean}] the reduced theorems \code{ER.N\_reduced} and
+  the certificates \code{ER.N}. It has the imports of \file{Foo.lean} but does
+  not import \file{Foo.lean}, so it can replace it.
+\item[\file{Foo\_Check.lean}] the original text followed by the generated
+  text and, for every theorem, the line
+  \code{theorem ER.N\_check : @N = @ER.N := rfl} and the axiom reports of both
+  constants.
+\item[\file{report.json}] a machine-readable record: outcome of every
+  theorem, metrics before and after, eliminated variables, axioms, every Lean
+  compilation with its duration and exit status.
+\item[\file{report.md}] the same, readable.
+\end{description}
+
+\section{Design principles}
+
+\begin{enumerate}
+\item \textbf{Lean decides.} Python (SymPy and the EquiReduce core) only
+  proposes statements and proofs. A theorem is reported as improved only
+  when Lean accepts the generated files under the four criteria C1--C4
+  (\cref{sec:criteria}). Every Python-side step can be wrong without making a
+  wrong claim possible; it can only make an improvement impossible.
+\item \textbf{The original is read only.} The source file is copied into a
+  temporary directory for extraction and is never written.
+\item \textbf{Exact arithmetic.} Coefficients are rationals; decimals such as
+  \code{1.5} become $3/2$; no floating-point number appears anywhere.
+\item \textbf{Lean semantics, not textbook semantics.} Real division in Lean
+  is total ($x/0 = 0$). SymPy must not cancel $x/x$ to $1$. CSPR represents
+  every Lean inverse by an opaque function that SymPy cannot simplify
+  (\cref{sec:semantics}).
+\item \textbf{Divide only under a stated condition.} A variable is eliminated
+  through a coefficient $q$ only if $q$ is a nonzero numeral or $q \neq 0$
+  follows literally from the hypotheses.
+\item \textbf{Honest measurement.} Proof length, variable and hypothesis
+  counts and Lean heartbeats are measured before and after. A reduction that
+  makes the proof longer is reported as such; in the benchmark this is the
+  common case.
+\item \textbf{Explicit failure.} Statements outside the fragment get the
+  outcome \code{unsupported} with the reason; a Lean rejection gets
+  \code{failed} with the diagnostic; nothing is silently dropped.
+\end{enumerate}
+
+\section{Where CSPR sits in EquiReduce}
+
+EquiReduce is a library for exact reduction of equation systems with
+independently checked certificates. Its core, \code{reduce\_system}, takes a
+\code{System} of residuals $F(X,p) = 0$ with domain conditions and eliminates
+unknowns one at a time, returning a reconstruction $X = R(Z,p)$, the
+conditions the elimination needs, a coverage flag (\code{complete} when the
+user's conditions imply all of them) and a certificate replayed by
+\code{verify\_certificate}. CSPR is an extension package
+(\code{equireduce.cspr}) that turns Lean theorem statements into such systems
+and turns the results back into Lean. The core is reused unchanged
+(\cref{ch:reduction}).
+
+\section{Scope of the first iteration}
+
+\begin{itemize}
+\item Only statements of top-level theorems and lemmas; proof steps inside
+  bodies (\code{have}) are not analysed.
+\item Only the real numbers: variables of type \code{ℝ}, relations
+  \code{= ≠ ≤ < ≥ >} between real terms, conjunctions of them; every other
+  real-valued subterm is an opaque atom.
+\item No case splits on degenerate coefficients, no synthesis of
+  nonnegativity certificates for inequalities, no cross-file optimisation,
+  no automatic patching of the original source.
+\end{itemize}
+The approved design (\file{docs/cspr/design.tex}) fixes this scope; this
+manual documents the implementation that realises it.
+
+\section{How to read this manual}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}L{48mm}Y@{}}
+\toprule
+If you want to \ldots & read \\
+\midrule
+run CSPR on a file & \cref{ch:quickstart}, then \cref{ch:interface} \\
+understand the pipeline & \cref{ch:architecture} \\
+know why a result is correct & \cref{ch:mathematics,ch:verification,ch:trust} \\
+know why a theorem was not improved & \cref{ch:reduction,ch:synthesis}, outcome table in \cref{sec:outcomes} \\
+read or produce the JSON formats & \cref{ch:extraction}, \cref{app:formats} \\
+interpret the metrics & \cref{ch:metrics} \\
+see measured results & \cref{ch:results} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{note}[Provenance of the listings]
+Every listing of generated Lean text in this manual was produced by the
+implementation at the revision named on the title page, from the example
+files in \file{examples/cspr/}; listings are shortened only where marked with
+``\ldots''. Numbers in \cref{ch:results} come from the committed benchmark
+table \file{examples/cspr/benchmark/benchmark.md}.
+\end{note}
+
+\section{Conventions}
+
+Lean code is set in \code{monospace}. Mathematical variables are italic. For
+a theorem named \code{N}, the generated names are \code{ER.N\_reduced},
+\code{ER.N} and \code{ER.N\_check}; \code{ER} is the configurable namespace
+prefix. ``Binder'' means any argument of the theorem type, a real variable
+or a hypothesis. Binder indices count from $0$ in the order of the Lean type.

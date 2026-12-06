@@ -1,0 +1,126 @@
+\chapter{Stage P: proof synthesis}\label{ch:synthesis}
+
+A reduced statement needs a new proof, and the certificate needs small proofs
+for its bridges. CSPR does not try to predict which tactic Lean will accept.
+It writes, at every place where it is unsure, a \emph{choice site} listing
+alternatives, lets Lean try them all in one \emph{probe} compilation, and
+keeps in the final files only the alternative that worked.
+
+\section{Lines, parts and choice sites}
+
+A generated proof (\file{synthesize.py}) is a sequence of \code{Line}s; a
+line is a tuple of \emph{parts}; a part is either a string or a
+\code{Choice(alternatives)}. Choice sites are numbered consecutively across a
+candidate: first the sites of the reduced theorem, then those of the
+certificate. \code{render\_lines} produces three renderings of the same
+lines:
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}L{25mm}Y@{}}
+\toprule
+Rendering & Text of a site with alternatives $t_0,\dots,t_{s-1}$ \\
+\midrule
+probe & \code{first | ((t0); trace "ERSEL:p:k:0") | \ldots\ | ((ts-1); trace "ERSEL:p:k:s-1")}\newline
+  where $p$ is the candidate index in the probe file and $k$ the site number \\
+selected & the chosen alternative $t_j$ alone \\
+complete & \code{first | (t0) | \ldots\ | (ts-1)}, or $t_0$ alone if $s = 1$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\code{first} tries the alternatives left to right and commits to the first
+that succeeds; the \code{trace} after a successful tactic prints its tag as
+an information message. Lean's \code{--json} output contains one JSON object
+per message; \code{parse\_selections} collects every message whose
+\code{data} matches \verb|^ERSEL:(\d+):(\d+):(\d+)$| into
+$\text{candidate} \mapsto \text{site} \mapsto \{\text{alternatives used}\}$.
+
+\begin{algo}{Selection from a probe}\label{alg:selection}
+\item \kw{for} each site $k$ of a surviving candidate:
+\item \ind \kw{if} exactly one alternative $j$ was reported for $k$ \kw{then} select $j$
+\item \ind \kw{else} leave the site in its complete form \cmt{never reached, or several used}
+\end{algo}
+
+A site can report several alternatives when it is elaborated more than once,
+for example inside \code{<;>}. Keeping the complete \code{first | \ldots}
+form is then always correct, if longer. The final files are compiled again
+in full (\cref{ch:verification}), so a wrong selection could only cause a
+rejection, never a wrong claim.
+
+\section{The goal tactic list}
+
+The proof of a reduced theorem, and the new proof in mode \code{shorten},
+is one choice site with the alternatives
+\begin{enumerate}[label=\arabic*.]
+\setcounter{enumi}{-1}
+\item \code{linear\_combination $e_1$ * h$_1$ + \ldots} with exact
+  coefficients (\cref{sec:lincomb}), only if they exist and are non-empty;
+\item \code{ring1};
+\item \code{(field\_simp <;> ring1)};
+\item \code{linarith};
+\item \code{nlinarith};
+\item \code{positivity};
+\item \code{(norm\_num; done)};
+\item \code{(constructor <;> first | ring1 | linarith | nlinarith | positivity | (field\_simp <;> ring1))}
+  for conjunctions.
+\end{enumerate}
+The order is that of the approved design: exact coefficients first, ring
+normalisation next, then the arithmetic decision procedures. In mode
+\code{reduce} the reduced theorem has only its kept hypotheses in context, so
+\code{linear\_combination} rarely applies there (the equations were
+eliminated); it is the main candidate in mode \code{shorten}, where all
+hypotheses are present and the coefficients come from the division by the
+original equations, with the variables of the reduction ordered first.
+
+\section{Bridges}\label{sec:bridges}
+
+The certificate must pass each kept hypothesis to the reduced theorem and
+must turn the reduced conclusion into the original goal. After the
+substitutions, the Lean context holds the original hypotheses with the
+eliminated variables replaced, \emph{in Lean's syntactic form}; the reduced
+theorem expects the SymPy-normalised form. The two are equal up to ring
+normalisation, but not always syntactically. Every such step is a choice
+site:
+\begin{center}
+\code{exact h} $\;\mid\;$ \code{linear\_combination h} $\;\mid\;$
+\code{convert h using 2 <;> ring1} $\;\mid\;$
+\code{convert h using 3 <;> ring1} $\;\mid\;$
+\code{linarith [h]} $\;\mid\;$ \code{nlinarith [h]}
+\end{center}
+\code{exact} covers syntactic equality, \code{linear\_combination} equations
+equal up to ring normalisation, \code{convert \ldots\ using n <;> ring1}
+relations whose sides are ring-equal at depth 2 or 3, \code{linarith} and
+\code{nlinarith} inequalities that differ by a rearrangement.
+
+\section{An example probe}
+
+For \code{Pivot.with\_condition} (\cref{sec:derivations}) the probe text is
+
+\begin{leancode}[Probe text of one candidate (generated; candidate 0)]
+theorem _root_.ER.CSPRExamples.Pivot.with_condition_reduced (q : ℝ) (z : ℝ) (hq : q ≠ (0 : ℝ)) :
+    q * z * (q)⁻¹ = z := by
+  first | ((ring1); trace "ERSEL:0:0:0") | (((field_simp <;> ring1)); trace "ERSEL:0:0:1") | ((linarith); trace "ERSEL:0:0:2") | ((nlinarith); trace "ERSEL:0:0:3") | ((positivity); trace "ERSEL:0:0:4") | (((norm_num; done)); trace "ERSEL:0:0:5") | (((constructor <;> first | ring1 | linarith | nlinarith | positivity | (field_simp <;> ring1))); trace "ERSEL:0:0:6")
+theorem _root_.ER.CSPRExamples.Pivot.with_condition : ∀ (q r z y : Real), Ne q (0 : Real) → Eq (HMul.hMul q z) r → Eq y (HDiv.hDiv r q) → Eq y z := by
+  intro q r z y hq hz hy
+  have e0 : r = q * z := by linear_combination (-1 : ℝ) * hz
+  subst e0
+  have e1 : y = q * z * (q)⁻¹ := by linear_combination hy
+  subst e1
+  have hg := _root_.ER.CSPRExamples.Pivot.with_condition_reduced q z (by first | ((exact hq); trace "ERSEL:0:1:0") | ((linear_combination hq); trace "ERSEL:0:1:1") | ... )
+  first | ((exact hg); trace "ERSEL:0:2:0") | ((linear_combination hg); trace "ERSEL:0:2:1") | ...
+\end{leancode}
+
+Lean reports \code{ERSEL:0:0:1}, \code{ERSEL:0:1:0} and \code{ERSEL:0:2:0}:
+\code{ring1} fails on $qz\,q^{-1} = z$, \code{field\_simp <;> ring1}
+succeeds using \code{hq}; both bridges are closed by \code{exact}. The final
+text (\cref{sec:derivations}) keeps exactly these three alternatives.
+
+\section{Why a probe instead of sequential attempts}
+
+Compiling a file that imports Mathlib costs a few seconds of start-up per run
+(about 3.5--4\,s on the reference machine). One probe tries all alternatives
+of all theorems of a file in a single run, so the number of Lean runs per
+file is constant (probe, reduced, check, metrics, plus a re-run only when a
+theorem is rejected) instead of growing with the number of alternatives.
+Lean's \code{first} also stops at the first success, so the probe cost is the
+cost of the failing alternatives before it.

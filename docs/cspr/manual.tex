@@ -1,0 +1,181 @@
+% EquiReduce CSPR reference manual.
+% Build with XeLaTeX from this directory:  latexmk -xelatex manual.tex
+% The chapters live in manual/; every listing of generated Lean text in them
+% was produced by an actual run of the implementation (see the preface).
+\documentclass[10pt,a4paper,oneside]{report}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\usepackage[margin=23mm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs,tabularx,array,longtable,multirow}
+\usepackage{enumitem}
+\usepackage{fvextra}
+\usepackage{caption}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,shapes.geometric,
+  shapes.multipart,decorations.pathreplacing,matrix,chains,shadows}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+
+% ---------------------------------------------------------------- colours
+\definecolor{accent}{HTML}{176A79}
+\definecolor{accentlight}{HTML}{E3F1F3}
+\definecolor{lean}{HTML}{3D5A98}
+\definecolor{leanlight}{HTML}{E6ECF7}
+\definecolor{py}{HTML}{8A6D1D}
+\definecolor{pylight}{HTML}{F7F0DC}
+\definecolor{bad}{HTML}{A33A3A}
+\definecolor{badlight}{HTML}{F6E3E3}
+\definecolor{good}{HTML}{2F7A3E}
+\definecolor{goodlight}{HTML}{E3F3E6}
+\definecolor{grey}{HTML}{5F6368}
+\definecolor{greylight}{HTML}{F1F3F4}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,
+  pdftitle={EquiReduce CSPR reference manual},pdfauthor={EquiReduce project}}
+
+% ---------------------------------------------------------------- layout
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{4.5pt plus 1pt}
+\setlist{leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt}
+\captionsetup{font=small,labelfont=bf,format=hang}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% ---------------------------------------------------------------- code
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\file}[1]{\texttt{#1}}
+\fvset{fontsize=\small,breaklines=true,breakanywhere=false,
+  breaksymbolleft={\tiny\ensuremath{\hookrightarrow}},breakindent=2em}
+\tcbset{leanbase/.style={enhanced,breakable,colback=leanlight,colframe=lean,
+  boxrule=0.5pt,arc=1.5mm,left=2mm,right=2mm,top=1mm,bottom=1mm,
+  colbacktitle=lean,coltitle=white,fonttitle=\sffamily\bfseries\small}}
+\newenvironment{leancode}[1][]
+  {\VerbatimEnvironment\def\lctitle{#1}%
+   \ifx\lctitle\empty\begin{tcolorbox}[leanbase]\else
+     \begin{tcolorbox}[leanbase,title={#1}]\fi
+   \begin{Verbatim}}
+  {\end{Verbatim}\end{tcolorbox}}
+\DefineVerbatimEnvironment{LeanBox}{Verbatim}{}
+\newtcolorbox{codebox}[2][]{enhanced,breakable,colback=#2light,colframe=#2,
+  boxrule=0.5pt,arc=1.5mm,left=2mm,right=2mm,top=1mm,bottom=1mm,
+  fonttitle=\sffamily\bfseries\small,#1}
+\newtcolorbox{note}[1][Note]{enhanced,breakable,colback=accentlight,
+  colframe=accent,boxrule=0.5pt,arc=1.5mm,left=2mm,right=2mm,
+  title={#1},fonttitle=\sffamily\bfseries\small}
+\newtcolorbox{warn}[1][Caution]{enhanced,breakable,colback=badlight,
+  colframe=bad,boxrule=0.5pt,arc=1.5mm,left=2mm,right=2mm,
+  title={#1},fonttitle=\sffamily\bfseries\small}
+
+% ---------------------------------------------------------------- maths
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\crefname{algo}{Algorithm}{Algorithms}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\inv}[1]{#1^{-1}}
+\newcommand{\linv}{\operatorname{inv}}
+\newcommand{\sem}[1]{[\![#1]\!]}
+\newcommand{\ER}{\mathrm{ER}}
+\newcommand{\vars}{\operatorname{vars}}
+\newcommand{\Ops}{\operatorname{ops}}
+\DeclareMathOperator{\lc}{lc}
+
+% ---------------------------------------------------------------- pseudocode
+% No algorithm package is installed in the reference TeX distribution, so
+% algorithms are typeset as numbered boxes with a small set of macros.
+\newcounter{algo}[chapter]
+\renewcommand{\thealgo}{\thechapter.\arabic{algo}}
+\newenvironment{algo}[1]
+  {\refstepcounter{algo}\begin{tcolorbox}[enhanced,breakable,colback=greylight,
+     colframe=grey,boxrule=0.5pt,arc=1.5mm,left=3mm,right=2mm,
+     title={Algorithm \thealgo\quad #1},fonttitle=\sffamily\bfseries\small]
+   \small\begin{enumerate}[label=\arabic*:,leftmargin=2.2em,itemsep=1pt]}
+  {\end{enumerate}\end{tcolorbox}}
+\newcommand{\kw}[1]{\textbf{#1}}
+\newcommand{\cmt}[1]{\hfill{\color{grey}\footnotesize\textit{#1}}}
+\newcommand{\ind}{\hspace*{1.4em}}
+
+% ---------------------------------------------------------------- TikZ styles
+\tikzset{
+  >={Stealth[length=2.2mm]},
+  box/.style={draw,rounded corners=2pt,align=center,inner sep=4pt,
+    font=\sffamily\small,minimum height=8mm},
+  leanbox/.style={box,fill=leanlight,draw=lean},
+  pybox/.style={box,fill=pylight,draw=py},
+  filebox/.style={draw,fill=white,align=center,font=\ttfamily\footnotesize,
+    inner sep=3pt,rectangle,drop shadow={opacity=0.25,shadow xshift=1pt,shadow yshift=-1pt}},
+  okbox/.style={box,fill=goodlight,draw=good},
+  failbox/.style={box,fill=badlight,draw=bad},
+  greybox/.style={box,fill=greylight,draw=grey},
+  flow/.style={->,thick,draw=grey},
+  lbl/.style={font=\sffamily\scriptsize,text=grey},
+}
+
+\title{\textbf{EquiReduce CSPR}\\[4pt]
+  \Large Certified Symbolic Proof Reduction\\[2pt]
+  \large Reference manual: concepts, mathematics, algorithms and implementation}
+\author{EquiReduce project}
+\date{6 December 2026\\[2pt]\small Implementation state: branch \code{RH1},
+  stages S0--S5 complete\\Lean 4.36.0, Mathlib \code{fc4f59e5}, SymPy 1.14}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+CSPR reads a Lean~4 file, extracts the statements of its top-level theorems
+over the real numbers, removes variables and hypotheses that exact algebra
+can eliminate, and writes a separate Lean file with reduced theorems and
+\emph{certificates}: proofs of the original statements obtained from the
+reduced ones. A second generated file proves, by \code{rfl}, that every
+certificate has exactly the type of the original theorem. The original file
+is never modified. Python proposes; Lean decides: a result is reported as an
+improvement only if Lean compiles both generated files, the type equality
+holds, the certificate uses no axiom beyond those of the original, and the
+generated text contains no construct that weakens kernel checking.
+
+This manual describes CSPR completely: the supported fragment and its
+semantics, the mathematics of elimination and transport with proofs of
+soundness, every algorithm of the pipeline, the Lean extractor, the formats
+of all files, the verification protocol, metrics and modes, the trust model,
+the command line and Python interfaces, the test suite, measured results and
+known limitations.
+\end{abstract}
+
+\tableofcontents
+
+\input{manual/01-introduction}
+\input{manual/02-quickstart}
+\input{manual/03-architecture}
+\input{manual/04-mathematics}
+\input{manual/05-extraction}
+\input{manual/06-reduction}
+\input{manual/07-synthesis}
+\input{manual/08-emission}
+\input{manual/09-verification}
+\input{manual/10-metrics}
+\input{manual/11-trust}
+\input{manual/12-interface}
+\input{manual/13-results}
+\appendix
+\input{manual/A-formats}
+\input{manual/B-examples}
+\input{manual/C-glossary}
+
+\end{document}

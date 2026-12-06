@@ -1,0 +1,108 @@
+\chapter{File formats}\label{app:formats}
+
+All JSON documents are UTF-8, pretty-printed, and carry a format name and a
+version. Readers must reject unknown versions.
+
+\section{Extraction document (\texttt{equireduce-cspr-extract}, version 1)}
+
+\begin{longtable}{@{}p{42mm}p{25mm}p{78mm}@{}}
+\toprule
+Field & Type & Meaning \\
+\midrule
+\endhead
+\code{format} & string & \code{"equireduce-cspr-extract"} \\
+\code{version} & integer & \code{1} \\
+\code{lean\_version} & string & Lean's version string \\
+\code{theorems} & array & one entry per theorem, sorted by line, then name \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Theorem entry}} \\
+\code{name} & string & full user-facing name \\
+\code{line}, \code{column} & integers & start of the declaration (line from 1, column in code points from 0) \\
+\code{end\_line}, \code{end\_column} & integers & end of the declaration \\
+\code{status} & string & \code{supported} or \code{unsupported} \\
+\code{reason} & string / null & first reason if unsupported, else \code{null} \\
+\code{type\_text} & string & type printed with notation (for humans; may be empty if unsupported) \\
+\code{statement\_text} & string & restatable type (\cref{sec:restatable}); may be empty if unsupported \\
+\code{binders} & array & binders in order \\
+\code{conclusion} & formula / null & \code{null} if unsupported \\
+\code{atoms} & array & atom table \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Binder}} \\
+\code{name} & string & binder name, macro scopes erased \\
+\code{binder\_info} & string & \code{default}, \code{implicit}, \code{strict\_implicit}, \code{inst\_implicit} \\
+\code{kind} & string & \code{real}, \code{hypothesis}, \code{other} \\
+\code{type\_text} & string & printed type \\
+\code{formula} & formula & hypotheses only, if analysed \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Formula}} \\
+\code{op} & string & \code{and}, \code{eq}, \code{ne}, \code{le}, \code{lt}, \code{ge}, \code{gt} \\
+\code{args} & array(2) & formulas for \code{and}, terms otherwise \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Term}} \\
+\code{\{op: var, binder\}} & & index of a real binder \\
+\code{\{op: num, num, den\}} & & rational in lowest terms, \code{den} $\ge 1$ \\
+\code{\{op: atom, id\}} & & index into the atom table \\
+\code{\{op, args\}} & & \code{add}, \code{sub}, \code{mul}, \code{div} (2 args); \code{neg}, \code{inv} (1 arg) \\
+\code{\{op: pow, args, exponent\}} & & one base, natural exponent \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Atom}} \\
+\code{id} & integer & $0, 1, 2, \ldots$ in order \\
+\code{text} & string & restatable Lean text \\
+\code{depends\_on} & array & indices of real binders occurring in the atom \\
+\bottomrule
+\end{longtable}
+
+\section{Report (\texttt{equireduce-cspr-report}, version 1)}
+
+\begin{longtable}{@{}p{42mm}p{103mm}@{}}
+\toprule
+Field & Meaning \\
+\midrule
+\endhead
+\code{format}, \code{version} & \code{"equireduce-cspr-report"}, \code{1} \\
+\code{source} & \code{path}, \code{sha256} of the original file \\
+\code{mode}, \code{namespace} & as requested \\
+\code{lean} & \code{toolchain\_version}, \code{mathlib\_revision} from the environment audit \\
+\code{outputs} & paths of \code{reduced} and \code{check} files, or \code{null} \\
+\code{compilations} & every Lean run: \code{purpose} (\code{probe}, \code{reduced}, \code{check}, \code{metrics}), \code{filename}, \code{seconds}, \code{returncode} \\
+\code{summary} & count of each outcome \\
+\code{theorems} & per theorem: \code{name}, \code{status}, \code{reason}, \code{candidate}, \code{before}, \code{after} (metrics objects or \code{null}), \code{eliminated\_variables}, \code{kept\_variables}, \code{kept\_hypotheses}, \code{dropped\_hypotheses} (names; filled for \code{reduce} candidates), \code{axioms}, \code{original\_axioms} \\
+\code{notes} & file-level notes (for example missing heartbeats) \\
+\bottomrule
+\end{longtable}
+
+An excerpt of an actual report (\file{LinearChain.lean}, mode \code{reduce}):
+\begin{codebox}[title=report.json (excerpt)]{grey}
+\begin{Verbatim}
+"compilations": [
+  {"purpose": "probe",   "filename": "LinearChain_Probe.lean",   "seconds": 3.539, "returncode": 0},
+  {"purpose": "reduced", "filename": "LinearChain_Reduced.lean", "seconds": 3.763, "returncode": 0},
+  {"purpose": "check",   "filename": "LinearChain_Check.lean",   "seconds": 3.752, "returncode": 0},
+  {"purpose": "metrics", "filename": "LinearChain_Metrics.lean", "seconds": 3.74,  "returncode": 0}
+],
+"theorems": [{
+  "name": "CSPRExamples.LinearChain.chain", "status": "reduced", "reason": null,
+  "candidate": "reduce",
+  "before": {"variables": 5, "hypotheses": 4, "proof_lines": 2,  "proof_bytes": 22,  "heartbeats": 196},
+  "after":  {"variables": 1, "hypotheses": 0, "proof_lines": 12, "proof_bytes": 406, "heartbeats": 455},
+  "eliminated_variables": ["x", "y", "z", "w"], "kept_variables": ["a"], ...
+}]
+\end{Verbatim}
+\end{codebox}
+
+\section{Benchmark (\texttt{equireduce-cspr-benchmark}, version 1)}
+
+\begin{longtable}{@{}p{42mm}p{103mm}@{}}
+\toprule
+Field & Meaning \\
+\midrule
+\endhead
+\code{format}, \code{version} & \code{"equireduce-cspr-benchmark"}, \code{1} \\
+\code{generated\_utc} & time of writing \\
+\code{lean} & toolchain and Mathlib revision \\
+\code{modes} & per mode: \code{files}, \code{theorems}, \code{outcomes} (count per outcome), \code{file\_errors}, \code{seconds} \\
+\code{theorems} & every theorem of every run: \code{file}, \code{theorem}, \code{mode}, \code{status}, \code{candidate}, \code{reason}, \code{before}, \code{after} \\
+\code{errors} & file-level errors: \code{file}, \code{mode}, \code{error} \\
+\code{unsupported\_reasons} & \code{reason} category and \code{count}, first mode only \\
+\bottomrule
+\end{longtable}

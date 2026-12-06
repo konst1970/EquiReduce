@@ -1,0 +1,179 @@
+\chapter{Stage C: emission of Lean text}\label{ch:emission}
+
+\file{emit.py} turns a \code{StatementReduction} into a \code{TheoremTexts}
+value --- the lines of the reduced theorem and of the certificate with their
+choice sites --- and renders the three files.
+
+\section{Names}
+
+\subsection{Declarations}
+
+For an original theorem with full name \code{N} (for example
+\code{CSPRExamples.Pivot.with\_condition}) and namespace prefix \code{ER}:
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Declaration & Lean name as written \\
+\midrule
+reduced theorem & \code{\_root\_.ER.N\_reduced} \\
+certificate & \code{\_root\_.ER.N} \\
+check & \code{\_root\_.ER.N\_check} \\
+original (in the check) & \code{\_root\_.N} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The \code{\_root\_} prefix makes every name absolute. In the check file the
+generated text follows the original text, which may end inside an open
+\code{namespace} or \code{section}; without \code{\_root\_}, the name would
+be placed inside that namespace and the original name might resolve to a
+different constant.
+
+\subsection{Binders}
+
+The certificate binds the original binders by \code{intro} under their
+original names when these are valid, free Lean identifiers. A name that is a
+keyword (\code{fun}, \code{at}, \code{from}, \ldots), contains characters
+that cannot start or continue an identifier, or repeats an earlier name is
+replaced by \code{v<i>} for variables and \code{h<i>} for hypotheses, with
+primes added until unique. Anonymous hypotheses of arrows reach the
+extractor under Lean's default name \code{a} (macro scopes erased); in
+\code{Declarations.curried}, \code{(x : ℝ) : x = 1 → ∀ y : ℝ, y = x → y = 1},
+the binders are \code{x, a, y, a}, and the certificate introduces them as
+\code{x a y h3}. If an atom depends on a variable whose
+name had to be changed, the theorem cannot be emitted (the atom text would
+refer to the old name) and the candidate fails with an \code{EmitError}.
+
+\section{Printing SymPy terms}
+
+\code{lean\_expr} prints a SymPy expression as a fully parenthesised real
+Lean term; \code{\_strip} removes one redundant outer pair for readability.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+SymPy & Lean \\
+\midrule
+symbol of a variable / atom & its binder name / \code{(<atom text>)} \\
+integer $n$ & \code{(n : ℝ)} \\
+rational $p/q$ & \code{((p : ℝ) / q)} \\
+$\linv(u)$ & \code{(u)⁻¹} \\
+sum, product & \code{(a + b + \ldots)}, \code{(a * b * \ldots)} in SymPy's order \\
+$u^{k}$, $k > 0$ & \code{(u \textasciicircum{} k)} \\
+$u^{-1}$, $u^{-k}$ & \code{(u)⁻¹}, \code{((u)⁻¹ \textasciicircum{} k)} \\
+anything else & \code{EmitError} \\
+\bottomrule
+\end{tabular}
+\end{center}
+Relations print with \code{= ≠ ≤ < ≥ >}; conjunctions as
+\code{(φ) ∧ (ψ)}.
+
+\section{The reduced theorem}
+
+\begin{leancode}[Shape]
+theorem _root_.ER.N_reduced (y1 : ℝ) ... (yk : ℝ) (hi : <H'_i>) ... :
+    <G'> := by
+  <choice: goal tactic list>
+\end{leancode}
+The kept variables come first, in their original order, then the kept
+hypotheses in their original order; implicit binders become explicit (the
+reduced theorem is new and has no callers). The proof is the goal choice of
+\cref{ch:synthesis}.
+
+\section{The certificate}\label{sec:cert-steps}
+
+\begin{algo}{Certificate lines}\label{alg:certificate}
+\item \code{intro} all binders, with the names of the previous section
+\item \kw{for} each elimination step $j$ (variable $z$, hypothesis $h$, value $R_j$, coefficient $c_j$):
+\item \ind \kw{if} $c_j$ is a rational number \kw{then}
+\item \ind\ind \code{have e$j$ : z = $R_j$ := by linear\_combination ($1/c_j$) * h} \cmt{coefficient omitted if $1/c_j = 1$}
+\item \ind \kw{else}
+\item \ind\ind \code{have n$j$ : $c_j$ ≠ 0 := by} choice of \code{assumption}, \code{exact ne\_of\_gt (by assumption)}, \code{exact ne\_of\_lt (by assumption)}, \code{positivity}
+\item \ind\ind \code{have e$j$ : z = $R_j$ := by} choice of \code{field\_simp; linear\_combination h}, \code{field\_simp; linear\_combination -h}, \code{linear\_combination ($c_j$)⁻¹ * h}, \code{field\_simp; linarith}, \code{field\_simp; nlinarith}
+\item \ind \code{subst e$j$}
+\item \code{have hg := ER.N\_reduced y1 \ldots\ yk (by <bridge h$_{i_1}$>) \ldots}
+\item \code{<bridge hg>}
+\end{algo}
+
+The values $R_j$ are the final reconstructions in the kept variables, and
+\code{subst} rewrites the eliminated variable everywhere, so after step $j$
+every hypothesis mentions only kept variables and the variables of later
+steps. \Cref{thm:sound} is exactly the argument this proof replays: each
+\code{have e$j$} is the step ``$f_j = 0$ and $c_j \neq 0$ imply
+$z_j = R_j$'', \code{subst} is the substitution $z := R$, the bridges are
+``$H_i(x) = H_i'(y)$'' and the final bridge is ``$G'(y) = G(x)$''.
+
+The statement of the certificate is \code{statement\_text} from the
+extractor (\cref{sec:restatable}), not a reconstruction: CSPR never prints
+the original statement itself.
+
+\section{Mode \texttt{shorten}}
+
+\code{emit\_shortened} produces only a certificate: \code{intro} and one goal
+choice over the original hypotheses, with \code{linear\_combination}
+coefficients computed from all equation hypotheses. In the probe the
+candidate is renamed \code{ER.N\_shortened} so that it can coexist with a
+\code{reduce} candidate of the same theorem.
+
+\section{The three files}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+    part/.style={draw,align=left,font=\ttfamily\scriptsize,inner sep=3pt,
+      text width=42mm,minimum height=5mm},
+    hdr/.style={font=\sffamily\small\bfseries}]
+  % Reduced
+  \node[hdr] (h1) {Foo\_Reduced.lean};
+  \node[part,fill=greylight,below=1mm of h1] (r1) {import \ldots\ (from Foo.lean)};
+  \node[part,fill=white,below=0pt of r1] (r2) {/-! header comment -/};
+  \node[part,fill=badlight,below=0pt of r2] (r3) {set\_option autoImplicit false\\set\_option linter.\ldots\ false (4)};
+  \node[part,fill=pylight,below=0pt of r3,minimum height=14mm] (r4) {for each verified theorem:\\\quad ER.N\_reduced\\\quad ER.N};
+  % Check
+  \node[hdr,right=22mm of h1] (h2) {Foo\_Check.lean};
+  \node[part,fill=greylight,below=1mm of h2,minimum height=12mm] (c1) {full text of Foo.lean\\(imports, theorems, \ldots)};
+  \node[part,fill=badlight,below=0pt of c1] (c2) {set\_option \ldots\ (same 5)};
+  \node[part,fill=pylight,below=0pt of c2] (c3) {same generated text};
+  \node[part,fill=goodlight,below=0pt of c3,minimum height=12mm] (c4) {for each theorem:\\\quad theorem ER.N\_check :\\\quad\quad @N = @ER.N := rfl\\\quad \#print axioms N, ER.N};
+  % Probe
+  \node[hdr,right=22mm of h2] (h3) {Foo\_Probe.lean};
+  \node[part,fill=greylight,below=1mm of h3] (p1) {import \ldots};
+  \node[part,fill=badlight,below=0pt of p1] (p2) {set\_option \ldots};
+  \node[part,fill=pylight,below=0pt of p2,minimum height=14mm] (p3) {every candidate, tagged:\\\quad first | ((t); trace "ERSEL:\ldots")\\\quad \ldots};
+  \node[lbl,below=1mm of p3,text width=42mm,align=left] {temporary; never written to the output directory};
+\end{tikzpicture}
+\caption{Layout of the generated files. The probe and the metrics file are
+compiled in a temporary directory only.}
+\label{fig:files}
+\end{figure}
+
+\paragraph{Imports.} \code{source\_imports} reads the header of the source:
+it skips whitespace, line comments and nested block comments (but stops at a
+module doc comment \code{/-!}), skips a \code{module} line, accepts
+\code{public}, \code{private} and \code{meta} modifiers and rewrites every
+import as a plain \code{import X}, valid in a non-module file. It stops at the
+first other line. The reduced file therefore has exactly the imports of the
+original and does not import the original.
+
+\paragraph{Options.} Every generated part starts with
+\begin{leancode}[]
+set_option autoImplicit false
+set_option linter.unusedVariables false
+set_option linter.unreachableTactic false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+\end{leancode}
+\code{autoImplicit false} turns unknown identifiers into errors
+(\cref{sec:restatable}). The four linters are switched off because the
+reduced file is compiled with warnings as errors (C1), and generated text
+legitimately contains unused binders (variables of the original statement
+that no longer occur) and, in complete choice sites, alternatives that are
+never reached. Linters do not affect kernel checking. The C4 scanner accepts
+exactly these five options (\cref{sec:c4}).
+
+\paragraph{Blocks.} While rendering, every theorem's text is recorded as a
+\code{Block(theorem, kind, start line, end line, candidate)} with kind
+\code{original}, \code{reduced}, \code{certificate} or \code{check}. Lean's
+error positions are mapped back to blocks to decide which theorem an error
+belongs to (\cref{ch:verification}).

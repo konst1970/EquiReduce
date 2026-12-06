@@ -1,0 +1,187 @@
+\chapter{Stage V: verification}\label{ch:verification}
+
+\section{Correctness criteria}\label{sec:criteria}
+
+A theorem \code{N} is reported as \code{reduced} or \code{shortened} only if
+all four criteria hold, each decided by Lean or by inspection of the
+generated text:
+
+\begin{description}[style=nextline]
+\item[C1 --- the reduced file compiles strictly]
+  \file{Foo\_Reduced.lean} compiles with \code{-DwarningAsError=true} and no
+  error. Since it does not import \file{Foo.lean}, its proofs use Mathlib
+  only.
+\item[C2 --- the certificate has the original type]
+  \file{Foo\_Check.lean} compiles, including
+  \code{theorem ER.N\_check : @N = @ER.N := rfl} (\cref{sec:rfl}).
+\item[C3 --- no new axioms]
+  \code{\#print axioms ER.N} lists a subset of the axioms of \code{N}, and
+  never \code{sorryAx}.
+\item[C4 --- no forbidden constructs]
+  The generated text contains none of \code{sorry}, \code{admit},
+  \code{native\_decide}, \code{axiom}, \code{unsafe}, \code{implemented\_by},
+  \code{extern}, \code{decide := true}, and no \code{set\_option} other than
+  the five generated options.
+\end{description}
+
+\section{The compilation protocol}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+    actor/.style={box,minimum width=24mm},
+    msg/.style={->,thick},
+    ret/.style={->,dashed,draw=grey},
+    note/.style={font=\sffamily\scriptsize,align=left,text=grey}]
+  \node[pybox,actor] (py) at (0,0) {verify.py};
+  \node[leanbox,actor] (ln) at (8.5,0) {lake env lean};
+  \draw[grey] (py.south) -- ++(0,-10.6);
+  \draw[grey] (ln.south) -- ++(0,-10.6);
+  \def\y{-1.0}
+  \draw[msg] (0,-1.0) -- node[above,font=\ttfamily\scriptsize]{Foo\_Probe.lean\quad --json} (8.5,-1.0);
+  \draw[ret] (8.5,-1.6) -- node[above,font=\sffamily\scriptsize]{errors per block; ERSEL tags} (0,-1.6);
+  \node[note,anchor=west] at (0.2,-2.15) {select alternatives; drop failed candidates;\\choose between reduce/shorten (cost order)};
+  \draw[msg] (0,-3.0) -- node[above,font=\ttfamily\scriptsize]{Foo\_Reduced.lean\quad -DwarningAsError=true} (8.5,-3.0);
+  \draw[ret] (8.5,-3.6) -- node[above,font=\sffamily\scriptsize]{errors $\to$ blocks (C1)} (0,-3.6);
+  \node[note,anchor=west] at (0.2,-4.1) {C4 scan before compiling};
+  \draw[msg] (0,-4.8) -- node[above,font=\ttfamily\scriptsize]{Foo\_Check.lean} (8.5,-4.8);
+  \draw[ret] (8.5,-5.4) -- node[above,font=\sffamily\scriptsize]{errors (C2); \#print axioms (C3)} (0,-5.4);
+  \node[note,anchor=west] at (0.2,-6.0) {any rejection: remove that theorem, render again,\\repeat Reduced and Check (at most $n+1$ rounds)};
+  \draw[msg] (0,-7.0) -- node[above,font=\ttfamily\scriptsize]{Foo\_Metrics.lean\quad --json} (8.5,-7.0);
+  \draw[ret] (8.5,-7.6) -- node[above,font=\sffamily\scriptsize]{Used $N$ heartbeats (per declaration)} (0,-7.6);
+  \node[note,anchor=west] at (0.2,-8.3) {write Foo\_Reduced.lean, Foo\_Check.lean\\(if any theorem verified), report.json, report.md};
+  \draw[decorate,decoration={brace,amplitude=5pt,mirror}] (-1.6,-2.8) -- (-1.6,-6.4) node[midway,left=6pt,note]{rounds};
+\end{tikzpicture}
+\caption{Lean runs for one file. Every run uses a fresh temporary directory
+and the project directory of the audited environment.}
+\label{fig:protocol}
+\end{figure}
+
+\code{verify\_reductions} (\file{verify.py}) proceeds as follows.
+
+\begin{enumerate}
+\item \textbf{Plans.} For every theorem: measure the original proof
+  (\cref{ch:metrics}); create the candidates of the mode (\code{reduce}:
+  if the reduction status is \code{reduced}; \code{shorten}: if the theorem
+  is supported). Reasons why a candidate does not exist are kept as
+  \emph{rejections} with a status (\code{no-improvement}, \code{limit},
+  \code{failed}).
+\item \textbf{Environment audit.} The EquiReduce core's
+  \code{audit\_lean\_environment} checks that the project's Lean toolchain
+  and Mathlib revision are the pinned (or an explicitly allowed) pair and
+  records both. If the audit fails and there is at least one candidate, the
+  file fails with \code{VerificationError}; without candidates the report is
+  still written, without heartbeats.
+\item \textbf{Probe} (\cref{sec:probe}).
+\item \textbf{Choice.} For each theorem, among its surviving candidates the
+  one with the smallest cost key is chosen (\cref{sec:modes}); a
+  \code{shorten} candidate must also be strictly shorter than the original.
+\item \textbf{Rounds.} Render the reduced file; run the C4 scanner (a hit
+  aborts the file: generated text must never contain such constructs); compile
+  strictly; map errors to blocks; remove every theorem with an error and
+  start the next round. Otherwise render and compile the check file the same
+  way; then parse the axiom reports and apply C3. A theorem that passes
+  everything is decided as \code{reduced} or \code{shortened}. Removal is
+  monotone, so at most $n+1$ rounds are needed for $n$ theorems.
+\item \textbf{Metrics.} Heartbeats of the original and the generated
+  declarations (\cref{sec:heartbeats}).
+\item \textbf{Outputs.} If at least one theorem is verified, write
+  \file{Foo\_Reduced.lean} and \file{Foo\_Check.lean}; always write the
+  reports. Writing over the source file is refused.
+\end{enumerate}
+
+\section{The probe}\label{sec:probe}
+
+The probe file contains every candidate of every theorem, tagged
+(\cref{ch:synthesis}), compiled non-strictly with \code{--json}. Each error
+message is located in a block. An error outside every generated block means
+that the generated header itself is broken; the file then fails with
+\code{VerificationError} (this is a defect of CSPR, not of a theorem). For a
+candidate with errors:
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}L{30mm}L{30mm}Y@{}}
+\toprule
+Candidate & first error in & Rejection \\
+\midrule
+\code{reduce} & reduced theorem & \code{no-improvement}: no tactic proved the reduced statement \\
+\code{reduce} & certificate & \code{failed}: certificate rejected by Lean \\
+\code{shorten} & --- & \code{no-improvement}: no tactic proved the statement \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The distinction matters. Not finding a proof of the reduced statement is a
+limitation of the tactic list. A certificate that Lean rejects, on the other
+hand, indicates that CSPR produced a wrong derivation, restatement or bridge,
+so it is reported as \code{failed} with the full diagnostic.
+
+\section{Locating errors}
+
+The reduced and check files are compiled without \code{--json};
+\code{parse\_errors} reads lines \code{path:line:col: error: message}
+(also \code{error(code):}) with their continuation lines. Every error is
+mapped to the block containing its line. In the check file an error in the
+\code{original} block means the original no longer compiles in this
+context; this aborts the file. An error outside all blocks in the reduced
+file aborts the file as well. A non-zero exit status without any parsed
+error also aborts: CSPR never guesses which theorem caused a failure.
+
+\section{Axiom reports}\label{sec:axioms}
+
+\code{\#print axioms X} prints either
+\code{'X' depends on axioms: [propext, Classical.choice, Quot.sound]} or
+\code{'X' does not depend on any axioms}. \code{parse\_axioms} reads both
+forms. In files of the module system, declarations generated after the
+original text are private to the check module, and Lean prints their names
+as \code{\_private.<module>.<n>.ER.N}; the prefix is removed before the
+comparison. A missing report for either constant rejects the theorem.
+
+C3 is a subset test: the certificate may use fewer axioms than the original
+(it usually does not use the same lemmas), never more. \code{sorryAx} is
+rejected even if the original used it.
+
+\section{The forbidden-construct scanner}\label{sec:c4}
+
+\code{forbidden\_constructs} scans each line of the generated text, with
+\code{--} comments removed, for the word pattern
+\begin{center}
+\verb!\b(sorry|admit|native_decide|axiom|unsafe|implemented_by|extern|decide := true)\b!
+\end{center}
+and for \code{set\_option} with any name other than \code{autoImplicit} and
+the four linters. The scanner runs on the reduced file before it is
+compiled. Since the check file consists of the original text (which the user
+supplied and which may legitimately contain anything Lean accepts) followed
+by the same generated text and the check lines, it is not scanned as a
+whole. The scanner is deliberately conservative: a theorem whose name
+contained \code{axiom} as a whole word would be refused; none of the
+benchmark files triggers it.
+
+\section{Outcomes}\label{sec:outcomes}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}L{28mm}Y@{}}
+\toprule
+Outcome & Meaning \\
+\midrule
+\code{reduced} & C1--C4 hold for the reduce candidate; the reduced statement has fewer variables or hypotheses. \\
+\code{shortened} & C1--C4 hold for the shorten candidate, and its proof is strictly shorter (lines, then bytes) than the original. \\
+\code{no-improvement} & Supported, but nothing smaller was found or proved: nothing to eliminate, no tactic proved the reduced statement, the new proof is not shorter, the original proof could not be measured. \\
+\code{unsupported} & Outside the fragment; the extractor's reason. \\
+\code{limit} & The expression-size limit prevented every reduction. \\
+\code{failed} & Lean rejected a certificate or a check, C3 failed, the axiom report was missing, or the text could not be emitted. The reason contains the Lean diagnostic (clipped to 2000 characters). \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+When a theorem has several rejections (for example a \code{reduce} candidate
+that failed and a \code{shorten} candidate that was not shorter), the most
+severe status is reported, in the order
+$\code{failed} > \code{limit} > \code{no-improvement}$, and all reasons are
+joined with ``; ''.
+
+File-level errors --- extraction failure, Lean timeout, a failed
+environment audit with candidates present, an error outside generated blocks
+--- raise \code{ExtractionError} or \code{VerificationError}; the command
+line prints them and exits with status 1, the benchmark records them as file
+errors.

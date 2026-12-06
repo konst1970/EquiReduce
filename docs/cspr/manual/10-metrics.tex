@@ -1,0 +1,145 @@
+\chapter{Metrics, modes and reports}\label{ch:metrics}
+
+\section{Metrics}
+
+For every supported theorem CSPR records a \code{Metrics} value before and,
+for verified theorems, after:
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}L{26mm}Y@{}}
+\toprule
+Field & Definition \\
+\midrule
+\code{variables} & number of real binders (after: kept variables; shorten: unchanged) \\
+\code{hypotheses} & number of hypothesis binders (after: kept hypotheses) \\
+\code{proof\_lines} & net lines of the proof body, Definition~\ref{def:body} \\
+\code{proof\_bytes} & UTF-8 bytes of the net proof text \\
+\code{heartbeats} & Lean's deterministic count of elaboration work, \cref{sec:heartbeats} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+For a \code{reduced} theorem the after-values of lines, bytes and heartbeats
+are the \emph{sums} over the reduced theorem and the certificate: whoever
+replaces \code{N} by the generated text must keep both.
+
+\subsection{Proof size}
+
+\begin{definition}[Proof body, net lines, bytes]\label{def:body}
+Let $D$ be the text of a declaration, from its start position to its end
+position as reported by Lean. Split $D$ into code, comment (\code{--} to end
+of line, nested \code{/- -/}) and string spans. The \emph{proof body} is the
+text after the first \code{:=} that lies in code at bracket depth $0$
+(brackets \code{( ) [ ] \{ \} ⟨ ⟩ ⦃ ⦄}), with a leading \code{by} removed.
+With comments deleted and each line stripped, the \emph{net lines} are the
+non-empty lines, and the \emph{bytes} are the UTF-8 length of these lines
+joined by newlines.
+\end{definition}
+
+The bracket depth excludes a \code{:=} inside brackets of the statement,
+such as a default argument \code{(x : ℝ := 0)}. If no top-level \code{:=} exists (equation-compiler style
+definitions do not occur for theorems in practice), the size is unknown and
+the theorem cannot be \code{shortened}.
+
+\begin{example}
+For \code{LinearChain.chain} the body consists of the lines
+\code{subst h1 h2 h3 h4} (17 bytes) and \code{ring} (4 bytes): 2 net lines
+and $17 + 1 + 4 = 22$ bytes, as in the report. After reduction: 1 line
+(\code{ring1}) of the reduced theorem plus 11 lines of the certificate,
+12 lines and 406 bytes in total.
+\end{example}
+
+\subsection{Heartbeats}\label{sec:heartbeats}
+
+A last compilation measures elaboration work with Mathlib's
+\code{\#count\_heartbeats in}. The metrics file is the original text with
+\code{\#count\_heartbeats in} inserted on the line before each supported
+theorem whose declaration starts at the beginning of its line, followed by
+the generated options and every generated declaration, each preceded by the
+same command. It is compiled with \code{--json}; each message
+\code{Used $N$ heartbeats} is attributed to the declaration by its line.
+Heartbeats are deterministic for fixed Lean and Mathlib versions, unlike
+wall-clock time. If the file does not compile the heartbeats are left empty
+and a note is added to the report. Heartbeats are reported but play no part
+in the choice between candidates.
+
+\section{Modes and the cost order}\label{sec:modes}
+
+\begin{definition}[Cost key]
+For candidate kind $k$ with after-metrics $m$:
+\[
+\operatorname{cost}(m, k) = \bigl(\, \mathit{lines},\;
+\mathit{variables} + \mathit{hypotheses},\; \mathit{bytes},\; k \,\bigr),
+\]
+ordered lexicographically; unknown lines or bytes count as $+\infty$; the
+candidate name (\code{reduce} $<$ \code{shorten}) makes the order total and
+deterministic.
+\end{definition}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}L{18mm}L{40mm}Y@{}}
+\toprule
+Mode & Candidates & Accepted when \\
+\midrule
+\code{reduce} & reduced theorem + certificate & the reduction eliminated something and C1--C4 hold \\
+\code{shorten} & new proof of the unchanged statement & C1--C4 hold and $(\mathit{lines},\mathit{bytes})_{\text{after}} <_{\text{lex}} (\mathit{lines},\mathit{bytes})_{\text{before}}$ \\
+\code{both} & both & the surviving candidate with the smallest cost key \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+In mode \code{both}, a \code{shorten} candidate that is not shorter is
+discarded before the comparison, so \code{both} never reports a longer proof
+as \code{shortened}. A \code{reduce} candidate has no length requirement:
+its benefit is fewer variables and hypotheses, and its length is reported.
+Because lines come first in the cost key, mode \code{both} prefers a shorter
+proof of the original statement to a longer reduction.
+
+\begin{example}[Mode \code{both} on \file{Modes.lean}]
+The measured report (actual run) is
+\begin{center}
+\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Theorem & Outcome & Variables & Hypotheses & Lines & Bytes / Heartbeats \\
+\midrule
+\code{long\_linear} & shortened & $3\to3$ & $2\to2$ & $3\to2$ & $20\to44$ / $126\to178$ \\
+\code{already\_short} & no-improvement & 2 & 2 & 1 & 8 / 162 \\
+\code{nothing\_to\_eliminate} & shortened & $2\to2$ & $2\to2$ & $2\to2$ & $31\to25$ / $87\to577$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\code{long\_linear} gets fewer lines but more bytes (lines decide);
+\code{nothing\_to\_eliminate} gets fewer bytes at equal lines, but
+\code{nlinarith} costs more heartbeats than the original
+\code{have h := mul\_pos ha hb; exact h}. \code{already\_short} (proof
+\code{linarith}, 1 line, 8 bytes) has nothing to eliminate and its new proof
+would be 2 lines, 24 bytes.
+\end{example}
+
+\section{Reports}
+
+\code{write\_reports} writes, into the output directory,
+\file{report.json} (format \code{equireduce-cspr-report}, version 1;
+\cref{app:formats}) and \file{report.md}: a summary table of outcomes, a
+per-theorem table with every metric as ``before $\to$ after'', and notes with
+every reason, every theorem whose generated proof is longer than the original,
+and every file-level note.
+
+\section{Benchmark}\label{sec:benchmark}
+
+\code{run\_benchmark(paths, config, modes, output\_root, namespace)} runs
+\code{reduce\_lean\_file} for every file and mode, writing the outputs of
+each run into \file{<root>/<stem>/<mode>/}. A file-level error
+(\code{EquiReduceError}, \code{OSError}, \code{ValueError}) is recorded with
+its message instead of stopping the run. \file{benchmark.json} (format
+\code{equireduce-cspr-benchmark}) lists per mode the number of files,
+theorems, outcomes, file errors and seconds; every theorem of every run with
+status, candidate, reason and metrics; every file error; and the reasons of
+unsupported theorems grouped by category. A category is the reason with
+every back-quoted part replaced by \code{`…`}; reasons are counted for the
+first mode only, so that each theorem counts once. \file{benchmark.md} has the
+sections \emph{Outcomes by mode}, \emph{Verified improvements} (with the
+count of improvements whose proof is longer than the original),
+\emph{Failures, limits and file errors}, \emph{All theorems} and
+\emph{Reasons for unsupported theorems}. Nothing is filtered.

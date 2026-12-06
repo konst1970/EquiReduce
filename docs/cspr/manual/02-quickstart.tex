@@ -1,0 +1,137 @@
+\chapter{Quick start}\label{ch:quickstart}
+
+\section{Prerequisites}
+
+\begin{itemize}
+\item Python 3.11 or later with EquiReduce installed in \file{.venv}
+  (\code{.venv/bin/python -m pip install -e '.[dev,docs]'}).
+\item The pinned Lean project in \file{lean/}: Lean 4.36.0 and Mathlib
+  \code{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}, built once with
+  \code{lake build}. CSPR runs \code{lake env lean} in that directory.
+\item The input file must compile in that project. Its theorems need not be
+  in the project; the file may live anywhere.
+\end{itemize}
+
+\section{Reducing one file}
+
+\begin{codebox}[title=Command line]{grey}
+\begin{Verbatim}
+.venv/bin/python -m equireduce.cspr reduce examples/cspr/LinearChain.lean \
+    --output-dir out/
+\end{Verbatim}
+\end{codebox}
+The command prints the count of every outcome and the files it wrote:
+\begin{codebox}[title=Output]{grey}
+\begin{Verbatim}
+reduced: 1
+shortened: 0
+no-improvement: 0
+unsupported: 0
+limit: 0
+failed: 0
+wrote out/LinearChain_Reduced.lean
+wrote out/LinearChain_Check.lean
+wrote out/report.json
+wrote out/report.md
+\end{Verbatim}
+\end{codebox}
+
+The input theorem is
+\begin{leancode}[examples/cspr/LinearChain.lean]
+theorem chain (a x y z w : ℝ) (h1 : x = a + 1) (h2 : y = 2 * x)
+    (h3 : z = y + 3) (h4 : w = 3 * z - 4) : w = 6 * a + 11 := by
+  subst h1 h2 h3 h4
+  ring
+\end{leancode}
+and the generated file, after the imports and options, contains
+\begin{leancode}[LinearChain\_Reduced.lean (generated)]
+theorem _root_.ER.CSPRExamples.LinearChain.chain_reduced (a : ℝ) :
+    ((6 : ℝ) * a) + (11 : ℝ) = ((6 : ℝ) * a) + (11 : ℝ) := by
+  ring1
+
+theorem _root_.ER.CSPRExamples.LinearChain.chain : ∀ (a x y z w : Real), Eq x (HAdd.hAdd a (1 : Real)) → Eq y (HMul.hMul (2 : Real) x) → Eq z (HAdd.hAdd y (3 : Real)) → Eq w (HSub.hSub (HMul.hMul (3 : Real) z) (4 : Real)) → Eq w (HAdd.hAdd (HMul.hMul (6 : Real) a) (11 : Real)) := by
+  intro a x y z w h1 h2 h3 h4
+  have e0 : x = a + (1 : ℝ) := by linear_combination h1
+  subst e0
+  have e1 : y = ((2 : ℝ) * a) + (2 : ℝ) := by linear_combination h2
+  subst e1
+  have e2 : z = ((2 : ℝ) * a) + (5 : ℝ) := by linear_combination h3
+  subst e2
+  have e3 : w = ((6 : ℝ) * a) + (11 : ℝ) := by linear_combination h4
+  subst e3
+  have hg := _root_.ER.CSPRExamples.LinearChain.chain_reduced a
+  exact hg
+\end{leancode}
+Five variables and four hypotheses became one variable and none. The
+reduced goal is literally an identity, because SymPy normalises
+$3(2(a+1)+3)-4$ to $6a+11$ during substitution. The certificate restates the
+original theorem from Lean's own printing of its type, without notation
+(\cref{sec:restatable}); \file{LinearChain\_Check.lean} ends with
+\begin{leancode}[LinearChain\_Check.lean (generated, last lines)]
+theorem _root_.ER.CSPRExamples.LinearChain.chain_check : @_root_.CSPRExamples.LinearChain.chain = @_root_.ER.CSPRExamples.LinearChain.chain := rfl
+#print axioms _root_.CSPRExamples.LinearChain.chain
+#print axioms _root_.ER.CSPRExamples.LinearChain.chain
+\end{leancode}
+
+The report states the cost honestly: the original proof had 2 lines and
+22 bytes; the reduced theorem and certificate together have 12 lines and
+406 bytes, and Lean spends 455 heartbeats on them against 196 for the
+original. The statement became smaller; the proof did not
+(\cref{ch:metrics}).
+
+\section{Modes}
+
+\begin{codebox}[title=Command line]{grey}
+\begin{Verbatim}
+.venv/bin/python -m equireduce.cspr reduce Foo.lean --mode shorten
+.venv/bin/python -m equireduce.cspr reduce Foo.lean --mode both
+\end{Verbatim}
+\end{codebox}
+\code{reduce} (default) eliminates variables; \code{shorten} keeps the
+statement and looks for a shorter proof; \code{both} tries both and keeps the
+cheaper verified candidate (\cref{sec:modes}). For example, in mode
+\code{both} the theorem
+\begin{leancode}[examples/cspr/Modes.lean]
+theorem long_linear (a b c : ℝ) (h1 : b = a + 1) (h2 : c = b + 1) : c = a + 2 := by
+  rw [h2]
+  rw [h1]
+  ring
+\end{leancode}
+receives the shorter proof
+\begin{leancode}[Modes\_Reduced.lean (generated)]
+theorem _root_.ER.CSPRExamples.Modes.long_linear : ∀ (a b c : Real), Eq b (HAdd.hAdd a (1 : Real)) → Eq c (HAdd.hAdd b (1 : Real)) → Eq c (HAdd.hAdd a (2 : Real)) := by
+  intro a b c h1 h2
+  linear_combination h1 + h2
+\end{leancode}
+with coefficients found by exact polynomial division (\cref{sec:lincomb}).
+
+\section{Benchmark of many files}
+
+\begin{codebox}[title=Command line]{grey}
+\begin{Verbatim}
+.venv/bin/python -m equireduce.cspr benchmark examples/cspr/*.lean \
+    examples/cspr/external/mathlib-archive/*.lean --output-dir bench/
+\end{Verbatim}
+\end{codebox}
+Every file is run in every mode; \file{bench/benchmark.md} and
+\file{bench/benchmark.json} summarise all outcomes, failures and file errors
+included, and the per-file outputs go to \file{bench/<stem>/<mode>/}
+(\cref{sec:benchmark}).
+
+\section{From Python}
+
+\begin{codebox}[title=Python]{py}
+\begin{Verbatim}
+from equireduce.cspr import default_lean_config, reduce_lean_file
+
+result = reduce_lean_file(
+    "examples/cspr/Pivot.lean",
+    default_lean_config("lean"),
+    output_dir="out",
+    mode="reduce",
+)
+for outcome in result.outcomes:
+    print(outcome.name, outcome.status, outcome.before, outcome.after)
+\end{Verbatim}
+\end{codebox}
+The full interface is in \cref{ch:interface}.

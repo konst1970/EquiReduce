@@ -1,0 +1,237 @@
+\chapter{Architecture}\label{ch:architecture}
+
+\section{The pipeline}
+
+CSPR is a pipeline of five stages. Two of them run inside Lean, three in
+Python. \Cref{fig:pipeline} shows the stages, the data passed between them
+and the files written.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=7mm and 9mm]
+  \node[filebox] (src) {Foo.lean\\\textit{read only}};
+  \node[leanbox, right=of src, text width=27mm] (E)
+    {\textbf{E}\quad Extraction\\[1pt]\scriptsize Lean metaprogram};
+  \node[pybox, right=of E, text width=27mm] (R)
+    {\textbf{R}\quad Reduction\\[1pt]\scriptsize SymPy + EquiReduce core};
+  \node[pybox, below=14mm of R, text width=27mm] (P)
+    {\textbf{P/C}\quad Synthesis \& emission\\[1pt]\scriptsize tactic candidates, certificates};
+  \node[leanbox, left=of P, text width=27mm] (V)
+    {\textbf{V}\quad Verification\\[1pt]\scriptsize probe, C1--C4, metrics};
+  \node[pybox, left=of V, text width=22mm] (M)
+    {Reports\\[1pt]\scriptsize outcomes, metrics};
+  \node[filebox, below=12mm of V, xshift=-16mm] (red) {Foo\_Reduced.lean};
+  \node[filebox, right=4mm of red] (chk) {Foo\_Check.lean};
+  \node[filebox, below=12mm of M, xshift=-4mm] (rep) {report.json\\report.md};
+
+  \draw[flow] (src) -- (E);
+  \draw[flow] (E) -- node[lbl,above]{JSON} node[lbl,below]{IR} (R);
+  \draw[flow] (R) -- node[lbl,right,align=left]{reduced\\statements} (P);
+  \draw[flow] (P) -- node[lbl,above]{Lean text} (V);
+  \draw[flow] (V) -- node[lbl,above]{outcomes} (M);
+  \draw[flow] (V.south) ++(-3mm,0) -- (red.north);
+  \draw[flow] (V.south) ++(3mm,0) -- (chk.north);
+  \draw[flow] (M) -- (rep);
+  \draw[flow,dashed] (V.north) to[bend left=20] node[lbl,left,pos=0.3]{rejections} (E.south);
+
+  \begin{scope}[on background layer]
+    \node[fit=(E)(V), fill=leanlight!45, rounded corners, inner sep=3mm,
+      label={[lbl]north west:Lean (\code{lake env lean})}] {};
+  \end{scope}
+\end{tikzpicture}
+\caption{The CSPR pipeline. Lean stages are blue, Python stages ochre.
+The dashed arrow is drawn only to indicate that rejections found in stage~V
+are fed back as outcomes; there is no second extraction.}
+\label{fig:pipeline}
+\end{figure}
+
+\begin{description}[style=nextline]
+\item[E --- Extraction (Lean, \cref{ch:extraction})] A Lean metaprogram is
+  appended to a temporary copy of the file and run by \code{lake env lean}.
+  It visits every theorem declared in the file, reads its \emph{elaborated}
+  type and writes a JSON document: binders, hypotheses and conclusion as
+  expression trees over the supported fragment, opaque atoms, and a
+  re-elaborable text of the whole statement.
+\item[R --- Reduction (Python, \cref{ch:reduction})] The JSON is validated
+  into an immutable IR, translated to SymPy with Lean's total division, and
+  handed to the EquiReduce core as an algebraic system. Variables are
+  eliminated one at a time; the reconstruction is substituted into the
+  remaining hypotheses and the conclusion.
+\item[P/C --- Synthesis and emission (Python, \cref{ch:synthesis,ch:emission})]
+  The reduced statement, the certificate and the check are written as Lean
+  text. Where the right tactic is not known in advance, the text contains a
+  \emph{choice site} listing alternatives in a fixed order.
+\item[V --- Verification (Lean, \cref{ch:verification})] A probe compilation
+  finds which alternative closes each goal; the final files keep only that
+  one. \file{Foo\_Reduced.lean} and \file{Foo\_Check.lean} are compiled, the
+  axiom reports are compared and the generated text is scanned. A theorem
+  whose text Lean rejects is removed and the files are compiled again.
+  A final compilation measures heartbeats.
+\end{description}
+
+\section{Packages and modules}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+    mod/.style={pybox,minimum width=23mm,font=\ttfamily\small},
+    core/.style={greybox,minimum width=23mm,font=\ttfamily\small},
+    dep/.style={->,draw=grey}]
+  \node[mod] (main) {\_\_main\_\_};
+  \node[mod, right=8mm of main] (bench) {benchmark};
+  \node[mod, below=7mm of main, xshift=12mm] (verify) {verify};
+  \node[mod, below left=7mm and 2mm of verify] (emit) {emit};
+  \node[mod, below right=7mm and 2mm of verify] (report) {report};
+  \node[mod, below=7mm of emit] (synth) {synthesize};
+  \node[mod, left=8mm of synth] (reduce) {reduce};
+  \node[mod, below=7mm of synth] (translate) {translate};
+  \node[mod, below=7mm of reduce] (extract) {extract};
+  \node[mod, below=7mm of translate, xshift=-15mm] (ir) {ir};
+  \node[leanbox, left=8mm of extract, font=\ttfamily\small] (lean) {Extract.lean};
+  \node[core, right=10mm of report, yshift=-8mm] (corelib)
+    {reduce\_system\\verify\_certificate};
+  \node[core, below=5mm of corelib] (leanpy) {lean.py\\\rmfamily\scriptsize environment audit};
+  \node[core, below=5mm of leanpy] (export) {\_lean\_export\\\rmfamily\scriptsize keyword list};
+
+  \draw[dep] (main) -- (verify); \draw[dep] (main) -- (bench);
+  \draw[dep] (bench) -- (verify); \draw[dep] (bench) -- (report);
+  \draw[dep] (verify) -- (emit); \draw[dep] (verify) -- (report);
+  \draw[dep] (verify.west) -| (extract.north);
+  \draw[dep] (verify) -- (reduce);
+  \draw[dep] (emit) -- (synth); \draw[dep] (emit) -- (reduce);
+  \draw[dep] (synth) -- (translate); \draw[dep] (reduce) -- (translate);
+  \draw[dep] (translate) -- (ir); \draw[dep] (extract) -- (ir);
+  \draw[dep] (extract) -- (lean); \draw[dep] (report) -- (ir);
+  \draw[dep] (reduce.north) |- (corelib.west);
+  \draw[dep] (verify.east) -| ([xshift=-4mm]leanpy.north west) -- (leanpy.west);
+  \draw[dep] (emit.south east) -- (export.west);
+\end{tikzpicture}
+\caption{Import graph of \code{equireduce.cspr} (ochre) and the parts of the
+EquiReduce core it reuses (grey). Arrows point from importer to imported.}
+\label{fig:modules}
+\end{figure}
+
+\begin{center}
+\begin{longtable}{@{}L{30mm}L{12mm}p{100mm}@{}}
+\toprule
+Module & Stage & Responsibility \\
+\midrule
+\endhead
+\file{Extract.lean} & E & Lean metaprogram: walk elaborated theorem types, emit JSON (\cref{ch:extraction}). Resource of the package, appended to a copy of the input. \\
+\file{extract.py} & E & Build the driver file, run Lean in the project directory with the timeout, read and validate the JSON. \\
+\file{ir.py} & E & Immutable IR (\code{TheoremStatement}, \code{Binder}, \code{Relation}, \ldots) and its strict parser; the JSON schema \file{extract-v1.schema.json}. \\
+\file{translate.py} & R & IR $\to$ SymPy; \code{LeanInv}, Lean's total inverse; atoms as parameters. \\
+\file{reduce.py} & R & Choice and order of candidates, calls to \code{reduce\_system}, acceptance test, transport, expression-size limit. \\
+\file{synthesize.py} & P & Choice sites, probe tags, selection; the goal tactic list; \code{linear\_combination} coefficients by polynomial division. \\
+\file{emit.py} & C & Lean printing of SymPy terms; reduced theorem, certificate, shortened proof; the three file renderers; imports; C4 scanner; parsers of Lean diagnostics and axiom reports. \\
+\file{verify.py} & V & Plans, probe, choice between candidates, compilation rounds, C1--C3, heartbeats, outputs; \code{reduce\_lean\_file}. \\
+\file{report.py} & V & Metrics, proof-body measurement, cost order, \file{report.json} and \file{report.md}. \\
+\file{benchmark.py} & --- & Many files $\times$ modes; summary table. \\
+\file{\_\_main\_\_.py} & --- & Command line: \code{reduce} and \code{benchmark}. \\
+\file{\_\_init\_\_.py} & --- & Public API (\cref{ch:interface}). \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\section{Data model}
+
+\Cref{fig:types} shows how a theorem is represented on its way through the
+pipeline. Each stage produces immutable values (frozen dataclasses); no stage
+mutates the output of an earlier one.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+    t/.style={draw=py,fill=pylight,rectangle split,rectangle split parts=2,
+      rounded corners=2pt,font=\footnotesize,align=left,text width=40mm,
+      inner sep=3pt},
+    arr/.style={->,thick,draw=grey}]
+  \node[t] (ts) {\textbf{\ttfamily TheoremStatement}\nodepart{second}
+    name, line, column, end\_line, end\_column\\
+    status, reason\\
+    type\_text, statement\_text\\
+    binders: Binder*\\
+    conclusion: Formula\\
+    atoms: AtomInfo*};
+  \node[t, right=8mm of ts] (tr) {\textbf{\ttfamily Translation}\nodepart{second}
+    theorem\\
+    symbols: binder $\mapsto$ Symbol\\
+    atoms: id $\mapsto$ Symbol\\
+    hypotheses: binder $\mapsto$ SymFormula\\
+    conclusion: SymFormula};
+  \node[t, right=8mm of tr] (sr) {\textbf{\ttfamily StatementReduction}\nodepart{second}
+    status: reduced | no-reduction\\
+    \quad | limit | unsupported\\
+    eliminations: Elimination*\\
+    kept\_variables, kept\_hypotheses\\
+    dropped\_hypotheses, conclusion\\
+    core: ReductionResult\\
+    notes};
+  \node[t, below=9mm of sr] (tt) {\textbf{\ttfamily TheoremTexts}\nodepart{second}
+    candidate: reduce | shorten\\
+    reduced\_name, certificate\_name\\
+    reduced\_lines: Line*\\
+    certificate\_statement\\
+    certificate\_lines: Line*\\
+    selection: site $\mapsto$ alternative};
+  \node[t, left=8mm of tt] (to) {\textbf{\ttfamily TheoremOutcome}\nodepart{second}
+    name, status, reason\\
+    reduction, texts, candidate\\
+    axioms, original\_axioms\\
+    before, after: Metrics};
+  \node[t, left=8mm of to] (fv) {\textbf{\ttfamily FileVerification}\nodepart{second}
+    outcomes: TheoremOutcome*\\
+    reduced\_text, check\_text, paths\\
+    compile\_records, mode, namespace\\
+    toolchain, Mathlib revision\\
+    source\_sha256, notes};
+  \draw[arr] (ts) -- node[lbl,above]{\code{translate}} (tr);
+  \draw[arr] (tr) -- node[lbl,above]{\code{reduce}} (sr);
+  \draw[arr] (sr) -- node[lbl,right]{\code{emit}} (tt);
+  \draw[arr] (tt) -- node[lbl,above]{\code{verify}} (to);
+  \draw[arr] (to) -- node[lbl,above]{collect} (fv);
+\end{tikzpicture}
+\caption{Principal data types and the functions that produce them.}
+\label{fig:types}
+\end{figure}
+
+\section{Life of one theorem}
+
+\Cref{fig:states} shows every outcome a theorem can reach and where it is
+decided. The six final outcomes are defined in \cref{sec:outcomes}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=7mm and 5mm,
+    st/.style={box,minimum width=22mm,font=\sffamily\footnotesize},
+    q/.style={greybox,font=\sffamily\scriptsize,align=center,minimum height=6mm}]
+  \node[st,fill=greylight] (ext) {extracted};
+  \node[q, right=of ext] (sup) {in the\\fragment?};
+  \node[failbox,st, above=of sup] (uns) {unsupported};
+  \node[q, right=of sup] (red) {variables\\eliminated?};
+  \node[st,fill=greylight, below=of red] (lim) {limit /\\no-improvement};
+  \node[q, right=of red] (prb) {probe:\\goal closed?};
+  \node[st,fill=greylight, above=of prb] (noimp) {no-improvement};
+  \node[q, right=of prb] (c12) {C1, C2\\compile?};
+  \node[q, right=of c12] (c3) {C3 axioms\\$\subseteq$ original?};
+  \node[failbox,st, above=of c3] (fail) {failed};
+  \node[okbox,st, below=of c3] (ok) {reduced /\\shortened};
+  \draw[flow] (ext) -- (sup);
+  \draw[flow] (sup) -- node[lbl,left]{no} (uns);
+  \draw[flow] (sup) -- node[lbl,above]{yes} (red);
+  \draw[flow] (red) -- node[lbl,right]{no} (lim);
+  \draw[flow] (red) -- node[lbl,above]{yes} (prb);
+  \draw[flow] (prb) -- node[lbl,left]{no} (noimp);
+  \draw[flow] (prb) -- node[lbl,above]{yes} (c12);
+  \draw[flow] (c12) -- node[lbl,left]{no} (fail);
+  \draw[flow] (c12) -- node[lbl,above]{yes} (c3);
+  \draw[flow] (c3) -- node[lbl,right]{no} (fail);
+  \draw[flow] (c3) -- node[lbl,right]{yes} (ok);
+\end{tikzpicture}
+\caption{Outcome decisions for one theorem in mode \code{reduce}. In mode
+\code{shorten} the second question is skipped and the candidate must also be
+shorter than the original (\cref{sec:modes}). A probe error inside the
+certificate (rather than the reduced theorem) gives \code{failed}, not
+\code{no-improvement} (\cref{sec:probe}).}
+\label{fig:states}
+\end{figure}

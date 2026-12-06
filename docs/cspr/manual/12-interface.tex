@@ -1,0 +1,168 @@
+\chapter{Interfaces}\label{ch:interface}
+
+\section{Command line}
+
+\begin{codebox}[title=\texttt{python -m equireduce.cspr reduce}]{grey}
+\begin{Verbatim}
+python -m equireduce.cspr reduce FILE
+    [--mode {reduce,shorten,both}]     default: reduce
+    [--output-dir DIR]                 default: the directory of FILE
+    [--namespace NS]                   default: ER
+    [--theorem NAME]...                full or last name; repeatable
+    [--project-dir DIR]                default: lean
+    [--timeout SECONDS]                default: 240, per Lean run
+    [--max-expression-ops N]           default: 500
+    [--no-metrics]                     skip the heartbeat compilation
+\end{Verbatim}
+\end{codebox}
+Exit status 0 when the file was processed (whatever the outcomes), 1 with a
+message on standard error for a file-level error (extraction, Lean timeout,
+environment, unknown theorem name). The original file is never modified;
+with the default output directory the outputs are written next to it.
+
+\begin{codebox}[title=\texttt{python -m equireduce.cspr benchmark}]{grey}
+\begin{Verbatim}
+python -m equireduce.cspr benchmark FILE [FILE ...] --output-dir DIR
+    [--modes {reduce,shorten,both} ...]  default: all three
+    [--namespace NS] [--project-dir DIR] [--timeout SECONDS]
+\end{Verbatim}
+\end{codebox}
+File errors do not stop the benchmark; they are recorded in the table.
+
+\section{Python API}
+
+All names below are exported by \code{equireduce.cspr}.
+
+\subsection{Top level}
+
+\begin{description}[style=nextline]
+\item[\code{reduce\_lean\_file(path, config, *, output\_dir=None, options=None, namespace="ER", mode="reduce", theorems=None, measure=True) -> FileVerification}]
+  Extract, reduce, verify and, if \code{output\_dir} is given, write the
+  outputs. \code{theorems} restricts processing to the named theorems (full
+  or last name; an unknown name raises \code{ValueError}).
+\item[\code{default\_lean\_config(project\_dir) -> LeanConfig}]
+  The core's \code{LeanConfig} with \code{lake env lean} and a 240\,s timeout.
+  Other Lean/Mathlib pairs require \code{LeanConfig.allowed\_environments}.
+\item[\code{run\_benchmark(paths, config, *, modes=MODES, output\_root=None, namespace="ER") -> list[BenchmarkRun]}]
+  See \cref{sec:benchmark}.
+\end{description}
+
+\subsection{Stage functions}
+
+\begin{center}
+\begin{longtable}{@{}p{62mm}p{83mm}@{}}
+\toprule
+Function & Purpose \\
+\midrule
+\endhead
+\code{extract\_theorems(path, config)} & Stage E; returns \code{Extraction}. \\
+\code{build\_driver(source\_text, output\_path)} & Driver text (\cref{sec:driver}). \\
+\code{parse\_extraction(document, *, source\_path, source\_sha256)} & Validate JSON (\cref{sec:ir}). \\
+\code{translate\_statement(theorem)} & IR $\to$ \code{Translation}. \\
+\code{reduce\_statement(theorem, options)}, \code{reduce\_extraction(extraction, options)} & Stage R. \\
+\code{linear\_combination\_hint(goal, hypotheses, order)} & Coefficients (\cref{sec:lincomb}); \code{None} if none. \\
+\code{emit\_theorem(reduction, namespace)}, \code{emit\_shortened(reduction, namespace)} & Candidates as \code{TheoremTexts}. \\
+\code{render\_reduced\_file}, \code{render\_check\_file}, \code{render\_probe\_file} & File texts and blocks. \\
+\code{source\_imports(source\_text)} & Imports of a header (\cref{ch:emission}). \\
+\code{forbidden\_constructs(text)} & C4 findings (empty list if none). \\
+\code{parse\_errors(output)}, \code{parse\_axioms(output)} & Lean output parsers. \\
+\code{parse\_selections(output)}, \code{resolve\_selection(sites)} & Probe results (\cref{alg:selection}). \\
+\code{verify\_reductions(extraction, reductions, config, *, namespace, mode, measure)} & Stage V without writing files. \\
+\code{select\_theorems(reductions, names)} & Name filter. \\
+\code{original\_metrics(source\_text, theorem)} & Before-metrics without heartbeats. \\
+\code{proof\_body(declaration)}, \code{proof\_size(body)}, \code{declaration\_text(source, theorem)} & Measurement (Definition~\ref{def:body}). \\
+\code{cost\_key(metrics, candidate)} & Order of candidates. \\
+\code{report\_document}, \code{render\_markdown}, \code{write\_reports} & Reports. \\
+\code{benchmark\_document}, \code{render\_benchmark}, \code{write\_benchmark}, \code{reason\_category} & Benchmark table. \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\subsection{Principal types}
+
+\begin{center}
+\begin{longtable}{@{}p{38mm}p{107mm}@{}}
+\toprule
+Type & Content \\
+\midrule
+\endhead
+\code{Extraction} & \code{lean\_version}, \code{theorems}, raw \code{document}, \code{source\_path}, \code{source\_sha256}. \\
+\code{TheoremStatement} & see \cref{fig:types}; properties \code{supported}, \code{variables}, \code{hypotheses}. \\
+\code{Binder} & \code{name}, \code{binder\_info}, \code{kind} (\code{real}, \code{hypothesis}, \code{other}), \code{type\_text}, \code{formula}. \\
+\code{Var}, \code{Num}, \code{AtomRef}, \code{Operation}, \code{Relation}, \code{Conjunction} & IR terms and formulas. \\
+\code{Translation} & symbols, atoms, hypotheses, conclusion in SymPy. \\
+\code{ReduceOptions} & \code{max\_expression\_ops} (positive integer, default 500). \\
+\code{StatementReduction}, \code{Elimination} & Result of stage R. \\
+\code{TheoremTexts} & Candidate text; \code{render(probe)}, \code{reduced}, \code{certificate}, \code{with\_selection}, \code{renamed}. \\
+\code{Choice}, \code{Line} & Choice sites and lines. \\
+\code{TheoremOutcome} & \code{name}, \code{status}, \code{reason}, \code{reduction}, \code{texts}, \code{axioms}, \code{original\_axioms}, \code{candidate}, \code{before}, \code{after}. \\
+\code{FileVerification} & outcomes, texts and paths of the outputs, compilations and their records, toolchain, Mathlib revision, mode, namespace, source hash, notes, report paths. \\
+\code{Metrics} & \code{variables}, \code{hypotheses}, \code{proof\_lines}, \code{proof\_bytes}, \code{heartbeats}. \\
+\code{CompileRecord} & \code{purpose}, \code{filename}, \code{seconds}, \code{returncode}. \\
+\code{BenchmarkRun} & \code{source}, \code{mode}, \code{result}, \code{error}, \code{seconds}. \\
+\code{ExtractionError}, \code{VerificationError}, \code{EmitError} & Subclasses of \code{EquiReduceError}. \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\subsection{Constants}
+
+\code{MODES} \code{= ("reduce", "shorten", "both")};
+\code{OUTCOMES} \code{= ("reduced", "shortened", "no-improvement", "unsupported", "limit", "failed")};
+\code{DEFAULT\_LEAN\_TIMEOUT\_SECONDS = 240};
+\code{DEFAULT\_MAX\_EXPRESSION\_OPS = 500};
+\code{GOAL\_TACTICS}; \code{GENERATED\_OPTIONS}; \code{LINTER\_OPTIONS};
+\code{EXTRACTION\_FORMAT}, \code{EXTRACTION\_VERSION},
+\code{EXTRACTION\_SCHEMA\_PATH}; \code{REPORT\_FORMAT},
+\code{REPORT\_VERSION}; \code{BENCHMARK\_FORMAT}.
+
+\section{Tests}
+
+The CSPR tests live in \file{tests/cspr/}; tests that run Lean carry the
+marker \code{lean}. On 6 December 2026 the suite collected 188 tests, 39 of
+them marked \code{lean}.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}L{42mm}Y@{}}
+\toprule
+File & Covers \\
+\midrule
+\file{test\_cspr\_ir.py} & JSON parser: every rejection rule, golden fixture \\
+\file{test\_cspr\_extract.py} & extractor on all examples against recorded fixtures (Lean), driver, decimals, implicit binders, inverses, unsupported reasons \\
+\file{test\_cspr\_reduce.py} & translation, \code{LeanInv}, candidate order, nonzero discipline, transport, limits, determinism, core certificate \\
+\file{test\_cspr\_synthesize.py} & rendering of choice sites, probe tags, selection, \code{linear\_combination} coefficients \\
+\file{test\_cspr\_emit.py} & printing, names, certificates, imports of module files, options, C4 scanner, Lean output parsers \\
+\file{test\_cspr\_verify.py} & every example through Lean with expected outcomes; C2 rejects a wrong restatement; no notation in outputs \\
+\file{test\_cspr\_modes.py}, \file{test\_cspr\_report.py} & modes, cost order, hand-counted metrics, reports \\
+\file{test\_cspr\_benchmark.py} & benchmark document and table, broken file, CLI \\
+\file{test\_cspr\_packaging.py} & resources are part of the package \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{codebox}[title=Running the tests]{grey}
+\begin{Verbatim}
+.venv/bin/python -m pytest tests/cspr -m 'not lean' -q
+EQUIREDUCE_REQUIRE_LEAN=1 .venv/bin/python -m pytest tests/cspr -m lean -q
+\end{Verbatim}
+\end{codebox}
+With \code{EQUIREDUCE\_REQUIRE\_LEAN=1} a missing Lean project is an error
+instead of a skip.
+
+\section{Extending CSPR}
+
+\begin{itemize}
+\item \textbf{A new operator in the fragment} needs a case in
+  \code{erTerm} or \code{erFormula} (Lean), the operator in \file{ir.py} and the
+  schema, a translation in \file{translate.py}, and printing in
+  \code{lean\_expr}. If SymPy's meaning differs from Lean's, model it opaquely
+  as \code{LeanInv} does.
+\item \textbf{A new tactic} is an additional alternative in
+  \code{GOAL\_TACTICS} or in a bridge; order matters, because the first
+  success is kept.
+\item \textbf{A new example} goes to \file{examples/cspr/} with its fixture in
+  \file{tests/cspr/fixtures/} and its expected outcomes in
+  \file{test\_cspr\_verify.py}.
+\item Changing the JSON format requires a new version number; the parser
+  rejects unknown versions.
+\end{itemize}
