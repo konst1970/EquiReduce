@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased — Lean exporter fix (branch RH1)
+
+- Fix ER-EX1-LEAN-001: the reverse proof of an eliminated source equation now
+  normalises function arguments with `ring_nf` before splitting exponentials
+  with `Real.exp_add/sub/neg`. The EX1 system
+  `x + y + exp(x - y) = 0, 2x + 2y + exp((x - y)^2) - 3 = 0` previously
+  produced a proof that Lean rejected (`ring failed`, `sorryAx` in the audit);
+  its generated certificate now compiles unchanged. Regression tests in
+  `tests/test_lean_function_arguments.py`.
+
 ## Unreleased — CSPR (branch RH1)
 
 - Add CSPR (Certified Symbolic Proof Reduction) in `equireduce.cspr`: a Lean

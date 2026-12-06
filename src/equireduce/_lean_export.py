@@ -663,6 +663,11 @@ def generate_lean_reduction_source(result: ReductionResult) -> str:
                 "      try simp only [" + ", ".join(final_proofs.values()) + "]"
             )
         target_index = reduced_by_source.get(source_index)
+        if has_exp and target_index is None:
+            # Normalise function arguments (ring_nf works inside exp) before
+            # the exponential rules split exp(x - y) into factors whose
+            # arguments ring1 can no longer match (ER-EX1-LEAN-001).
+            lines.append("      all_goals first | ring1 | (ring_nf; done) | skip")
         if has_exp:
             lines.append(f"      all_goals try simp only [{exp_rules}]")
         if target_index is None:
